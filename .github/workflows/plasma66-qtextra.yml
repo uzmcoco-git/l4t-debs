@@ -1,0 +1,80 @@
+name: Native Noble ARM64 Qt multimedia, connectivity, accessibility and charts
+on:
+  push:
+    branches: [candidate/plasma66-noble]
+    paths:
+      - 'packages/plasma66-candidate/qtextra/**'
+      - '.github/workflows/plasma66-qtextra.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  qtextra:
+    if: github.repository == 'uzmcoco-git/l4t-debs' && github.ref == 'refs/heads/candidate/plasma66-noble'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: '18268504179'
+          run-id: '52818601679'
+          repository: uzmcoco-git/l4t-debs
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/qtbase-inner
+          merge-multiple: true
+      - name: Verify exact accepted artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18268504179/zip" > "$RUNNER_TEMP/qtbase.zip"
+          python3 packages/plasma66-candidate/qtextra/recipes/verify-qtaddons-artifact.py "$RUNNER_TEMP/qtbase.zip" "$RUNNER_TEMP/qtbase-inner" "$RUNNER_TEMP/qtbase-verified"
+      - name: Install build and runtime dependencies from Noble
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          mapfile -t deps < packages/plasma66-candidate/recipes/noble-qtbase-build-deps.txt
+          sudo apt-get -s install --no-install-recommends "${deps[@]}" libvulkan-dev libmd4c-html0-dev libwayland-dev libwayland-bin wayland-protocols libffi-dev libexpat1-dev libxml2-dev libtiff-dev libwebp-dev libmng-dev libasound2-dev libpulse-dev libpipewire-0.3-dev libavcodec-dev libavformat-dev libavutil-dev libswresample-dev libswscale-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev libgstreamer-plugins-bad1.0-dev libva-dev libbluetooth-dev libpcsclite-dev libspeechd-dev flite1-dev libhunspell-dev
+          sudo apt-get install -y --no-install-recommends "${deps[@]}" libvulkan-dev libmd4c-html0-dev libwayland-dev libwayland-bin wayland-protocols libffi-dev libexpat1-dev libxml2-dev libtiff-dev libwebp-dev libmng-dev libasound2-dev libpulse-dev libpipewire-0.3-dev libavcodec-dev libavformat-dev libavutil-dev libswresample-dev libswscale-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev libgstreamer-plugins-bad1.0-dev libva-dev libbluetooth-dev libpcsclite-dev libspeechd-dev flite1-dev libhunspell-dev
+          df -h
+      - name: Prepare exact module source
+        run: python3 packages/plasma66-candidate/qtextra/recipes/prepare-qtextra.py "$RUNNER_TEMP/qtextra-sources"
+      - name: Build and smoke-test native modules
+        run: bash packages/plasma66-candidate/qtextra/recipes/build-qtextra.sh "$RUNNER_TEMP/qtbase-verified" "$RUNNER_TEMP/qtextra-sources" "$RUNNER_TEMP/qtextra-out"
+      - name: Prepare review manifest
+        run: |
+          set -euo pipefail
+          root=packages/plasma66-candidate/qtextra
+          out="$RUNNER_TEMP/qtextra-out"
+          cp "$root/reference/"*.json "$root/reference/"*.sha256 "$root/recipes/"*.py "$root/recipes/"*.sh "$out/"
+          cd "$out"
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          find corresponding-source -type f -print0 | sort -z | xargs -0 sha256sum >> SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: success()
+        with:
+          name: qtextra-6.10.3-noble-arm64-review
+          path: |
+            ${{ runner.temp }}/qtextra-out/*.tar.gz
+            ${{ runner.temp }}/qtextra-out/*.log
+            ${{ runner.temp }}/qtextra-out/*.sha256
+            ${{ runner.temp }}/qtextra-out/*.json
+            ${{ runner.temp }}/qtextra-out/*.py
+            ${{ runner.temp }}/qtextra-out/*.sh
+            ${{ runner.temp }}/qtextra-out/*.vert
+            ${{ runner.temp }}/qtextra-out/*.qsb
+            ${{ runner.temp }}/qtextra-out/SHA256SUMS
+            ${{ runner.temp }}/qtextra-out/corresponding-source/
+          retention-days: 14
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: failure()
+        with:
+          name: qtextra-failure-logs
+          path: ${{ runner.temp }}/qtextra-out/*.log
+          retention-days: 7
+          if-no-files-found: warn

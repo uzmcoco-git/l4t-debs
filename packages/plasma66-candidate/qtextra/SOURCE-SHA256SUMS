@@ -1,0 +1,7 @@
+cfcebaf08f38f7fccc48d9a0f927a9bfc82cf5048c1e50dab1e28070ae0c838b  ./README.md
+b27967c81d1377275a61e22f955374c45fdc3e187eba4fcce7bd489b5b3d5a05  ./recipes/build-qtextra.sh
+418553562311ff3e4a9d9c5c893c854bfd079e14125d347d8d8c02ddaf9d0b06  ./recipes/prepare-qtextra.py
+ebcacd987b72001de9250e047e4044e801da0dfb1bbc2499ff85ce16eb4709c4  ./recipes/proposed-qtextra-arm64.yml
+54081d1a57545322ffaf1e3ed5bd11bd5cadfa0bd1934c7b56043b738e1d06d1  ./recipes/verify-qtaddons-artifact.py
+54a92886c9d9b9a9c6b99386e77ed300e642248eaa85ec82071c858c40876538  ./reference/qtaddons-artifact.sha256
+b6aae4b0198dfb7575321f0f3fbd43845dcf3d2094ea9d4e8122cf72c1fb3eb2  ./reference/qtextra-source-lock.json

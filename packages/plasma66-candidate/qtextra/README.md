@@ -1,0 +1,2 @@
+# Native Qt 6.10.3 multimedia, connectivity, speech, virtual keyboard and charts candidate
+Inputs are the exact verified ARM64 Noble Qt add-on review artifact from run 52818601679, 18268504179, SHA256 bc4f721da22020bea94525a0f2a45fdfe2a303e25ef6bae60d987f38877b6fdc; 36 manifest entries, 10,674 payload files, 269 AArch64 ELFs, glibc <= 2.39, all 9,220 previous files unchanged. Includes both private prefixes and exact source archive pins / published QtConnectivity fix. Native CI uses signed Noble apt only. No system replacement, no Switch GPU claim, no publication.

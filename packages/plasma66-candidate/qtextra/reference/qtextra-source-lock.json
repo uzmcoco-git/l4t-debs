@@ -1,0 +1,44 @@
+[
+  {
+    "filename": "qtmultimedia-everywhere-src-6.10.3.tar.xz",
+    "url": "https://download.qt.io/archive/qt/6.10/6.10.3/submodules/qtmultimedia-everywhere-src-6.10.3.tar.xz",
+    "sha256": "dd228fe54051e8834ca53e558794742c8814f217849f9dfa8f9a9df80441903a",
+    "size": 9914688,
+    "metadata_url": "https://download.qt.io/archive/qt/6.10/6.10.3/submodules/qtmultimedia-everywhere-src-6.10.3.tar.xz.meta4"
+  },
+  {
+    "filename": "qtconnectivity-everywhere-src-6.10.3.tar.xz",
+    "url": "https://download.qt.io/archive/qt/6.10/6.10.3/submodules/qtconnectivity-everywhere-src-6.10.3.tar.xz",
+    "sha256": "6f675f3165ca3d06ee7a7bd234e2d58fe72f02e68c1e9c4ccb21fe8b1a93d478",
+    "size": 1058084,
+    "metadata_url": "https://download.qt.io/archive/qt/6.10/6.10.3/submodules/qtconnectivity-everywhere-src-6.10.3.tar.xz.meta4"
+  },
+  {
+    "filename": "qtvirtualkeyboard-everywhere-src-6.10.3.tar.xz",
+    "url": "https://download.qt.io/archive/qt/6.10/6.10.3/submodules/qtvirtualkeyboard-everywhere-src-6.10.3.tar.xz",
+    "sha256": "3298e26dfa4fad2363e3dfb2b55079c54fc8115a4a040d9616e5619f095d8fb5",
+    "size": 3270636,
+    "metadata_url": "https://download.qt.io/archive/qt/6.10/6.10.3/submodules/qtvirtualkeyboard-everywhere-src-6.10.3.tar.xz.meta4"
+  },
+  {
+    "filename": "qtspeech-everywhere-src-6.10.3.tar.xz",
+    "url": "https://download.qt.io/archive/qt/6.10/6.10.3/submodules/qtspeech-everywhere-src-6.10.3.tar.xz",
+    "sha256": "6616e435bd6069aac4357cd35f7cb6c01a77e804fa57c5f58d8b8031f2036c1d",
+    "size": 248140,
+    "metadata_url": "https://download.qt.io/archive/qt/6.10/6.10.3/submodules/qtspeech-everywhere-src-6.10.3.tar.xz.meta4"
+  },
+  {
+    "filename": "CVE-2026-13326-qtconnectivity-6.10.diff",
+    "url": "https://download.qt.io/archive/qt/6.10/CVE-2026-13326-qtconnectivity-6.10.diff",
+    "sha256": "84b4a8873ef7a2cb9f7060419ed7d99c3f46f238bce74c4aab62d2d649072c2a",
+    "size": 3594,
+    "metadata_url": "https://download.qt.io/archive/qt/6.10/CVE-2026-13326-qtconnectivity-6.10.diff.meta4"
+  },
+  {
+    "filename": "qtcharts-everywhere-src-6.10.3.tar.xz",
+    "url": "https://download.qt.io/archive/qt/6.10/6.10.3/submodules/qtcharts-everywhere-src-6.10.3.tar.xz",
+    "sha256": "ab64abd0ff99f90cf290041f5e4283a702f6c2434d30eb460fd3765081e86f15",
+    "size": 4651520,
+    "metadata_url": "https://download.qt.io/archive/qt/6.10/6.10.3/submodules/qtcharts-everywhere-src-6.10.3.tar.xz.meta4"
+  }
+]
