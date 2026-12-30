@@ -16,3 +16,22 @@ Priority: required
 Homepage: https://gitlab.com/switchroot
 Description: Switch L4T Bootstack and Kernel Support
 
+Package: switch-joystick-mouse
+Version: 1.2-2
+Architecture: all
+Maintainer: CTCaer <ctcaer@gmail.com>
+Pre-Depends: xserver-xorg-input-joystick (>= 2:1.6.4)
+Depends: python3
+Filename: pool/noble/main/s/switch-joystick-mouse/switch-joystick-mouse_1.2-2_all.deb
+Size: 6484
+MD5sum: 765a0eb143d53461a25d617cbd962c6a
+SHA1: cae4cd6a647d6d7f332f321b58c2765aa5d210a5
+SHA256: 1bffbdd291c4113e9e22e69a877d57baf40a7f33715fcc2c6238805a8fa294dd
+Section: embedded
+Priority: required
+Description: Mouse/Keyboard mappings for Nintendo Switch
+ Add supports for mapping Joycon/Procon/Xbox/PS/GC to Mouse/Keyboard.
+ Save per-user joystick calibration and restore it at desktop login.
+Build-Depends: debhelper (>= 10)
+Standards-Version: 4.1.2
+
