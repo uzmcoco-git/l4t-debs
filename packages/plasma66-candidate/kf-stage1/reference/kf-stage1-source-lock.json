@@ -1,0 +1,66 @@
+{
+  "version": "6.24.1",
+  "signer_primary": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+  "sources": [
+    {
+      "name": "extra-cmake-modules",
+      "file": "extra-cmake-modules-6.24.1.tar.xz",
+      "sha256": "796a161aa68144997cb81372b2ff8599e0ffb36da73c3709d168a12679019e26",
+      "sig_sha256": "4e11c8b189eefe9cdb965c0074a6967921618f1d967c1ba6a819aca79446d8e6",
+      "primary": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "signing_key": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "size": 339600,
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/extra-cmake-modules-6.24.1.tar.xz"
+    },
+    {
+      "name": "attica",
+      "file": "attica-6.24.1.tar.xz",
+      "sha256": "4081f4e96aeed1b2e64f5184647d87f48abbc2494605552f985965916d4e75c9",
+      "sig_sha256": "1b7c390c65e25a4d466ba521460395057f3c608851d3b635830f6fbd0bbe73c1",
+      "primary": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "signing_key": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "size": 69484,
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/attica-6.24.1.tar.xz"
+    },
+    {
+      "name": "karchive",
+      "file": "karchive-6.24.1.tar.xz",
+      "sha256": "5b1edcae5bbc8c6e264252ef52f933867bdac0e73b5bd8ffddb30b4cd2513441",
+      "sig_sha256": "957df8699f197f92bb9d1bcb5d7c824e95713e6675d8b790446bacef123da28d",
+      "primary": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "signing_key": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "size": 1150360,
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/karchive-6.24.1.tar.xz"
+    },
+    {
+      "name": "kcodecs",
+      "file": "kcodecs-6.24.1.tar.xz",
+      "sha256": "de6a83552df0d29a2e277d910d10fc0f20e7054d737ddef093079f39dbb90342",
+      "sig_sha256": "935b3f5fe504904636551a2b12afab2f74695c238f1be8eb05c8dac6807d673e",
+      "primary": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "signing_key": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "size": 2486816,
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kcodecs-6.24.1.tar.xz"
+    },
+    {
+      "name": "kcoreaddons",
+      "file": "kcoreaddons-6.24.1.tar.xz",
+      "sha256": "5db2bb5e1134519af100d52f6b744ef8f93f94331db760ef224c4fb60da1c674",
+      "sig_sha256": "8a512ac68faa19e14a7ae85c7db068283f689006768d7a4fb8be5560eb300a0c",
+      "primary": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "signing_key": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "size": 2526504,
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kcoreaddons-6.24.1.tar.xz"
+    },
+    {
+      "name": "kconfig",
+      "file": "kconfig-6.24.1.tar.xz",
+      "sha256": "4578284e4f277fff8a8d96431c93a894aa78f6c83f37e4feb28f2230c2c9d2d1",
+      "sig_sha256": "8796619e731f7f2db071a204c957a380651ee4efc21ecdf45e4a218912d4bf3c",
+      "primary": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "signing_key": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "size": 377516,
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kconfig-6.24.1.tar.xz"
+    }
+  ]
+}

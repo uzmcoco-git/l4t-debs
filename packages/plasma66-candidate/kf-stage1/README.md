@@ -1,0 +1,3 @@
+# KDE Frameworks 6.24.1 native Noble ARM64 stage 1 (candidate only)
+
+Authenticates official KDE source tarballs and detached signatures; accepts the exact Qt 6.10.3 + Wayland 1.26.0 review artifact 18274910168 with 12,229 payload checksums and 306 ARM64 ELFs. Builds ECM, Attica, KArchive, KCodecs, KCoreAddons and KConfig with Qt6 private SDK under /opt/switch-plasma6. KCoreAddons Python binding is deliberately deferred until coherent Shiboken/PySide is available; native C++ and QML remain enabled. ECM documentation and automated suites are deferred; consumer smoke validates actual installed CMake packages and libraries. No foreign distro packages, no changes to the Switch, no publication or DEB completion claim.
