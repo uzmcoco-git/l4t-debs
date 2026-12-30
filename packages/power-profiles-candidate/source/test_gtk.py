@@ -29,3 +29,40 @@ pm.current="0"; fm.current="0"; c.refresh()
 assert c.power["0"].get_active() and c.fan["0"].get_active()
 assert len(pm.calls)==1 and len(fm.calls)==1 and helper.writes==[]
 print("Actual GTK3 menu construction, six independent choices and no accidental hardware dispatch: PASS")
+
+# The exact startup constructor is tested against a fake AppIndicator3:
+# only the nvpmodel identifier gets the themed icon, all arguments and
+# the separate settings icon/title are retained.
+import ast
+wrapper_path = pathlib.Path(__file__).with_name("switch-bsp-indicator")
+root = ast.parse(wrapper_path.read_bytes())
+new_node = next(n for n in ast.walk(root)
+                if isinstance(n, ast.FunctionDef) and n.name == "titled_new")
+class MockAppIndicator:
+    def set_title(self, title):
+        self.title = title
+calls = []
+def original_new(identifier, icon_name, *args, **kwargs):
+    calls.append((identifier, icon_name, args, kwargs))
+    return MockAppIndicator()
+scope = dict(original_new=original_new, display_titles=m["titles"])
+exec(compile(ast.Module(body=[new_node], type_ignores=[]), str(wrapper_path), "exec"), scope)
+make = scope["titled_new"]
+power = make("nvpmodel", "/vendor/profiles.svg", "SYSTEM_SERVICES")
+settings = make("nvpmodel_apps", "/vendor/switch.svg", "SYSTEM_SERVICES")
+unrelated = make("other", "other-icon", "SYSTEM_SERVICES", example=True)
+assert calls == [
+    ("nvpmodel", "speedometer", ("SYSTEM_SERVICES",), {}),
+    ("nvpmodel_apps", "/vendor/switch.svg", ("SYSTEM_SERVICES",), {}),
+    ("other", "other-icon", ("SYSTEM_SERVICES",), {"example": True}),
+]
+assert power.title == m["titles"]["nvpmodel"]
+assert settings.title == m["titles"]["nvpmodel_apps"]
+assert not hasattr(unrelated, "title")
+for theme_name in ("breeze", "breeze-dark"):
+    theme = Gtk.IconTheme.new()
+    theme.set_custom_theme(theme_name)
+    assert theme.has_icon("speedometer"), theme_name
+    pixbuf = theme.load_icon("speedometer", 22, Gtk.IconLookupFlags.FORCE_SIZE)
+    assert pixbuf.get_width() == 22 and pixbuf.get_height() == 22
+print("GTK Breeze light/dark 22px themed icon lookup and exact indicator-only constructor routing: PASS")

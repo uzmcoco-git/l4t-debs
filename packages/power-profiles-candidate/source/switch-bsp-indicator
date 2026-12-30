@@ -1,7 +1,7 @@
 #!/usr/bin/python3
 import ast, sys, pathlib, os, hashlib
-titles = {"nvpmodel_apps": "Switch Ayarları", "nvpmodel": "Güç ve Fan Profilleri"}
-english_titles = {"nvpmodel_apps": "Switch Settings", "nvpmodel": "Power and Fan Profiles"}
+titles = {"nvpmodel_apps": "Switch Ayarları", "nvpmodel": "Güç ve Fan"}
+english_titles = {"nvpmodel_apps": "Switch Settings", "nvpmodel": "Power and Fan"}
 
 def session_language(env=None):
     """Choose Turkish only when the session’s preferred message language is Turkish."""
@@ -323,8 +323,10 @@ def main():
     language = session_language()
     display_titles = titles if language == "tr" else english_titles
     original_new = AppIndicator3.Indicator.new
-    def titled_new(identifier, *args, **kwargs):
-        item = original_new(identifier, *args, **kwargs)
+    def titled_new(identifier, icon_name, *args, **kwargs):
+        if identifier == "nvpmodel":
+            icon_name = "speedometer"
+        item = original_new(identifier, icon_name, *args, **kwargs)
         if identifier in display_titles:
             item.set_title(display_titles[identifier])
         return item
