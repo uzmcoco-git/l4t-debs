@@ -1,0 +1,41 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA256
+
+Origin: uzmcoco-git L4T
+Label: uzmcoco-git L4T
+Suite: l4t
+Codename: l4t
+Version: 1.0
+Architectures: arm64 armhf
+Components: noble
+Description: Nintendo Switch L4T Ubuntu Noble custom package overlay
+Date: Wed, 30 Dec 2026 16:20:40 +0000
+MD5Sum:
+ 331c664dd292178ece31c4d8fc6f5745             1506 noble/binary-arm64/Packages
+ 8bce432314332d49aed10723e76c6ccc              761 noble/binary-arm64/Packages.gz
+ f36ae66ca9c2294600161c50d2eea4fa              775 noble/binary-armhf/Packages
+ 351d5a0f6dae971488658a0d334905c6              484 noble/binary-armhf/Packages.gz
+SHA1:
+ a6a3962ec42bcd4e5b2a31053fd333fab9a6263f             1506 noble/binary-arm64/Packages
+ f781c3fd32c5a2a1459e1963ef85464241263472              761 noble/binary-arm64/Packages.gz
+ 5c46b044b2f8dd14513ca6a3557c4e882bbf1451              775 noble/binary-armhf/Packages
+ 1b9a048fb923bd02302be2b66cd98005b0e9f883              484 noble/binary-armhf/Packages.gz
+SHA256:
+ 0570959f4aae88b415ca51b1217a7fa3bcc3038559872806ab671dced62058b2             1506 noble/binary-arm64/Packages
+ 55d665bf950ed6f94c3aa99a3d2a3706c24d3da305e0b3ff3d91d533d3384b8d              761 noble/binary-arm64/Packages.gz
+ 42c0fe7b0cb90a05d2527e47e1b1cd1d13ceebd53847d7f1321b2569f5d04813              775 noble/binary-armhf/Packages
+ 954770885f36caddf8cc3bbfee85c2065a2e5b89c4bd054153826fedfd95f76f              484 noble/binary-armhf/Packages.gz
+-----BEGIN PGP SIGNATURE-----
+
+iQHPBAEBCAA5FiEEvpV5gq948GYnkvYq3ZQ4L5fTbeIFAms1L1gbFIAAAAAABAAO
+bWFudTIsMi41KzEuMTIsMCwzAAoJEN2UOC+X023iLKMMAIS4CP+XqxRmY0JysU49
+lFfx9nHNG68+gq7BB5Bqd46P19Xq/rnu2RfAiEV0mPiIzsehqmSzCVXowphThdSJ
+/W5BJyc1sQp4cJ6cqgkjqip17YDCMqtYcj1L6Rh8quLhlz837iGYlEWwPTrDnBoX
+L33p6JDZn+AfXqEKAoWILQCCG5771L0ZMgAGBX/ziQcw5hKe02yWnbibaE8A0Rw6
+69GOQzhQ6zTUgEVgUBewr87CNedJ8GxsOjSB/auYMRLGLZ2jRCSPBmeI3G0CHWG0
+heXwobq6XQgc1xTUTp7RZ63uWlzqPzTZjG0V2N57b/caD+f3kGmNZltjeazmHsdo
+b6QSPWSXoyvRWXMQD/iEg4QIeI/q7JPB73u7zh2AAMIwBILWEB0Mm9UaPvSPgCsy
+OEnwsOo5wb1NIPIFYk15rtIzFPET8MSHmlM1aDi4Rg1uctVovDhrhWPYaUSZYO8+
+vpzBTo6bOlEIoy+eNovWKitiB1/g+8G0n1qnOw040LaP+g==
+=8fXR
+-----END PGP SIGNATURE-----

@@ -1,0 +1,34 @@
+Package: switch-bsp
+Version: 5.1.2-37+24.04
+Architecture: all
+Maintainer: theofficialgman <dofficialgman@gmail.com>
+Pre-Depends: nvidia-bsp-32-3 | nvidia-bsp-32-7 | nvidia-bsp-36-5
+Breaks: switch-kernel-headers, switch-kde (<< 1.0-11), switch-unity (<< 1.0-9), switch-touch-rules (<< 2.0), switch-dock-handler (<< 3.0-1)
+Replaces: switch-kernel-headers
+Provides: switch-kernel-headers, linux-headers
+Filename: pool/noble/s/switch-bsp/switch-bsp_5.1.2-37+24.04_all.deb
+Size: 42668886
+MD5sum: 9bd8af6ddf8370f6d4aa3e55d92d02c5
+SHA1: e7c06acb15b188cb5330dd679cac71f6e531b186
+SHA256: 53a1c13aa5d05960936f730a7cf48d33cde190c60d93555e3d3e443a8f9fb583
+Section: embedded
+Priority: required
+Homepage: https://gitlab.com/switchroot
+Description: Switch L4T Bootstack and Kernel Support
+
+Package: switch-kde
+Version: 1.0-17+24.04
+Architecture: arm64
+Maintainer: theofficialgman <dofficialgman@gmail.com>
+Depends: plasma-desktop, sddm, switch-sddm-rule, onboard, plasma-discover-backend-flatpak, fuse3, libfuse2, wireplumber, pipewire, pipewire-audio
+Conflicts: plasma-discover-backend-snap, plasma-discover-backend-fwupd
+Filename: pool/noble/s/switch-kde/switch-kde_1.0-17+24.04_arm64.deb
+Size: 2090660
+MD5sum: 6fd31583500293ab2e9d1a07c362d74c
+SHA1: 646e746350be5c3ae05553e99854e97ad2530da5
+SHA256: 2a76178b68ea9fcb92906ba402861644f13eb9561557b1ac4340885c2b8daa67
+Section: embedded
+Priority: required
+Homepage: https://gitlab.com/switchroot
+Description: Metapackage for KDE only Nintendo Switch configuration packages
+
