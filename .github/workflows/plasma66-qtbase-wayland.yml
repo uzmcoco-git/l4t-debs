@@ -1,0 +1,77 @@
+name: Native Noble ARM64 Qtbase XCB and Wayland SDK repair
+on:
+  push:
+    branches: [candidate/plasma66-noble]
+    paths:
+      - 'packages/plasma66-qtbase-wayland/**'
+      - '.github/workflows/plasma66-qtbase-wayland.yml'
+permissions:
+  contents: read
+jobs:
+  qtbase-wayland:
+    if: github.repository == 'uzmcoco-git/l4t-debs' && github.ref == 'refs/heads/candidate/plasma66-noble'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install signed Noble prerequisites
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          mapfile -t deps < packages/plasma66-candidate/recipes/noble-qtbase-build-deps.txt
+          extra=(libwayland-dev libwayland-bin wayland-protocols xvfb xauth meson libffi-dev libexpat1-dev libxml2-dev gpg gpgv)
+          sudo apt-get -s install --no-install-recommends "${deps[@]}" "${extra[@]}"
+          sudo apt-get install -y --no-install-recommends "${deps[@]}" "${extra[@]}"
+          pkg-config --atleast-version=1.15 wayland-client
+          wayland-scanner --version
+          pkg-config --modversion wayland-client wayland-server wayland-protocols | tee "$RUNNER_TEMP/system-wayland-versions.log"
+          apt-cache policy libwayland-dev libwayland-bin wayland-protocols xvfb xauth > "$RUNNER_TEMP/apt-policy.log"
+          df -h
+      - name: Authenticate official Wayland 1.26.0 release
+        run: python3 packages/plasma66-qtbase-wayland/recipes/prepare-wayland.py "$RUNNER_TEMP/wayland-source"
+      - name: Build and test isolated native Wayland SDK
+        run: bash packages/plasma66-qtbase-wayland/recipes/build-wayland-private.sh "$RUNNER_TEMP/wayland-source" "$RUNNER_TEMP/wayland-out"
+      - name: Prepare exact Qtbase source and six CVEs
+        run: python3 packages/plasma66-qtbase-wayland/recipes/prepare-qtbase.py "$RUNNER_TEMP/qtbase-downloads" "$RUNNER_TEMP/qtbase-source" --fetch
+      - name: Native ARM64 Qtbase repair
+        run: bash packages/plasma66-qtbase-wayland/recipes/build-qtbase-wayland.sh "$RUNNER_TEMP/qtbase-source" "$RUNNER_TEMP/wayland-out" "$RUNNER_TEMP/qtbase-out"
+      - name: Verify exact public/private WaylandClient SDK and XCB default
+        run: bash packages/plasma66-qtbase-wayland/recipes/test-qtbase-wayland.sh "$RUNNER_TEMP/qtbase-out"
+      - name: Assemble one exact review artifact directory
+        run: |
+          set -euo pipefail
+          r=packages/plasma66-qtbase-wayland
+          out="$RUNNER_TEMP/qtbase-out"
+          review="$RUNNER_TEMP/qtbase-review"
+          mkdir "$review" "$review/corresponding-source" "$review/probes" "$review/wayland-logs"
+          tar -C "$out" -czf "$review/qtbase-payload.tar.gz" payload
+          cp "$out/payload.sha256" "$out/VERIFIED-SOURCE.json" "$out/VERIFIED-WAYLAND-SOURCE.json" "$out/"*.log "$review/"
+          cp "$RUNNER_TEMP/system-wayland-versions.log" "$RUNNER_TEMP/apt-policy.log" "$review/"
+          cp "$RUNNER_TEMP/wayland-out/"*.log "$RUNNER_TEMP/wayland-source/signature-status.log" "$review/wayland-logs/"
+          cp "$RUNNER_TEMP/qtbase-downloads/"* "$RUNNER_TEMP/wayland-source/downloads/"* "$review/corresponding-source/"
+          cp "$r/reference/"*.json "$r/recipes/"*.sh "$r/recipes/"*.py "$review/"
+          cp "$r/probes/"* "$review/probes/"
+          cd "$review"
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: success()
+        with:
+          name: qtbase-6.10.3-xcb-wayland-sdk-noble-arm64-review
+          path: ${{ runner.temp }}/qtbase-review/
+          retention-days: 14
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: failure()
+        with:
+          name: qtbase-wayland-repair-failure-logs
+          path: |
+            ${{ runner.temp }}/qtbase-out/*.log
+            ${{ runner.temp }}/system-wayland-versions.log
+            ${{ runner.temp }}/wayland-out/*.log
+            ${{ runner.temp }}/wayland-source/signature-status.log
+            ${{ runner.temp }}/apt-policy.log
+          retention-days: 7
+          if-no-files-found: warn

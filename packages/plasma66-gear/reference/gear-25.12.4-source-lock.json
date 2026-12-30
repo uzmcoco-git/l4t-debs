@@ -1,0 +1,1518 @@
+{
+  "version": "25.12.4",
+  "source_page": "https://kde.org/info/releases-25.12.4/",
+  "signer_primary": "BB3BBC09300B996BB6410F0DA46B764DA84B2EE8",
+  "signing_subkey": "CC3A9DCD1869200ADDB6224C1289A87E760890E1",
+  "public_key_url": "https://keys.openpgp.org/vks/v1/by-fingerprint/BB3BBC09300B996BB6410F0DA46B764DA84B2EE8",
+  "public_key_sha256": "c6534bf093ee522954c9d826d4e2f85717a409715098fd1204ca000603b47f98",
+  "sources": [
+    {
+      "name": "accessibility-inspector",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/accessibility-inspector-25.12.4.tar.xz",
+      "sha256": "df7622ca9a7e43e54d2f8f32e89d17abe176e371c6776aa4d5a42e46ec9b7d34",
+      "size_display": "92kB"
+    },
+    {
+      "name": "akonadi",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/akonadi-25.12.4.tar.xz",
+      "sha256": "215f3b82f38898aee9ce7c3432c89e9b99f702e5745b6cff8a462fba8a0e2d17",
+      "size_display": "1.6MB"
+    },
+    {
+      "name": "akonadi-calendar",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/akonadi-calendar-25.12.4.tar.xz",
+      "sha256": "e64399661aa8ad84bd95192250f55ad2d6a7b32e32acc6d780b33244a57f08b8",
+      "size_display": "530kB"
+    },
+    {
+      "name": "akonadi-calendar-tools",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/akonadi-calendar-tools-25.12.4.tar.xz",
+      "sha256": "74cf0b863586318b2b64344d3e834b304b1e95bd98f6cac4465aad61cd55df2c",
+      "size_display": "267kB"
+    },
+    {
+      "name": "akonadiconsole",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/akonadiconsole-25.12.4.tar.xz",
+      "sha256": "50fae69bca6f5fe933d7a767fb9bcc834c139e1d9d3e8730770684ea0776c4af",
+      "size_display": "326kB"
+    },
+    {
+      "name": "akonadi-contacts",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/akonadi-contacts-25.12.4.tar.xz",
+      "sha256": "4804de2b33a58b98559970dc48862dc756b1408b5ffadc50287190372ac64ed6",
+      "size_display": "429kB"
+    },
+    {
+      "name": "akonadi-import-wizard",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/akonadi-import-wizard-25.12.4.tar.xz",
+      "sha256": "6ebecd70d006b6a534fd5bcd2d1cd8b18f5beb14090c0cad75028b89fdd3c7fa",
+      "size_display": "488kB"
+    },
+    {
+      "name": "akonadi-mime",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/akonadi-mime-25.12.4.tar.xz",
+      "sha256": "4d2a5877f8a97abf1114d19ff7fee882accabf8b7da52e967a12cfadcc85e589",
+      "size_display": "177kB"
+    },
+    {
+      "name": "akonadi-search",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/akonadi-search-25.12.4.tar.xz",
+      "sha256": "fbe0aeec2c927ee1f50937a447a4f46680e1ad62bf4ba47745fd834226e4e30b",
+      "size_display": "113kB"
+    },
+    {
+      "name": "akregator",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/akregator-25.12.4.tar.xz",
+      "sha256": "1b15e6d3b961e0d326f74801ac910715a8faf1d96debfbed4bb0604356332d09",
+      "size_display": "2.0MB"
+    },
+    {
+      "name": "alligator",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/alligator-25.12.4.tar.xz",
+      "sha256": "3750be94b07be2c01fde6ce7d40cfaa939675d5b74e2af66ea7a1dcb608bdd74",
+      "size_display": "241kB"
+    },
+    {
+      "name": "analitza",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/analitza-25.12.4.tar.xz",
+      "sha256": "945c738c7a91b8f944a4145aa8e30bab073d611c8abe7647b53c65a3c07bf9b3",
+      "size_display": "361kB"
+    },
+    {
+      "name": "angelfish",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/angelfish-25.12.4.tar.xz",
+      "sha256": "d7463a679f761b895ae853de82b154f3a1418ea5fa2cadb4c3317d9edc65ce60",
+      "size_display": "300kB"
+    },
+    {
+      "name": "arianna",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/arianna-25.12.4.tar.xz",
+      "sha256": "c95ab5d980482e71b5fa5d8c996c2c510faf216e6b06c8557b85fc693112b9cd",
+      "size_display": "1.1MB"
+    },
+    {
+      "name": "ark",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/ark-25.12.4.tar.xz",
+      "sha256": "76b02bfa0bc201f2257b342eaf4fb86ffd7f7092e388ebb3578eca382cecaa0b",
+      "size_display": "2.8MB",
+      "bytes": 3017136,
+      "verified": "SHA256 and detached OpenPGP signature"
+    },
+    {
+      "name": "artikulate",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/artikulate-25.12.4.tar.xz",
+      "sha256": "2afd4acc8e3e605f4a229f8accd940dc249701ba2b41ef05c6849cbb2f843658",
+      "size_display": "1.0MB"
+    },
+    {
+      "name": "audex",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/audex-25.12.4.tar.xz",
+      "sha256": "1a066640716e19c2ce71514e4a8af27a5408c0d73cac74e6783d9072044a31ce",
+      "size_display": "737kB"
+    },
+    {
+      "name": "audiocd-kio",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/audiocd-kio-25.12.4.tar.xz",
+      "sha256": "9dee394240805bf359fbe2dd660104ffca5799c77c983c980d90599a7d9d8203",
+      "size_display": "571kB"
+    },
+    {
+      "name": "audiotube",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/audiotube-25.12.4.tar.xz",
+      "sha256": "ac07922820627b40445c43650fa399f31bdeac050276d199eb62014726f5db88",
+      "size_display": "156kB"
+    },
+    {
+      "name": "baloo-widgets",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/baloo-widgets-25.12.4.tar.xz",
+      "sha256": "bd45a4b9e3a07e7829b314bbae929afecaf59e50800748325461de9a5b831eb6",
+      "size_display": "271kB"
+    },
+    {
+      "name": "blinken",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/blinken-25.12.4.tar.xz",
+      "sha256": "e2546cbfd110473be8225b1782c9e7d94e58328b06989099e4d9142627e42650",
+      "size_display": "2.5MB"
+    },
+    {
+      "name": "bomber",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/bomber-25.12.4.tar.xz",
+      "sha256": "4ea9598629a4e908179e4192cb8de16edf96c3837b695603b45dfb793f4a6bbf",
+      "size_display": "820kB"
+    },
+    {
+      "name": "bovo",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/bovo-25.12.4.tar.xz",
+      "sha256": "e0fece84b80dfdb47e98be562e21a013e03f2aa9c769d3e4386289a289da2d22",
+      "size_display": "219kB"
+    },
+    {
+      "name": "calendarsupport",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/calendarsupport-25.12.4.tar.xz",
+      "sha256": "87bc2f5afe8a6e1c25d545a4d120be5a990a1563b59aca8657d84a4d551c69a0",
+      "size_display": "968kB"
+    },
+    {
+      "name": "calindori",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/calindori-25.12.4.tar.xz",
+      "sha256": "39cfdd8c8b2e169cf4c17691864d2a267947f9e82046259cb1e5d85e39161d7b",
+      "size_display": "443kB"
+    },
+    {
+      "name": "calligra",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/calligra-25.12.4.tar.xz",
+      "sha256": "0a76c4fffb0c0640168ac96ca827819ece0a8f078d867fdd3823ff34c42e3573",
+      "size_display": "55MB"
+    },
+    {
+      "name": "cantor",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/cantor-25.12.4.tar.xz",
+      "sha256": "c89030f7cb4c8cef9e7991aafaeebd2ac9e462347931ffd51961de006d28e0d6",
+      "size_display": "10MB"
+    },
+    {
+      "name": "colord-kde",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/colord-kde-25.12.4.tar.xz",
+      "sha256": "ce6d33f8942427d4beb9fd8cc19e31a9d6e65bdfbf033aad0482620f393b4e35",
+      "size_display": "117kB"
+    },
+    {
+      "name": "dolphin",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/dolphin-25.12.4.tar.xz",
+      "sha256": "86a07172b3d0646ba396412a8fb1cddd8c2b8ba2651d913ccbdb22ec34d75c55",
+      "size_display": "5.6MB",
+      "bytes": 5877988,
+      "verified": "SHA256 and detached OpenPGP signature"
+    },
+    {
+      "name": "dolphin-plugins",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/dolphin-plugins-25.12.4.tar.xz",
+      "sha256": "895cc45d34e56a793e27d7b35d488e104fd8aed90e5736f4fa9255bb07683c77",
+      "size_display": "325kB"
+    },
+    {
+      "name": "dragon",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/dragon-25.12.4.tar.xz",
+      "sha256": "97a7ed7db709a66ab2b7a72acd2b0253b52637375cb22649d91561a5643882ed",
+      "size_display": "148kB"
+    },
+    {
+      "name": "elisa",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/elisa-25.12.4.tar.xz",
+      "sha256": "18964c678dae88288279e556fc1c243c36c8e322f5caea2773f709a966be5c05",
+      "size_display": "1.4MB"
+    },
+    {
+      "name": "eventviews",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/eventviews-25.12.4.tar.xz",
+      "sha256": "6ac8e6a43bd2fc4f238843f43ecd45baca4b645843f41e4c74c9e7c4a60b7e85",
+      "size_display": "522kB"
+    },
+    {
+      "name": "falkon",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/falkon-25.12.4.tar.xz",
+      "sha256": "71140394a763795a83d2afe22ebd5b4741957d959ba54c66fe7ebe911e5b1200",
+      "size_display": "2.5MB"
+    },
+    {
+      "name": "ffmpegthumbs",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/ffmpegthumbs-25.12.4.tar.xz",
+      "sha256": "2251876c32ad29082efa3e8933c6943c2890d1acdf9f5f0cca2a7a1b4a3a88d9",
+      "size_display": "34kB"
+    },
+    {
+      "name": "filelight",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/filelight-25.12.4.tar.xz",
+      "sha256": "7f96f8ac2fc9aae61259d7ba02aaec72cd279218532147971c8173c63d4749c6",
+      "size_display": "675kB"
+    },
+    {
+      "name": "francis",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/francis-25.12.4.tar.xz",
+      "sha256": "09ea97678a91070dd3f48cca0cb3eabfb1870cd071978acf7bcb33bbd067aad8",
+      "size_display": "116kB"
+    },
+    {
+      "name": "ghostwriter",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/ghostwriter-25.12.4.tar.xz",
+      "sha256": "00bcda05654607bcca753df9d14d38036de6acb54a3831a79c6668c5a92e9bb5",
+      "size_display": "2.6MB"
+    },
+    {
+      "name": "granatier",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/granatier-25.12.4.tar.xz",
+      "sha256": "0160474ccc870bd6a9dca2c635013320a3c0b3bca0f5d0de014747cf255a1aa5",
+      "size_display": "1.9MB"
+    },
+    {
+      "name": "grantlee-editor",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/grantlee-editor-25.12.4.tar.xz",
+      "sha256": "799a6eb0f0b837c73dd3a8ff579baa23dd6bdb2578eca5d047538ccc3a7bfb44",
+      "size_display": "127kB"
+    },
+    {
+      "name": "grantleetheme",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/grantleetheme-25.12.4.tar.xz",
+      "sha256": "6e0047443424122b14943836439f8b6685ef5492e3ce16c23cc6cc4718ff7ccb",
+      "size_display": "64kB"
+    },
+    {
+      "name": "gwenview",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/gwenview-25.12.4.tar.xz",
+      "sha256": "bbe24c0eae0e99cbd0fde9ed87d916d4b10c9f2b741db3263f2125aabaec888e",
+      "size_display": "6.2MB",
+      "bytes": 6536400,
+      "verified": "SHA256 and detached OpenPGP signature"
+    },
+    {
+      "name": "incidenceeditor",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/incidenceeditor-25.12.4.tar.xz",
+      "sha256": "5446716d419f6ff8be3a573aaf7abd4253012f6e7d0b50a7f3e4c604a30e5304",
+      "size_display": "590kB"
+    },
+    {
+      "name": "isoimagewriter",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/isoimagewriter-25.12.4.tar.xz",
+      "sha256": "190312dafbbf2faf1e15a0e913e8cbbbeedd405b4ccba8c064c269a7f9c313b3",
+      "size_display": "462kB"
+    },
+    {
+      "name": "itinerary",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/itinerary-25.12.4.tar.xz",
+      "sha256": "1db653bd828e120eba2fe444a16d4dbb474d6c55fb3673ad9a742609fe670d7d",
+      "size_display": "920kB"
+    },
+    {
+      "name": "juk",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/juk-25.12.4.tar.xz",
+      "sha256": "45f926d7a73fc70a63d3a640fcd07f3bf7595bcfa50171c078fb59a51bb62d4a",
+      "size_display": "1.8MB"
+    },
+    {
+      "name": "k3b",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/k3b-25.12.4.tar.xz",
+      "sha256": "e52131f43e27e11170b33156e7384bf63839fe62101c93a93d601228188b965b",
+      "size_display": "10MB"
+    },
+    {
+      "name": "kaccounts-integration",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kaccounts-integration-25.12.4.tar.xz",
+      "sha256": "17430f69880b87a8b0ab4326001b38ecc960db9019f9d79d4cb3507d62d591ac",
+      "size_display": "92kB"
+    },
+    {
+      "name": "kaccounts-providers",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kaccounts-providers-25.12.4.tar.xz",
+      "sha256": "3f25d71f5ec1e176e42fb214e54d0c4e02e1a51ccda8423afea42cc47ea02eaf",
+      "size_display": "67kB"
+    },
+    {
+      "name": "kaddressbook",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kaddressbook-25.12.4.tar.xz",
+      "sha256": "0a38cab457b1ab73d0fc185b9c14496887a1e94fb5dc1261690b0b07404da78b",
+      "size_display": "3.3MB"
+    },
+    {
+      "name": "kajongg",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kajongg-25.12.4.tar.xz",
+      "sha256": "4a475c805e58f8a773bff5748f5375797dc029455f57cd2aae4975e807ac45fd",
+      "size_display": "4.4MB"
+    },
+    {
+      "name": "kalarm",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kalarm-25.12.4.tar.xz",
+      "sha256": "af84c944b8fe98cf9f2f14d785e62683f223f18b0d24b211d98002f6d100e8bf",
+      "size_display": "2.5MB"
+    },
+    {
+      "name": "kalgebra",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kalgebra-25.12.4.tar.xz",
+      "sha256": "c7186c3c5327bf4dbb3f2a51bec1c7af7f53a8c47982d91a38b8596fc7579751",
+      "size_display": "929kB"
+    },
+    {
+      "name": "kalk",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kalk-25.12.4.tar.xz",
+      "sha256": "dd5289eb3759ac14aa0479d86f46c7e372da7addb8d143e1d16c8bee5d36cce6",
+      "size_display": "82kB"
+    },
+    {
+      "name": "kalm",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kalm-25.12.4.tar.xz",
+      "sha256": "122ac15f9f660dfc7460377a580a221cdcad33bca04e7e82c51923791d065d89",
+      "size_display": "100kB"
+    },
+    {
+      "name": "kalzium",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kalzium-25.12.4.tar.xz",
+      "sha256": "93ee810e2bc2c2fc2bd88f2ca658341f5365a06b2b49e5b80824198e3992d7ea",
+      "size_display": "21MB"
+    },
+    {
+      "name": "kamera",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kamera-25.12.4.tar.xz",
+      "sha256": "fac7ef6a74c42742f0433eab16d425a54af0b6ac63c1e16c15bdb3c2d4858f7c",
+      "size_display": "129kB"
+    },
+    {
+      "name": "kamoso",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kamoso-25.12.4.tar.xz",
+      "sha256": "8bc4b87f77aa290746e2b03501cb0df5f627f7e0cb979a89a669f19b0a6cc7d6",
+      "size_display": "209kB"
+    },
+    {
+      "name": "kanagram",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kanagram-25.12.4.tar.xz",
+      "sha256": "0016e93e5ff4e440bdba8b713b84322c30a48f1d05323035c66f67d94325d3ae",
+      "size_display": "7.4MB"
+    },
+    {
+      "name": "kapman",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kapman-25.12.4.tar.xz",
+      "sha256": "0f12714b82af0a2cc5111353c6ff0d0596f9d1e6087594c38e7c36a5ca2f6274",
+      "size_display": "2.0MB"
+    },
+    {
+      "name": "kapptemplate",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kapptemplate-25.12.4.tar.xz",
+      "sha256": "4110baa7ed8e25df96627f0140feb4a079fdedf00c5c274f30df24e78fcbd07a",
+      "size_display": "470kB"
+    },
+    {
+      "name": "kasts",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kasts-25.12.4.tar.xz",
+      "sha256": "707e4c9b74dd6461b5dffc2212f5415c8b442139411ca501b694f7119bea0651",
+      "size_display": "659kB"
+    },
+    {
+      "name": "kate",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kate-25.12.4.tar.xz",
+      "sha256": "d6fc78f68a27af83396cf08cbe3e52baf1fb341c7e1c4695ef25a47b432658e7",
+      "size_display": "8.2MB",
+      "bytes": 8654256,
+      "verified": "SHA256 and detached OpenPGP signature"
+    },
+    {
+      "name": "katomic",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/katomic-25.12.4.tar.xz",
+      "sha256": "e0416a86af9036b8976ca5a120c4c4c83079679ed92025345a8a7a4784100b01",
+      "size_display": "1.3MB"
+    },
+    {
+      "name": "kbackup",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kbackup-25.12.4.tar.xz",
+      "sha256": "1da35ab3f626a4871e9c389f8c1c5daf46385d933d0aea94aecf951d365ccd46",
+      "size_display": "393kB"
+    },
+    {
+      "name": "kblackbox",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kblackbox-25.12.4.tar.xz",
+      "sha256": "21697b1fd8fe818ed8c9944765af69b55360f1cb7176569549d9067adbee7d24",
+      "size_display": "543kB"
+    },
+    {
+      "name": "kblocks",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kblocks-25.12.4.tar.xz",
+      "sha256": "c341a8577a79aa74bbf20cdb7b158d0fd6edfca57e9a8d6be6fc188398e89783",
+      "size_display": "2.0MB"
+    },
+    {
+      "name": "kbounce",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kbounce-25.12.4.tar.xz",
+      "sha256": "20d2c710100ea9bc45c1a6f04cf3076539d269d4f413835a811132b68657712e",
+      "size_display": "3.1MB"
+    },
+    {
+      "name": "kbreakout",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kbreakout-25.12.4.tar.xz",
+      "sha256": "80e6c47c780969fb2dcb9912fa5f72a5d1113b211e96fae83fc1bb7e66adec8c",
+      "size_display": "2.4MB"
+    },
+    {
+      "name": "kbruch",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kbruch-25.12.4.tar.xz",
+      "sha256": "fdd9802ceb61cd0fa711d28e8ec531f77a64fd0a2ec049007fbf74fe37aa2eca",
+      "size_display": "4.9MB"
+    },
+    {
+      "name": "kcachegrind",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kcachegrind-25.12.4.tar.xz",
+      "sha256": "cd74760044fb7c45e15f8a723c9cc4d69398a2d2a5cfb82ee79513d7f3b6b168",
+      "size_display": "975kB"
+    },
+    {
+      "name": "kcalc",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kcalc-25.12.4.tar.xz",
+      "sha256": "91a2da1d56084b3a6d93359474543cd82be28c1b884a029c74d43f5e59fa74e3",
+      "size_display": "471kB",
+      "bytes": 483064,
+      "verified": "SHA256 and detached OpenPGP signature"
+    },
+    {
+      "name": "kcalutils",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kcalutils-25.12.4.tar.xz",
+      "sha256": "9dad2e92eb9bc98303c9acc91620b96d8e0e467ce5ec4e352b9c83370d6f53de",
+      "size_display": "358kB"
+    },
+    {
+      "name": "kcharselect",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kcharselect-25.12.4.tar.xz",
+      "sha256": "bb4d586f019e44c37817953677f49734138d7c42b559f264c0a2e39ca2db12c6",
+      "size_display": "467kB"
+    },
+    {
+      "name": "kclock",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kclock-25.12.4.tar.xz",
+      "sha256": "2129f169ed1d46c2f9a238ef439b36c0e2db4969f9c7e3d0815070665a148d17",
+      "size_display": "705kB"
+    },
+    {
+      "name": "kcolorchooser",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kcolorchooser-25.12.4.tar.xz",
+      "sha256": "8ab6cec2594469ed630f930530bb5404d2988f4e7a9bb43bf51428dc03c3d09d",
+      "size_display": "35kB"
+    },
+    {
+      "name": "kcron",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kcron-25.12.4.tar.xz",
+      "sha256": "df5f15d7b184d3988a11b80035718561cf2cb6e1a10c78482ab5e87254fdcabc",
+      "size_display": "877kB"
+    },
+    {
+      "name": "kdebugsettings",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kdebugsettings-25.12.4.tar.xz",
+      "sha256": "59a8b705490a857bcda0c90e052ec632644421f4785cd95071ac3d030652f5dd",
+      "size_display": "120kB"
+    },
+    {
+      "name": "kdeconnect-kde",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kdeconnect-kde-25.12.4.tar.xz",
+      "sha256": "74fe20604c3b4e2aa404244bde1bf26b0c877a542572cc39fdd7c708c007f224",
+      "size_display": "629kB"
+    },
+    {
+      "name": "kde-dev-scripts",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kde-dev-scripts-25.12.4.tar.xz",
+      "sha256": "1b52ebfa9a87f06bc074dbc840fb5faff7f61d73edf5db9ec0d97d419454ff7d",
+      "size_display": "368kB"
+    },
+    {
+      "name": "kde-dev-utils",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kde-dev-utils-25.12.4.tar.xz",
+      "sha256": "288dc5f5ded496cff159aad1baf5ad29077272ccbc72bea66eec83ae44ab28d0",
+      "size_display": "75kB"
+    },
+    {
+      "name": "kdeedu-data",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kdeedu-data-25.12.4.tar.xz",
+      "sha256": "f36df0415e1fe0af52efe5e5138f2f450b2aa95310cdeeb3e89f878cc83d2acb",
+      "size_display": "330kB"
+    },
+    {
+      "name": "kdegraphics-mobipocket",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kdegraphics-mobipocket-25.12.4.tar.xz",
+      "sha256": "aaa30a4c0f5e0f57b9ed8f9f1680ba3eb041a902b069ce0d4ef3f3454f27278f",
+      "size_display": "19kB"
+    },
+    {
+      "name": "kdegraphics-thumbnailers",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kdegraphics-thumbnailers-25.12.4.tar.xz",
+      "sha256": "56ecbff97870f1dd8fba7b5f0258e43716fe51b19865893063f9af9757cca8a7",
+      "size_display": "125kB"
+    },
+    {
+      "name": "kde-inotify-survey",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kde-inotify-survey-25.12.4.tar.xz",
+      "sha256": "a8b32e09fdef471618278c8d9ac703dd6dd27836cefac2ab370473ff61912ae3",
+      "size_display": "233kB"
+    },
+    {
+      "name": "kdenetwork-filesharing",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kdenetwork-filesharing-25.12.4.tar.xz",
+      "sha256": "7efccee6c03e9fea2dbbf03fbc27ceb7234d74efd52bc4956525dc53339902bd",
+      "size_display": "504kB"
+    },
+    {
+      "name": "kdenlive",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kdenlive-25.12.4.tar.xz",
+      "sha256": "4d6e22f697f48a6d0b47785b014ecaa142e4173bc98c877aa1680354d3d7b55a",
+      "size_display": "13MB"
+    },
+    {
+      "name": "kdepim-addons",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kdepim-addons-25.12.4.tar.xz",
+      "sha256": "62db7c55a39fe7613e9e47f07f145f295cd7b0827512d0c3d7c58db58a973abc",
+      "size_display": "2.5MB"
+    },
+    {
+      "name": "kdepim-runtime",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kdepim-runtime-25.12.4.tar.xz",
+      "sha256": "24cc7a38b0bfca505c5ce90d3985da57aecfda6e1ec585ace5ec0f2ec9cdd4a7",
+      "size_display": "2.3MB"
+    },
+    {
+      "name": "kdesdk-kio",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kdesdk-kio-25.12.4.tar.xz",
+      "sha256": "c74e90bbcbea68e1ffca4d2582d7f73eb1315de31f13b1eb478e29004df317b0",
+      "size_display": "42kB"
+    },
+    {
+      "name": "kdesdk-thumbnailers",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kdesdk-thumbnailers-25.12.4.tar.xz",
+      "sha256": "0314679ad02cc6f776ce17b1f621663ac3fcaeb4db960c5d3f9889cb110f8a3b",
+      "size_display": "20kB"
+    },
+    {
+      "name": "kdevelop",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kdevelop-25.12.4.tar.xz",
+      "sha256": "d208b2cf0c0debaa8b5b285b156d5ed8072b4927b449f0e3a7321ba7010da379",
+      "size_display": "8.5MB"
+    },
+    {
+      "name": "kdev-php",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kdev-php-25.12.4.tar.xz",
+      "sha256": "1c2c2f9165c1cdd79a87a188e4b77ac9a3788a872d0f9778603a4556ccf41bd1",
+      "size_display": "1.0MB"
+    },
+    {
+      "name": "kdev-python",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kdev-python-25.12.4.tar.xz",
+      "sha256": "5c376c5d206a95824818471ace22a46000047cf06d14a605bee73d3dad3bee9d",
+      "size_display": "1.0MB"
+    },
+    {
+      "name": "kdf",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kdf-25.12.4.tar.xz",
+      "sha256": "53f34275896ebcb4159798d826a69a2509a13d8f6b047bfa46cc793314d1495a",
+      "size_display": "470kB"
+    },
+    {
+      "name": "kdialog",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kdialog-25.12.4.tar.xz",
+      "sha256": "f8d1101f302b396b6d198df9956945427bc5c46dcb31b26a8e1294f409ad10b1",
+      "size_display": "145kB"
+    },
+    {
+      "name": "kdiamond",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kdiamond-25.12.4.tar.xz",
+      "sha256": "06789ede4deeaa24682fa56df3aa1d2212217b4ab9fb85b0db6105d872f9ac29",
+      "size_display": "4.4MB"
+    },
+    {
+      "name": "keditbookmarks",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/keditbookmarks-25.12.4.tar.xz",
+      "sha256": "a702b8b52fb93f7bf2bc82529d872711435fa9bac1712c29b858fa525194369c",
+      "size_display": "256kB"
+    },
+    {
+      "name": "keysmith",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/keysmith-25.12.4.tar.xz",
+      "sha256": "34b00378b589fd7f613f030fe370d1c234f2581ce569ab4c7b3a354bbd060008",
+      "size_display": "238kB"
+    },
+    {
+      "name": "kfind",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kfind-25.12.4.tar.xz",
+      "sha256": "81850e712973c5454bd31d8fc3043dfb50608d5dc9b24578134325083df30314",
+      "size_display": "327kB"
+    },
+    {
+      "name": "kfourinline",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kfourinline-25.12.4.tar.xz",
+      "sha256": "bea3c667af6ae675a31c6f0b327fb77f66d3ed758dd7d62ccf7c068c6c2bfe88",
+      "size_display": "731kB"
+    },
+    {
+      "name": "kgeography",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kgeography-25.12.4.tar.xz",
+      "sha256": "d5c34fac30f0d218f11497ead6fc857804f4cf693b948dace8f3d7c9d4a6a307",
+      "size_display": "11MB"
+    },
+    {
+      "name": "kget",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kget-25.12.4.tar.xz",
+      "sha256": "9badc71dc7ed1a262aa12dd83bd92e2f95c9ff498697d300ec02660355d0255a",
+      "size_display": "4.6MB"
+    },
+    {
+      "name": "kgoldrunner",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kgoldrunner-25.12.4.tar.xz",
+      "sha256": "3813d2a31b66800001b5d0e9c66b90f2f81fd9fee28433c332f8ba2c1a18da1e",
+      "size_display": "4.2MB"
+    },
+    {
+      "name": "kgpg",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kgpg-25.12.4.tar.xz",
+      "sha256": "7533e4ac4492af762d5a494eab38b84fd4c24060df16d23d1536253714489b08",
+      "size_display": "2.9MB"
+    },
+    {
+      "name": "kgraphviewer",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kgraphviewer-25.12.4.tar.xz",
+      "sha256": "210256762e5b771446d5b606a47d2fc3219915303984bf3cbb1d03b1868b4768",
+      "size_display": "1.5MB"
+    },
+    {
+      "name": "khangman",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/khangman-25.12.4.tar.xz",
+      "sha256": "9e1f717abac193a20c86a1194ae76af7683e8f9651569c37bbd54b9b8e7fa4a2",
+      "size_display": "6.7MB"
+    },
+    {
+      "name": "khealthcertificate",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/khealthcertificate-25.12.4.tar.xz",
+      "sha256": "41a134c2bed860e3660c94b7aa66604c850914e052efd9d0b9c4b0689cb17c73",
+      "size_display": "502kB"
+    },
+    {
+      "name": "khelpcenter",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/khelpcenter-25.12.4.tar.xz",
+      "sha256": "b4d484d06cc416b01ffe81ec0d5e48fed94c3308caffa097308f8a54dee5bf96",
+      "size_display": "4.0MB"
+    },
+    {
+      "name": "kidentitymanagement",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kidentitymanagement-25.12.4.tar.xz",
+      "sha256": "50fcd061449c9e5b098fa694ef1e25883a29f54637c7613a468f5715e61df9b1",
+      "size_display": "197kB"
+    },
+    {
+      "name": "kig",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kig-25.12.4.tar.xz",
+      "sha256": "4f30d0410576a1189d790c58886315bd85c909397a6032fffbe8cd07ea7b13d2",
+      "size_display": "3.1MB"
+    },
+    {
+      "name": "kigo",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kigo-25.12.4.tar.xz",
+      "sha256": "6c977547794b50222e6d7c09bdfb597efccf3eda7b2352547698ce5774c0b124",
+      "size_display": "4.6MB"
+    },
+    {
+      "name": "killbots",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/killbots-25.12.4.tar.xz",
+      "sha256": "d3edef89d600a8bbd0aea2a254fd83e473bd62095f14e1d4682b3868a6561aee",
+      "size_display": "1.1MB"
+    },
+    {
+      "name": "kimagemapeditor",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kimagemapeditor-25.12.4.tar.xz",
+      "sha256": "cbc61ff08100cd4edabf91cec693f24eff798ee60002503bba572075c030c7db",
+      "size_display": "1.0MB"
+    },
+    {
+      "name": "kimap",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kimap-25.12.4.tar.xz",
+      "sha256": "d318c07701e279d05fd979ddd0b57e5dcf3e999f3bebfcdcb2b8af860e07b366",
+      "size_display": "132kB"
+    },
+    {
+      "name": "kio-admin",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kio-admin-25.12.4.tar.xz",
+      "sha256": "b9a63b021ead72eecdeacddacd4471f59d4f52d55fc0f39deb1b4883773bd472",
+      "size_display": "38kB"
+    },
+    {
+      "name": "kio-extras",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kio-extras-25.12.4.tar.xz",
+      "sha256": "9e55dc3f58ec5ccc3e45f0b496baa8256501aa4449d4cf8ccec069fabf1ff17c",
+      "size_display": "5.3MB"
+    },
+    {
+      "name": "kio-gdrive",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kio-gdrive-25.12.4.tar.xz",
+      "sha256": "0e113edd3633baca42df0b1b72cc2d85bba44f79deb2c8de06a11a927fc6516e",
+      "size_display": "82kB"
+    },
+    {
+      "name": "kio-zeroconf",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kio-zeroconf-25.12.4.tar.xz",
+      "sha256": "bef3db145e117424ea78edba0cb5bc61f88d90389648a641a2e35757404cdc9c",
+      "size_display": "44kB"
+    },
+    {
+      "name": "kirigami-gallery",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kirigami-gallery-25.12.4.tar.xz",
+      "sha256": "35ba8a23e867b4d841ec3f82ca55cdfde30ca24e825c253ca05cad71bf99a118",
+      "size_display": "373kB"
+    },
+    {
+      "name": "kiriki",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kiriki-25.12.4.tar.xz",
+      "sha256": "994c159011a708417f97e60553092ff4abeada7b220ddd6e285fb2a706ab5c79",
+      "size_display": "367kB"
+    },
+    {
+      "name": "kiten",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kiten-25.12.4.tar.xz",
+      "sha256": "f23f74c96284146f568d95e7ddbee57f248b2fbd739f019f0565a5fa6d15e28f",
+      "size_display": "10MB"
+    },
+    {
+      "name": "kitinerary",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kitinerary-25.12.4.tar.xz",
+      "sha256": "be670d3dea8715103b406bff48551b2d66daa59bc952aa663c3c3b99f0bdac78",
+      "size_display": "2.0MB"
+    },
+    {
+      "name": "kjournald",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kjournald-25.12.4.tar.xz",
+      "sha256": "ed738f1abfe16656fe372407a67e24eb34804e7224f6184561a8074cefeafa9d",
+      "size_display": "516kB"
+    },
+    {
+      "name": "kjumpingcube",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kjumpingcube-25.12.4.tar.xz",
+      "sha256": "2cb3989ad5f587d4491ca15d8feaa0dc7daf7e669e429233d7d321444b577ff4",
+      "size_display": "343kB"
+    },
+    {
+      "name": "kldap",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kldap-25.12.4.tar.xz",
+      "sha256": "53959b831dea4fce5d7fb8758bddf0450b591ce7e9bd01d0a5116f44e586d4ec",
+      "size_display": "189kB"
+    },
+    {
+      "name": "kleopatra",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kleopatra-25.12.4.tar.xz",
+      "sha256": "e6eeb96d2f8689e3e50a460324637b0e266f50f0f738c960b3dee1fd5e923c3f",
+      "size_display": "2.7MB"
+    },
+    {
+      "name": "klettres",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/klettres-25.12.4.tar.xz",
+      "sha256": "91247e43e312516a5db89768ff48b15c6b5860a049363c71950dd09a09878fd0",
+      "size_display": "45MB"
+    },
+    {
+      "name": "klickety",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/klickety-25.12.4.tar.xz",
+      "sha256": "436c1798ac07b79074d37b968b896e7361ce57c7e9011c94101be06207d5fcd1",
+      "size_display": "1.3MB"
+    },
+    {
+      "name": "klines",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/klines-25.12.4.tar.xz",
+      "sha256": "48374315cd14fcaf63b3eac1f44a0dea0332881fc0ac087e873b7a7ef0aa2d92",
+      "size_display": "1.5MB"
+    },
+    {
+      "name": "kmag",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kmag-25.12.4.tar.xz",
+      "sha256": "8a5358c4626dab7e35120c36ce723c5d53689edc05f6f790d6770b9170397039",
+      "size_display": "664kB"
+    },
+    {
+      "name": "kmahjongg",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kmahjongg-25.12.4.tar.xz",
+      "sha256": "efa57bef67c05de89e4a513e050ad9f9f078086c9016ac1a33bcdde19e79ca53",
+      "size_display": "3.5MB"
+    },
+    {
+      "name": "kmail",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kmail-25.12.4.tar.xz",
+      "sha256": "5dd87c6d837c7e20e3c4db2b0ed2b17ab45b2b77baa8e8cca9f90f86522346d3",
+      "size_display": "7.4MB"
+    },
+    {
+      "name": "kmail-account-wizard",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kmail-account-wizard-25.12.4.tar.xz",
+      "sha256": "c3c289bbeafedb4b44fc1c6912b99627893a9a18dacef9e4f94f81549ba86036",
+      "size_display": "170kB"
+    },
+    {
+      "name": "kmailtransport",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kmailtransport-25.12.4.tar.xz",
+      "sha256": "67ffd3bf8dabbefd558dcfb9d50544e9301053465974df7e3f3165a3039e2752",
+      "size_display": "188kB"
+    },
+    {
+      "name": "kmbox",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kmbox-25.12.4.tar.xz",
+      "sha256": "6c762d2005d13c3b213ca5277aaf5e15dfe7141fa88529b1d82baea1e2777780",
+      "size_display": "30kB"
+    },
+    {
+      "name": "kmime",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kmime-25.12.4.tar.xz",
+      "sha256": "bc680694310b88633753adbcd653eb7d215890fa00dfbcac12c10566ae87fd98",
+      "size_display": "163kB"
+    },
+    {
+      "name": "kmines",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kmines-25.12.4.tar.xz",
+      "sha256": "541945322e985a96c17f8d0d80e856baa6e0c3510caa0787e799ee132534f245",
+      "size_display": "927kB"
+    },
+    {
+      "name": "kmix",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kmix-25.12.4.tar.xz",
+      "sha256": "340a5dd3afdf4f8812efe00a30025ee08d3615d9d2119bbb4c7de37f5ae5d1a6",
+      "size_display": "1.1MB"
+    },
+    {
+      "name": "kmousetool",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kmousetool-25.12.4.tar.xz",
+      "sha256": "6fd503816c74a5f4bbab65406434542d7b1eeb91d6c1996304e32f0964b83c3a",
+      "size_display": "132kB"
+    },
+    {
+      "name": "kmouth",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kmouth-25.12.4.tar.xz",
+      "sha256": "6de85acb5e5bb078c4975ae4a517188a033999fc0a0b3639e79b508bca196045",
+      "size_display": "1.8MB"
+    },
+    {
+      "name": "kmplot",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kmplot-25.12.4.tar.xz",
+      "sha256": "e5d60101eaaca13a3636c0f6586542e5b82deff905a959220a9dbae307bf3250",
+      "size_display": "2.8MB"
+    },
+    {
+      "name": "knavalbattle",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/knavalbattle-25.12.4.tar.xz",
+      "sha256": "77bd353b12d71584e0574329e166982f0b7d9faedf07494ae475a8c3aafbe6cd",
+      "size_display": "1.0MB"
+    },
+    {
+      "name": "knetwalk",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/knetwalk-25.12.4.tar.xz",
+      "sha256": "d6c2c0027ef0e7b1f07995d7c129243c0ef2da71e564e02754a27825b1d02025",
+      "size_display": "988kB"
+    },
+    {
+      "name": "knights",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/knights-25.12.4.tar.xz",
+      "sha256": "a3768de351e6b5d1e3004d9ed1eea647fb491cd35a3246945d711ddb4745e6e6",
+      "size_display": "2.3MB"
+    },
+    {
+      "name": "koko",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/koko-25.12.4.tar.xz",
+      "sha256": "01c895b0422f9a2d5d8f897b9c21dae0088c8316a96cda47c28a65bc737361d0",
+      "size_display": "7.6MB"
+    },
+    {
+      "name": "kolf",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kolf-25.12.4.tar.xz",
+      "sha256": "55d2bd59026c393f6d92a236c2d3f77455834bcce06dcc53c0a16fd82d4eeedb",
+      "size_display": "1.0MB"
+    },
+    {
+      "name": "kollision",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kollision-25.12.4.tar.xz",
+      "sha256": "def5a82bd249381f84be5ac5d45bbb03448899864c164057dd66c9f57016a925",
+      "size_display": "306kB"
+    },
+    {
+      "name": "kolourpaint",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kolourpaint-25.12.4.tar.xz",
+      "sha256": "9f63b86c6eeb247214a37c0c84a5f92307817561ff14c3d9b16653930d0bff4d",
+      "size_display": "5.0MB"
+    },
+    {
+      "name": "kompare",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kompare-25.12.4.tar.xz",
+      "sha256": "8cbec15d3766e9d1476550aa3b376682b1f77aae720f5e5f011692b734c564b4",
+      "size_display": "942kB"
+    },
+    {
+      "name": "kongress",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kongress-25.12.4.tar.xz",
+      "sha256": "37bdca7b944ed9cf9f7593822ab378d9c9d0f28d721c6ac954e91991f30f092a",
+      "size_display": "167kB"
+    },
+    {
+      "name": "konqueror",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/konqueror-25.12.4.tar.xz",
+      "sha256": "2588a9239cc9a64cd1f8b6c45c8ae47e194c85ab972b785ffa31898f9e418193",
+      "size_display": "9.3MB"
+    },
+    {
+      "name": "konquest",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/konquest-25.12.4.tar.xz",
+      "sha256": "d8be8d735ff5d0dc9d44066e7f6130f0542702d484d87ada1234d530426e37a3",
+      "size_display": "843kB"
+    },
+    {
+      "name": "konsole",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/konsole-25.12.4.tar.xz",
+      "sha256": "56f99649a33ace281c7ad8267e41ba1a6f4bff73c2e5072154a096ee1ce2f99d",
+      "size_display": "1.7MB",
+      "bytes": 1880952,
+      "verified": "SHA256 and detached OpenPGP signature"
+    },
+    {
+      "name": "kontact",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kontact-25.12.4.tar.xz",
+      "sha256": "1b14a736737178984f0d6a45c2460a831c74ce59fbc2ae3118a95873018c5eb8",
+      "size_display": "875kB"
+    },
+    {
+      "name": "kontactinterface",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kontactinterface-25.12.4.tar.xz",
+      "sha256": "0159f47a76af63c483e640a981aedfbc15841b658c63532903adbbaeada2fbcf",
+      "size_display": "42kB"
+    },
+    {
+      "name": "kontrast",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kontrast-25.12.4.tar.xz",
+      "sha256": "e0264924bc3eb0edfa1000fd01b16eef37af394db8536e7ddd74c94baefaa03d",
+      "size_display": "216kB"
+    },
+    {
+      "name": "konversation",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/konversation-25.12.4.tar.xz",
+      "sha256": "01b1f7854922258af2190534bdf347700c541c2cfb0db3a6e32dd2211625ac2a",
+      "size_display": "4.2MB"
+    },
+    {
+      "name": "kopeninghours",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kopeninghours-25.12.4.tar.xz",
+      "sha256": "43d1eab189cb6d8609dac5ab31826873bc85e8cdb1265849f588cec81b81340f",
+      "size_display": "74kB"
+    },
+    {
+      "name": "korganizer",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/korganizer-25.12.4.tar.xz",
+      "sha256": "ff2a4dbc8896cd9a2e8c1fb5e0a3557d5d09ec46466646271d1aab59e1a28d56",
+      "size_display": "2.9MB"
+    },
+    {
+      "name": "kosmindoormap",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kosmindoormap-25.12.4.tar.xz",
+      "sha256": "02726497e95d1e387930e6b74c5906cbe4f6f0eedb614b818d6be66bacb516bf",
+      "size_display": "758kB"
+    },
+    {
+      "name": "kpat",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kpat-25.12.4.tar.xz",
+      "sha256": "f07ad0ef94366a1fd2509238b5bd4c8bd673f124516f5baeb42b02427ab73720",
+      "size_display": "3.5MB"
+    },
+    {
+      "name": "kpimtextedit",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kpimtextedit-25.12.4.tar.xz",
+      "sha256": "1cf8d806151f2251029daad530923c3234c5f0b9bb1ef0fb535eef16e6e1ee4b",
+      "size_display": "178kB"
+    },
+    {
+      "name": "kpkpass",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kpkpass-25.12.4.tar.xz",
+      "sha256": "cf69c41ec3dedc019b528a2702dcde3eb41a732d34024031c30c1af0b988574e",
+      "size_display": "33kB"
+    },
+    {
+      "name": "kpmcore",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kpmcore-25.12.4.tar.xz",
+      "sha256": "4ed32eb3468ed9e0dfa4a56fb65a5f4275dbc776c3290c3d031021400b1dfc32",
+      "size_display": "651kB"
+    },
+    {
+      "name": "kpublictransport",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kpublictransport-25.12.4.tar.xz",
+      "sha256": "3b54a5c9e05aef995e5212b8dae00e1c9b1fe41ffb5c993d0732dc1941794ea3",
+      "size_display": "885kB"
+    },
+    {
+      "name": "kqtquickcharts",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kqtquickcharts-25.12.4.tar.xz",
+      "sha256": "b2e791ccfb33c52dd2d614b83f0c3e45000febbed699182b11c4afd3ccec5eb2",
+      "size_display": "30kB"
+    },
+    {
+      "name": "krdc",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/krdc-25.12.4.tar.xz",
+      "sha256": "70de0899a8806ee120727c1ec0246c846ca841f3dc43a2de020f4ff7f107da3b",
+      "size_display": "1.5MB"
+    },
+    {
+      "name": "krecorder",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/krecorder-25.12.4.tar.xz",
+      "sha256": "54f6aa1a172ef4129fb429fbb0cb35e33d5f1f02bd4c8f8d4f5172cd0fcc5962",
+      "size_display": "237kB"
+    },
+    {
+      "name": "kreversi",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kreversi-25.12.4.tar.xz",
+      "sha256": "cd01dc3627309c237a7b5f0a09a1f8377824b72bed249597c44cc9e09ebb9d71",
+      "size_display": "1014kB"
+    },
+    {
+      "name": "krfb",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/krfb-25.12.4.tar.xz",
+      "sha256": "efc65d8f8a9b6e018819e8d23ae2c4df6d5e809d9fca29102acf0c04c4d0d3f0",
+      "size_display": "1.1MB"
+    },
+    {
+      "name": "kruler",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kruler-25.12.4.tar.xz",
+      "sha256": "8e0d6263b69cc41035194510d1e6b96f97cd70fca656ed384eb9bdc1b06ccfe8",
+      "size_display": "279kB"
+    },
+    {
+      "name": "ksanecore",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/ksanecore-25.12.4.tar.xz",
+      "sha256": "e1a8f9afafaa34cf69fa4e3eb072ee5eb405a6b33da730a83341b610235c5036",
+      "size_display": "53kB"
+    },
+    {
+      "name": "kshisen",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kshisen-25.12.4.tar.xz",
+      "sha256": "c878c853165d4eb935a480b1af7c5717f848b230ae1a3dacd59f11379576bcf4",
+      "size_display": "954kB"
+    },
+    {
+      "name": "ksirk",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/ksirk-25.12.4.tar.xz",
+      "sha256": "12165fdf282be253cb595db5b1c28adb5e4a9763364d32408a5089257129237e",
+      "size_display": "6.4MB"
+    },
+    {
+      "name": "ksmtp",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/ksmtp-25.12.4.tar.xz",
+      "sha256": "52a37232265101355e3c7c0f84a3f37fd0f8a3ca5e8dc6b09707e78beff19711",
+      "size_display": "54kB"
+    },
+    {
+      "name": "ksnakeduel",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/ksnakeduel-25.12.4.tar.xz",
+      "sha256": "e48fa86fbe006a1d3d15254b993ba1ee00a16f2617890d417d0ce8fde3e9e42f",
+      "size_display": "566kB"
+    },
+    {
+      "name": "kspaceduel",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kspaceduel-25.12.4.tar.xz",
+      "sha256": "4b7a38011e3e5a8dd4ac69ff58f9e3057f561cb0b93aae0a43121752317772a3",
+      "size_display": "622kB"
+    },
+    {
+      "name": "ksquares",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/ksquares-25.12.4.tar.xz",
+      "sha256": "d79047d7822c869c607323ec844c7340237041031c168da507674bc30714a429",
+      "size_display": "316kB"
+    },
+    {
+      "name": "ksudoku",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/ksudoku-25.12.4.tar.xz",
+      "sha256": "5353a0bf459f4a8b75ee1d323baf9f001f31c804805b614fa22f17d75e6a8400",
+      "size_display": "1.6MB"
+    },
+    {
+      "name": "ksystemlog",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/ksystemlog-25.12.4.tar.xz",
+      "sha256": "9cb91224f626ab6e32c3f870d38f4c074ff64d17c7877b18f4b53de5510d6fe7",
+      "size_display": "1.7MB"
+    },
+    {
+      "name": "kteatime",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kteatime-25.12.4.tar.xz",
+      "sha256": "ebb76c45ab29a31034674335abd42682105be9b973d8c548dae1f034e93d808b",
+      "size_display": "304kB"
+    },
+    {
+      "name": "ktimer",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/ktimer-25.12.4.tar.xz",
+      "sha256": "c590293909640c21497920b74f16b1b76500c03684815a80a36e74121f6d931a",
+      "size_display": "443kB"
+    },
+    {
+      "name": "ktnef",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/ktnef-25.12.4.tar.xz",
+      "sha256": "0da9c5eb2b4ecc5a1b1b0221444e32304ed42224c21fb06fa22429bb30ab4302",
+      "size_display": "309kB"
+    },
+    {
+      "name": "ktorrent",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/ktorrent-25.12.4.tar.xz",
+      "sha256": "772c0ffdfef82b6223e1beeb22b3232548f6072b1416dcc3e6f693fcb5017763",
+      "size_display": "2.1MB"
+    },
+    {
+      "name": "ktouch",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/ktouch-25.12.4.tar.xz",
+      "sha256": "16d3f808ea2b8f151e5b9c05ee36c79155d832279b680985111f6efe97727888",
+      "size_display": "4.5MB"
+    },
+    {
+      "name": "ktrip",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/ktrip-25.12.4.tar.xz",
+      "sha256": "0f700ffdb7907146e200c23bc17e58dfd7b0bc741d36c7d2759ac5c8ce77d75b",
+      "size_display": "1.0MB"
+    },
+    {
+      "name": "ktuberling",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/ktuberling-25.12.4.tar.xz",
+      "sha256": "ac0912cabda0465d912cbaa291533b6620e80c3e434aa7373451470f61842eda",
+      "size_display": "68MB"
+    },
+    {
+      "name": "kturtle",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kturtle-25.12.4.tar.xz",
+      "sha256": "a60021232f3d8a7feb67e2f375ad6a0ef7d6c007c61cfec632d73ebd09e7dccd",
+      "size_display": "2.0MB"
+    },
+    {
+      "name": "kubrick",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kubrick-25.12.4.tar.xz",
+      "sha256": "6a7d4f9a71db9196b239fe9f9f1605a7d0ae702e2982d0dfb67546e5dbc04171",
+      "size_display": "375kB"
+    },
+    {
+      "name": "kunifiedpush",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kunifiedpush-25.12.4.tar.xz",
+      "sha256": "bfecbd0970720ed2af4c8dfbd9b2b6eb2c84020c5eeea02753005947588c8afc",
+      "size_display": "84kB"
+    },
+    {
+      "name": "kwalletmanager",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kwalletmanager-25.12.4.tar.xz",
+      "sha256": "1f058a98c6d44adb6382b53bac651a1060d962213ab6305d07c423ebcf8291cf",
+      "size_display": "1.0MB"
+    },
+    {
+      "name": "kwave",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kwave-25.12.4.tar.xz",
+      "sha256": "e915ea0dd0238b1c117f33f08a459212fa626afd80df803d70372d06ac22edc1",
+      "size_display": "6.2MB"
+    },
+    {
+      "name": "kweather",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kweather-25.12.4.tar.xz",
+      "sha256": "5b94be21ab43c54b7874d312dffeea77e52ec9ad57d3734ed72d1e4ecaee582f",
+      "size_display": "373kB"
+    },
+    {
+      "name": "kweathercore",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kweathercore-25.12.4.tar.xz",
+      "sha256": "d3dada0345038a882f11523c5b0f57ad59f468ddb1c0a708f6106a01dddde3bf",
+      "size_display": "84kB"
+    },
+    {
+      "name": "kwordquiz",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kwordquiz-25.12.4.tar.xz",
+      "sha256": "df4dd851833d1a587a9f1b3c71637bc33f58852f5e13571cf850205e301dc639",
+      "size_display": "3.4MB"
+    },
+    {
+      "name": "libgravatar",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/libgravatar-25.12.4.tar.xz",
+      "sha256": "8bd832fb6e2ba5730cd5f0bda11349ecc9466c5bd2d58b8d8a4817ac1e93aae7",
+      "size_display": "40kB"
+    },
+    {
+      "name": "libkcddb",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/libkcddb-25.12.4.tar.xz",
+      "sha256": "d9cf0750a5ccc937ef760b41c75f89b581272cb8d594874633b4ba4344083e17",
+      "size_display": "437kB"
+    },
+    {
+      "name": "libkcompactdisc",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/libkcompactdisc-25.12.4.tar.xz",
+      "sha256": "8b175b39f777db988a3b6ee00cefa9c4c90d067e1065b658fa6125d8ad5206d2",
+      "size_display": "98kB"
+    },
+    {
+      "name": "libkdcraw",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/libkdcraw-25.12.4.tar.xz",
+      "sha256": "1fac5b7dae0a26fa2cc85ca864d11f89eaef30410611c7f141b550a7096d8b81",
+      "size_display": "36kB"
+    },
+    {
+      "name": "libkdegames",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/libkdegames-25.12.4.tar.xz",
+      "sha256": "9ee771e86b9ca8115ae8b2ec7428b7f8e81aeef4ee17ce8ef08f88889ef748c8",
+      "size_display": "5.7MB"
+    },
+    {
+      "name": "libkdepim",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/libkdepim-25.12.4.tar.xz",
+      "sha256": "7bad30d4e3a8b4bdef597d1e649ed0d86b687c92793bd95acc51601afa9968df",
+      "size_display": "274kB"
+    },
+    {
+      "name": "libkeduvocdocument",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/libkeduvocdocument-25.12.4.tar.xz",
+      "sha256": "209e2aaeffa0226b87082320a32757bfa9675eecd0628d41777f521480e0b629",
+      "size_display": "219kB"
+    },
+    {
+      "name": "libkexiv2",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/libkexiv2-25.12.4.tar.xz",
+      "sha256": "94458421c1965ff4df39ee06d3305b6abedd1636ec5e951fbe87517118bd22d6",
+      "size_display": "58kB"
+    },
+    {
+      "name": "libkgapi",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/libkgapi-25.12.4.tar.xz",
+      "sha256": "46302c5e87b8c5a8770352fd42bbf02c361a88aeeac939cb0f83aab1823d61bf",
+      "size_display": "332kB"
+    },
+    {
+      "name": "libkleo",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/libkleo-25.12.4.tar.xz",
+      "sha256": "c2945151efff325b485de8e114999fff7842b30f9bc33bb680bd0fb49332ab94",
+      "size_display": "659kB"
+    },
+    {
+      "name": "libkmahjongg",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/libkmahjongg-25.12.4.tar.xz",
+      "sha256": "e06f8ae3005e29325211c77a28b466c16520b40d2951f041451cf07b37dc10d6",
+      "size_display": "1.6MB"
+    },
+    {
+      "name": "libkomparediff2",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/libkomparediff2-25.12.4.tar.xz",
+      "sha256": "be6571ef1ac8604c7b52d12ea97f6467d583d5be8b78610e41ce4d87731344f2",
+      "size_display": "180kB"
+    },
+    {
+      "name": "libksane",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/libksane-25.12.4.tar.xz",
+      "sha256": "30fc02176da878414e2a9256a23096f598dc2f9ab7488bac8610b989f480d1dd",
+      "size_display": "152kB"
+    },
+    {
+      "name": "libksieve",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/libksieve-25.12.4.tar.xz",
+      "sha256": "3880ea38b877306990629957f2d0d12cfbcefaf474864bb818246a9c6fa8affa",
+      "size_display": "617kB"
+    },
+    {
+      "name": "libktorrent",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/libktorrent-25.12.4.tar.xz",
+      "sha256": "9e2d87b065ff58f6ec25ec157846f2ee50435e17abfc6ce664852b2a91d7040f",
+      "size_display": "581kB"
+    },
+    {
+      "name": "lokalize",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/lokalize-25.12.4.tar.xz",
+      "sha256": "59099887b732d6d988b1177358c51ad30b3b8b1f29e4c7320d33ec68f952e79e",
+      "size_display": "1.9MB"
+    },
+    {
+      "name": "lskat",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/lskat-25.12.4.tar.xz",
+      "sha256": "d286280ec6aee99d961760701b40bdfc2241406915ae73911d798786495708d3",
+      "size_display": "1.1MB"
+    },
+    {
+      "name": "mailcommon",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/mailcommon-25.12.4.tar.xz",
+      "sha256": "9b7e60d5b273026006c9a27a21341fe2221583a8ed73029cba264303b045f663",
+      "size_display": "812kB"
+    },
+    {
+      "name": "mailimporter",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/mailimporter-25.12.4.tar.xz",
+      "sha256": "8879776c4c1a05eb3e1eee0fc685249b026f3a557c76e1bcd7f804a8d0fed20c",
+      "size_display": "588kB"
+    },
+    {
+      "name": "marble",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/marble-25.12.4.tar.xz",
+      "sha256": "49d140701507ad9130f905b048a973b91af03ae590fd539983d37971cdf977fc",
+      "size_display": "50MB"
+    },
+    {
+      "name": "markdownpart",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/markdownpart-25.12.4.tar.xz",
+      "sha256": "7102861f307c023d1f0771b66fe75df0f64b095a9efa389b766fcf8ebf2aad16",
+      "size_display": "33kB"
+    },
+    {
+      "name": "massif-visualizer",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/massif-visualizer-25.12.4.tar.xz",
+      "sha256": "3b0e7cedfb54f69f17cc612e2f8dec836bdd21f86099be03bb8b39f71df12ff0",
+      "size_display": "279kB"
+    },
+    {
+      "name": "mbox-importer",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/mbox-importer-25.12.4.tar.xz",
+      "sha256": "b1795f5f954a1d74ca8e03dbb0a85722dc8645a898b8c3a76bfadf46460b4fa8",
+      "size_display": "33kB"
+    },
+    {
+      "name": "merkuro",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/merkuro-25.12.4.tar.xz",
+      "sha256": "0f69536596355b55b1b0130497d4be74f5b0b3c630b4787eb2de6249dd432d99",
+      "size_display": "814kB"
+    },
+    {
+      "name": "messagelib",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/messagelib-25.12.4.tar.xz",
+      "sha256": "2a8ba627c4625f51cb538db54011c46f4c251a4ca130eeeaa11cfd1f10819e1f",
+      "size_display": "7.0MB"
+    },
+    {
+      "name": "mimetreeparser",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/mimetreeparser-25.12.4.tar.xz",
+      "sha256": "2fe3bc40c33c1ef48d2f4e4cb9723fb07a0bae13761d09a97a2e6eeff508cc19",
+      "size_display": "640kB"
+    },
+    {
+      "name": "minuet",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/minuet-25.12.4.tar.xz",
+      "sha256": "799e5ed97c46bf7123a4b951d8753ed6857c261b9f9850cf5eedf646bb9d96b0",
+      "size_display": "26MB"
+    },
+    {
+      "name": "neochat",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/neochat-25.12.4.tar.xz",
+      "sha256": "b2ea28a4da7b4e6278f15e1d4c818a0d56082147a6d9769756c2075c10eac024",
+      "size_display": "1.2MB"
+    },
+    {
+      "name": "okular",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/okular-25.12.4.tar.xz",
+      "sha256": "6988b04cd924712642ae55605d76d6da2b1c9b84a32f12f3d654c79976d04808",
+      "size_display": "7.8MB",
+      "bytes": 8226456,
+      "verified": "SHA256 and detached OpenPGP signature"
+    },
+    {
+      "name": "palapeli",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/palapeli-25.12.4.tar.xz",
+      "sha256": "248756a9a7ceb2d2ae3ee796261f7fe1f8c81619fe2758100ed098529ae1facd",
+      "size_display": "2.0MB"
+    },
+    {
+      "name": "parley",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/parley-25.12.4.tar.xz",
+      "sha256": "998d0981b0f89fbf7b084c8b91a3f2b4141762c4d6a9b31809b124cd272a542e",
+      "size_display": "8.0MB"
+    },
+    {
+      "name": "partitionmanager",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/partitionmanager-25.12.4.tar.xz",
+      "sha256": "44654c599706757fc054cb3e6602c796821aa21308fd6bc1f19a49b7b50cf382",
+      "size_display": "2.2MB"
+    },
+    {
+      "name": "picmi",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/picmi-25.12.4.tar.xz",
+      "sha256": "985307ccfd3983f2bbd2d45e2402e5d18822e40b2f99e1781c5e2d4a9ddc30df",
+      "size_display": "1.4MB"
+    },
+    {
+      "name": "pimcommon",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/pimcommon-25.12.4.tar.xz",
+      "sha256": "03e4cf0bdb09810b5bcb6fb97847b2d66c4672def4966673bae0fd17bab0cb22",
+      "size_display": "370kB"
+    },
+    {
+      "name": "pim-data-exporter",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/pim-data-exporter-25.12.4.tar.xz",
+      "sha256": "ad4f0f1d5940eb8f6bd1db7786b48ed4702a5f2fa1f0ea382a35a01ea72e1d3b",
+      "size_display": "419kB"
+    },
+    {
+      "name": "pim-sieve-editor",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/pim-sieve-editor-25.12.4.tar.xz",
+      "sha256": "49b06482d03af7522db1fd2c5b6a0b7d95f11efee983b765a72096aaf707cf1c",
+      "size_display": "473kB"
+    },
+    {
+      "name": "plasmatube",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/plasmatube-25.12.4.tar.xz",
+      "sha256": "0cddc3d8408bb2523c08f67fb6898e5c9c56f99ea7d895d5d668a7d5cdb54676",
+      "size_display": "221kB"
+    },
+    {
+      "name": "poxml",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/poxml-25.12.4.tar.xz",
+      "sha256": "ccc7b438f4e98a6e417e0de79acce556734ecaeea0de09575fc4ec0d9414aa33",
+      "size_display": "44kB"
+    },
+    {
+      "name": "qmlkonsole",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/qmlkonsole-25.12.4.tar.xz",
+      "sha256": "26ad21e948045214a2b5de0b6d23e4f8e010d33b4b6dd512b8123983b928783f",
+      "size_display": "199kB"
+    },
+    {
+      "name": "qrca",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/qrca-25.12.4.tar.xz",
+      "sha256": "3e635e141b3a713ec776d0a0929b73195d1b9308fc085246b505e7582f87d69d",
+      "size_display": "257kB"
+    },
+    {
+      "name": "rocs",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/rocs-25.12.4.tar.xz",
+      "sha256": "f019a5ed9c7d998b93a47e13480906218c476d07267be873b37a7cd0a2ebc2c1",
+      "size_display": "1.5MB"
+    },
+    {
+      "name": "signon-kwallet-extension",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/signon-kwallet-extension-25.12.4.tar.xz",
+      "sha256": "9a926ac1b75fc25b66097a55d343d30676e4e3aad8c31e1917d9ede4a651e5ed",
+      "size_display": "10kB"
+    },
+    {
+      "name": "skanlite",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/skanlite-25.12.4.tar.xz",
+      "sha256": "3a7cb255fe816a8e53b3f45eabe89770fe0396e358e2e66783c28f7ca0f5236a",
+      "size_display": "2.2MB"
+    },
+    {
+      "name": "skanpage",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/skanpage-25.12.4.tar.xz",
+      "sha256": "8e5b25fc488aea0df9cb39083757ff0f564596da806bce51ff0d1dd566e99fda",
+      "size_display": "1.3MB"
+    },
+    {
+      "name": "skladnik",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/skladnik-25.12.4.tar.xz",
+      "sha256": "b345436dbafffcfc612c781c12957d14006377c0d73498c70fa5e93e2a664e80",
+      "size_display": "410kB"
+    },
+    {
+      "name": "step",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/step-25.12.4.tar.xz",
+      "sha256": "e5cd0d04653db256dfa99c49de27818f9c43c0b544ab1535c3f2eb52bac713b4",
+      "size_display": "994kB"
+    },
+    {
+      "name": "svgpart",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/svgpart-25.12.4.tar.xz",
+      "sha256": "15d1e1c784f7bf106ceec37ca7f24c2c7956219774fe8b19eab8d26262eefbbb",
+      "size_display": "29kB"
+    },
+    {
+      "name": "sweeper",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/sweeper-25.12.4.tar.xz",
+      "sha256": "8eaf714ff209976e5b5dd87a76d4adf41c906df4c9744cfdc917aa6065f3dd71",
+      "size_display": "378kB"
+    },
+    {
+      "name": "telly-skout",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/telly-skout-25.12.4.tar.xz",
+      "sha256": "f7fde582c47151c0b3dbc7c44c5c6a4057955b8f462047e0cefbbb9db5770953",
+      "size_display": "120kB"
+    },
+    {
+      "name": "tokodon",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/tokodon-25.12.4.tar.xz",
+      "sha256": "fc95545a66146a2e419d3eb4bb3956a43bf53fcaa659cc2b2bb90b182101d562",
+      "size_display": "829kB"
+    },
+    {
+      "name": "umbrello",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/umbrello-25.12.4.tar.xz",
+      "sha256": "02acf19bfb15eea3150f294ab947384b1d633fefb61feba48756ad4a9c94001f",
+      "size_display": "5.3MB"
+    },
+    {
+      "name": "yakuake",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/yakuake-25.12.4.tar.xz",
+      "sha256": "84e9d2462649169224fbb8e462e12167665e1b8ffc8be2f8eab889b2755d6aab",
+      "size_display": "393kB"
+    },
+    {
+      "name": "zanshin",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/zanshin-25.12.4.tar.xz",
+      "sha256": "4c270fb17bf905fd3341b2519376f37707ca85a4e96d75897b1a2aff7a93fa69",
+      "size_display": "381kB"
+    }
+  ]
+}

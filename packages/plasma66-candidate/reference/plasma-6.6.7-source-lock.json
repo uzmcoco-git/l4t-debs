@@ -1,0 +1,376 @@
+{
+  "release": "6.6.7",
+  "signer_fingerprint": "0AAC775BB6437A8D9AF7A3ACFE0784117FBCE11D",
+  "official_metadata": "https://kde.org/info/plasma-6.6.7/",
+  "source_rows": [
+    {
+      "filename": "aurorae-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/aurorae-6.6.7.tar.xz",
+      "sha256": "2c3eee8259355c364a47d584c81ccdc7b10530b0505545a7ce7dc0fd221e9af7"
+    },
+    {
+      "filename": "bluedevil-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/bluedevil-6.6.7.tar.xz",
+      "sha256": "b08da08e9c104519ac93d263aec5d366fe3c2501a8fb49fd8c72a38f07c64b0c"
+    },
+    {
+      "filename": "breeze-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/breeze-6.6.7.tar.xz",
+      "sha256": "82785a7c71c50df4771a164bd0f300ec878394831cb3d3aa2154e4983fcb0191"
+    },
+    {
+      "filename": "breeze-grub-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/breeze-grub-6.6.7.tar.xz",
+      "sha256": "7ecab545a7a31a34175e632bd20779b3eac5ad474a36dce8870d1c23603ca87f"
+    },
+    {
+      "filename": "breeze-gtk-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/breeze-gtk-6.6.7.tar.xz",
+      "sha256": "f1979d330b968a71a03f36707ca7b34b38f8e0c117c9d25bd1d058547e123619"
+    },
+    {
+      "filename": "breeze-plymouth-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/breeze-plymouth-6.6.7.tar.xz",
+      "sha256": "c65ba1f4a496dd8c14a7291c5048b04f1f357a26034305a61af1280e9a6a6bf5"
+    },
+    {
+      "filename": "discover-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/discover-6.6.7.tar.xz",
+      "sha256": "4a0261cd06ced53104133affce58176e262596cbbdf962a5f43112287ec4e6ed"
+    },
+    {
+      "filename": "drkonqi-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/drkonqi-6.6.7.tar.xz",
+      "sha256": "8fdbe14e79dba14894dd0fb2972c7f716cf299e3c72d08d35ab79117702f487e"
+    },
+    {
+      "filename": "flatpak-kcm-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/flatpak-kcm-6.6.7.tar.xz",
+      "sha256": "83b1ea6b0a21d7813b30b6ee39d8b8011ee21b5e1b14fa12b0a2cd3b387439f4"
+    },
+    {
+      "filename": "kactivitymanagerd-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/kactivitymanagerd-6.6.7.tar.xz",
+      "sha256": "9b22b06533c8ba2f9cd64ff36886b3d87adc0bf9db57c256bd8ded68d3ee3696"
+    },
+    {
+      "filename": "kde-cli-tools-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/kde-cli-tools-6.6.7.tar.xz",
+      "sha256": "864db776472f117b9ddc31d383718bbd3ea6308a1375a7752e4d87ef64790680"
+    },
+    {
+      "filename": "kde-gtk-config-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/kde-gtk-config-6.6.7.tar.xz",
+      "sha256": "162c09a31a5c4857a7ec2888376442bb433c22fe2b7eaf331eda8ed2e28718fa"
+    },
+    {
+      "filename": "kdecoration-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/kdecoration-6.6.7.tar.xz",
+      "sha256": "ce1f0197b003a8ba43ae70e4d942c96de935cc0d5ab493e58f77552e13871cc0"
+    },
+    {
+      "filename": "kdeplasma-addons-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/kdeplasma-addons-6.6.7.tar.xz",
+      "sha256": "82c56d7fbc8f5f7b8d841a09f143658418b390e02ab6e0a07419511fdaf8d843"
+    },
+    {
+      "filename": "kgamma-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/kgamma-6.6.7.tar.xz",
+      "sha256": "b2a451fb97b6b17ad0f289026dc308f30ebeccc2263d34a8b347871acc084363"
+    },
+    {
+      "filename": "kglobalacceld-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/kglobalacceld-6.6.7.tar.xz",
+      "sha256": "f785888bb56d764e938ff44c766d31c016d50487dcc010f004b6284fe87ac18d"
+    },
+    {
+      "filename": "kinfocenter-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/kinfocenter-6.6.7.tar.xz",
+      "sha256": "6e95f42aca77efb2d8d87270f1d9edbaad92dac4273590edb913816d2f4aa678"
+    },
+    {
+      "filename": "kmenuedit-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/kmenuedit-6.6.7.tar.xz",
+      "sha256": "5503eca7eadd09bd4dc5938a735d3ae59ed2012019dbf81bdf2242e641e6a13a"
+    },
+    {
+      "filename": "knighttime-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/knighttime-6.6.7.tar.xz",
+      "sha256": "698d673a32e720562e6bbdf4b3b7de44beb1228ff6d91ad318db05fc45b229e5"
+    },
+    {
+      "filename": "kpipewire-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/kpipewire-6.6.7.tar.xz",
+      "sha256": "29d0cc03cd921c817c2ab9db7590a3c27e1ef571d83ac54e06acd11aea357aff"
+    },
+    {
+      "filename": "krdp-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/krdp-6.6.7.tar.xz",
+      "sha256": "044cb9b6943cc4b9e774ef760101b67acb3bf7ef8ce8634f34fb7c79a4dac055"
+    },
+    {
+      "filename": "kscreen-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/kscreen-6.6.7.tar.xz",
+      "sha256": "81d44fe7ec513daa664e57bf74def4ccad7acac7f77c6c9021b8d5bc16d55d76"
+    },
+    {
+      "filename": "kscreenlocker-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/kscreenlocker-6.6.7.tar.xz",
+      "sha256": "06fd8009d4f4957ecd3d3627938bf096fcf05b9b7761a85929c30f29b614daf4"
+    },
+    {
+      "filename": "ksshaskpass-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/ksshaskpass-6.6.7.tar.xz",
+      "sha256": "96d5798925eec0c180546f59cc8e5bc8bf5a0e9d8049ab3d2190acdffcf9bf3c"
+    },
+    {
+      "filename": "ksystemstats-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/ksystemstats-6.6.7.tar.xz",
+      "sha256": "4b49351a276a2066025c6d66292c8a3c63be7f5947eed610930c9d8662a6bbe3"
+    },
+    {
+      "filename": "kwallet-pam-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/kwallet-pam-6.6.7.tar.xz",
+      "sha256": "24757769b6869249eab7b6c3b471973916ba36e1580b60d3d2aa4ce93c12f50a"
+    },
+    {
+      "filename": "kwayland-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/kwayland-6.6.7.tar.xz",
+      "sha256": "4fab48e4a2478fc6808635dce2fafd01e721b31ec8d58949fbf14d7d1e275fca"
+    },
+    {
+      "filename": "kwayland-integration-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/kwayland-integration-6.6.7.tar.xz",
+      "sha256": "84f7482f3d26628f08016bb0118fb9433f802e80ed517535915a0859a6855df2"
+    },
+    {
+      "filename": "kwin-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/kwin-6.6.7.tar.xz",
+      "sha256": "7a395f043d299cd0c6fe985f9dbdcd02eadb2f3d4281aed3acf1c1c5297c355f"
+    },
+    {
+      "filename": "kwin-x11-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/kwin-x11-6.6.7.tar.xz",
+      "sha256": "87fd73cd5c89bf3426b3dd59e5cfebf8ba268cb1ba565d23de9469753c106473"
+    },
+    {
+      "filename": "kwrited-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/kwrited-6.6.7.tar.xz",
+      "sha256": "9ce7b06f2344aef5c144276b75cf9821a5a429fd0c1f0130ba4e406d7336d1d1"
+    },
+    {
+      "filename": "layer-shell-qt-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/layer-shell-qt-6.6.7.tar.xz",
+      "sha256": "4b2314fadc6d6d5611c8ace1e6927c65c8303fb6cafc4f228fe9f8ee5eade9cf"
+    },
+    {
+      "filename": "libkscreen-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/libkscreen-6.6.7.tar.xz",
+      "sha256": "c7319c0527a2a4886409fb2b1b7bced5e9ab57da57489875c610116a4956d689"
+    },
+    {
+      "filename": "libksysguard-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/libksysguard-6.6.7.tar.xz",
+      "sha256": "eb612285395028e5bff212d3323a3e09f8ba8a4cb794669469f243f7d24f55d4"
+    },
+    {
+      "filename": "libplasma-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/libplasma-6.6.7.tar.xz",
+      "sha256": "438edc134456bdca75b216a2cc2fdc242bb3e3c62687484325da01836b018017"
+    },
+    {
+      "filename": "milou-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/milou-6.6.7.tar.xz",
+      "sha256": "07ba7ea28abdf93886fd44a2f884090a3657ca158d1041bfee51d97c5583e431"
+    },
+    {
+      "filename": "ocean-sound-theme-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/ocean-sound-theme-6.6.7.tar.xz",
+      "sha256": "c5caea15a37e17923c786da3e5e139ab881a7699e62a76205efd90c9945244cf"
+    },
+    {
+      "filename": "oxygen-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/oxygen-6.6.7.tar.xz",
+      "sha256": "1f3ba357400b41f8477ac7ec56c68d92648c53a05c53977a41972a9f953363e5"
+    },
+    {
+      "filename": "oxygen-sounds-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/oxygen-sounds-6.6.7.tar.xz",
+      "sha256": "f87e721b7b1196538d2b2e5f4f6fbc92da0f47cec7a1360bfa77fbdd51026d9c"
+    },
+    {
+      "filename": "plasma-activities-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/plasma-activities-6.6.7.tar.xz",
+      "sha256": "3ae22da1aadfe0ad196d3a665b8d9500b9a8ae81ee5bb2b3ba314e11a7f17720"
+    },
+    {
+      "filename": "plasma-activities-stats-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/plasma-activities-stats-6.6.7.tar.xz",
+      "sha256": "4151c75ef14802d6f67a5576c50bc53095f15260a67d9f0da8104084557c25e6"
+    },
+    {
+      "filename": "plasma-browser-integration-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/plasma-browser-integration-6.6.7.tar.xz",
+      "sha256": "42916f4f3cf8c1bcd6eae099517a542c06b1ca1f16c6ba72e4589525af4bc1a5"
+    },
+    {
+      "filename": "plasma-desktop-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/plasma-desktop-6.6.7.tar.xz",
+      "sha256": "931d1d685fb4057f1abfed352369ccc637ddde70c5092d5ff0ce94a530b14d77"
+    },
+    {
+      "filename": "plasma-dialer-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/plasma-dialer-6.6.7.tar.xz",
+      "sha256": "73ad980cdaef1b0ca124eab1bd692bb687318f476057b2b143915668e92829f1"
+    },
+    {
+      "filename": "plasma-disks-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/plasma-disks-6.6.7.tar.xz",
+      "sha256": "7ca18810d1d361b9e5a23c95791328f403c989f610f9b5c493baf0d498e19d5e"
+    },
+    {
+      "filename": "plasma-firewall-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/plasma-firewall-6.6.7.tar.xz",
+      "sha256": "ad934b70c57941d94ff4fc6d47419d600acf6870576a4c51cab53ae86f59fded"
+    },
+    {
+      "filename": "plasma-integration-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/plasma-integration-6.6.7.tar.xz",
+      "sha256": "d9b9289188b1e11bb90097c0985cbc88e21a3bfc0d0a092f802b0743e1a8afa7"
+    },
+    {
+      "filename": "plasma-keyboard-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/plasma-keyboard-6.6.7.tar.xz",
+      "sha256": "5e536ad0622ca741555071fe4a53b727eafbc64b0652b48971920d0f407ab1f2"
+    },
+    {
+      "filename": "plasma-login-manager-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/plasma-login-manager-6.6.7.tar.xz",
+      "sha256": "d93ae314e2a3714a828c70d9369e06cd999a35ee545d89c4e7b710968c222749"
+    },
+    {
+      "filename": "plasma-mobile-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/plasma-mobile-6.6.7.tar.xz",
+      "sha256": "2aa2530114fb84bd71ec796c276cff221ee5f168cdcb1297441ca87042fd72d9"
+    },
+    {
+      "filename": "plasma-nano-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/plasma-nano-6.6.7.tar.xz",
+      "sha256": "07e6b70a8839b6dc756239b4c6efe8efb5ff6c83795ca1d1e7b7550fe84a6c8d"
+    },
+    {
+      "filename": "plasma-nm-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/plasma-nm-6.6.7.tar.xz",
+      "sha256": "2d310992f6105b22d60ba8a8515b1ae5dabb4bd9825057e49ca0b6ccb05dd41a"
+    },
+    {
+      "filename": "plasma-pa-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/plasma-pa-6.6.7.tar.xz",
+      "sha256": "7c28a2135fbd597d036dad9b930a3e8cb0dc0b029b75baa9fec4e1d99bd0e481"
+    },
+    {
+      "filename": "plasma-sdk-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/plasma-sdk-6.6.7.tar.xz",
+      "sha256": "17540ae2f55c74fb9044aeb66e0bbaeb93fd447784ae6cb69577498ced58722b"
+    },
+    {
+      "filename": "plasma-setup-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/plasma-setup-6.6.7.tar.xz",
+      "sha256": "91a577f0197b2c6622db8b872f1a4da51208458c55fe43daf42db93d31025377"
+    },
+    {
+      "filename": "plasma-systemmonitor-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/plasma-systemmonitor-6.6.7.tar.xz",
+      "sha256": "d77ee055aebe26b81271e36a8cf513a365a8eddb8c4c009e378d1ee1fcc7b404"
+    },
+    {
+      "filename": "plasma-thunderbolt-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/plasma-thunderbolt-6.6.7.tar.xz",
+      "sha256": "016116db3b9d1d555bc5803b6a9dff1013de401ad710608e175e636d8a4cd03c"
+    },
+    {
+      "filename": "plasma-vault-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/plasma-vault-6.6.7.tar.xz",
+      "sha256": "99b7e1f7c28bdbcb913024f7e58558529dcb755e6c9aae509ec9b5e9fb895ce6"
+    },
+    {
+      "filename": "plasma-welcome-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/plasma-welcome-6.6.7.tar.xz",
+      "sha256": "f7887fbf5208ad7eb6aa2c67ae60a645b0bc07ca66721aa5e61e85a1fc7bff52"
+    },
+    {
+      "filename": "plasma-workspace-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/plasma-workspace-6.6.7.tar.xz",
+      "sha256": "f1883cc9d7884ea35d765fcfbaee407c45d149609b330144fa9ddfe101e1b4ab"
+    },
+    {
+      "filename": "plasma-workspace-wallpapers-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/plasma-workspace-wallpapers-6.6.7.tar.xz",
+      "sha256": "2aa1fb82adc2e988868e982c0742c09f5f2e94e65917f58c56b1aecc1b858a1e"
+    },
+    {
+      "filename": "plasma5support-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/plasma5support-6.6.7.tar.xz",
+      "sha256": "678c613cd1c77bc1238ba1316bbe3749e3c6c77a6cd16838b2d8fba5bb363e83"
+    },
+    {
+      "filename": "plymouth-kcm-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/plymouth-kcm-6.6.7.tar.xz",
+      "sha256": "8d6fca96ed870abf4b3b80cce6504d9d52206b0a174bae31ba6a6f13bb041f2f"
+    },
+    {
+      "filename": "polkit-kde-agent-1-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/polkit-kde-agent-1-6.6.7.tar.xz",
+      "sha256": "741eb8cff6f09f2193d08869af9643c3c84e0ddb5436f3f929fc6adf44862586"
+    },
+    {
+      "filename": "powerdevil-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/powerdevil-6.6.7.tar.xz",
+      "sha256": "3a0c7976d7064f59ef1559829f61e068315556c0dd1069b1648299c48b981c1a"
+    },
+    {
+      "filename": "print-manager-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/print-manager-6.6.7.tar.xz",
+      "sha256": "a015156c2282d10d8920fa1b3dcd4ec2540ab6c871da2a8d1545b8332d4d1fdb"
+    },
+    {
+      "filename": "qqc2-breeze-style-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/qqc2-breeze-style-6.6.7.tar.xz",
+      "sha256": "c4f8caab8bc3133d6346166adf274020fb375cd1e876921adb62d8523e6c62fb"
+    },
+    {
+      "filename": "sddm-kcm-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/sddm-kcm-6.6.7.tar.xz",
+      "sha256": "306e6123af08eda8459b2f069c4a8e058a857a244d5ae98f06b4eb32b5b7fc90"
+    },
+    {
+      "filename": "spacebar-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/spacebar-6.6.7.tar.xz",
+      "sha256": "e761a5d8b126924c27ec193ae71e8c8902b474e9b3570b613fe9a89af30cb9b1"
+    },
+    {
+      "filename": "spectacle-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/spectacle-6.6.7.tar.xz",
+      "sha256": "d6cda984f6412787b0acf48d7d9253231852a04befd058757bbf6fcab563ae0e"
+    },
+    {
+      "filename": "systemsettings-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/systemsettings-6.6.7.tar.xz",
+      "sha256": "706f30d6b4be8b7c7daf853fc43a64c3124583865bdeb484decdeeaa7457ed1f"
+    },
+    {
+      "filename": "wacomtablet-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/wacomtablet-6.6.7.tar.xz",
+      "sha256": "161243517f3e901d947219ccee87fe6cae6b3cd1bd0b335ef976fb3d43f1b761"
+    },
+    {
+      "filename": "xdg-desktop-portal-kde-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/xdg-desktop-portal-kde-6.6.7.tar.xz",
+      "sha256": "54bb71c14a2c55f2d2e7e5b6804e00a26e18a224c249a81093937239164fd7d1"
+    }
+  ],
+  "actually_verified": [
+    "kwin-x11-6.6.7.tar.xz",
+    "plasma-workspace-6.6.7.tar.xz"
+  ]
+}

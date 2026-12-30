@@ -1,0 +1,51 @@
+[
+  {
+    "filename": "qtbase-everywhere-src-6.10.3.tar.xz",
+    "url": "https://download.qt.io/archive/qt/6.10/6.10.3/submodules/qtbase-everywhere-src-6.10.3.tar.xz",
+    "sha256": "383dc907816338f0cba72088a524c07458dfc69ce684ca9132fcc4fe91c24b0b",
+    "size": 50509856,
+    "metadata_url": "https://download.qt.io/archive/qt/6.10/6.10.3/submodules/qtbase-everywhere-src-6.10.3.tar.xz.meta4"
+  },
+  {
+    "filename": "CVE-2026-19248-qtbase-6.10.diff",
+    "url": "https://download.qt.io/archive/qt/6.10/CVE-2026-19248-qtbase-6.10.diff",
+    "sha256": "a4db006d2dc70857d2aa26bd7b4f601ffcebd8e49092ee0bfe3bb87926f3fcfb",
+    "size": 6197,
+    "metadata_url": "https://download.qt.io/archive/qt/6.10/CVE-2026-19248-qtbase-6.10.diff.meta4"
+  },
+  {
+    "filename": "CVE-2026-76151-qtbase-6.10.diff",
+    "url": "https://download.qt.io/archive/qt/6.10/CVE-2026-76151-qtbase-6.10.diff",
+    "sha256": "0c29c10c9be58842aa98655725908e1c4a023cd6f2e1146bed070e53f0d4199c",
+    "size": 6463,
+    "metadata_url": "https://download.qt.io/archive/qt/6.10/CVE-2026-76151-qtbase-6.10.diff.meta4"
+  },
+  {
+    "filename": "CVE-2026-78253-qtbase-6.10.diff",
+    "url": "https://download.qt.io/archive/qt/6.10/CVE-2026-78253-qtbase-6.10.diff",
+    "sha256": "6acefc065365f35b41d6daa70c044aee5e6966187b740816c813c8a21dee8346",
+    "size": 3852,
+    "metadata_url": "https://download.qt.io/archive/qt/6.10/CVE-2026-78253-qtbase-6.10.diff.mirrorlist"
+  },
+  {
+    "filename": "CVE-2026-82292-qtbase-6.10.diff",
+    "url": "https://download.qt.io/archive/qt/6.10/CVE-2026-82292-qtbase-6.10.diff",
+    "sha256": "f73178b043345889be6b791e1e1b67a5971b52f1253bbd0eb3a5fe3978db45da",
+    "size": 4918,
+    "metadata_url": "https://download.qt.io/archive/qt/6.10/CVE-2026-82292-qtbase-6.10.diff.meta4"
+  },
+  {
+    "filename": "CVE-2026-16762-qtbase-6.10-0001.diff",
+    "url": "https://download.qt.io/archive/qt/6.10/CVE-2026-16762-qtbase-6.10-0001.diff",
+    "sha256": "91019cb3c1993421d6900b3b5f25ec4f5019d28a0f1a763c13d274ab5c59fdbf",
+    "size": 8232,
+    "metadata_url": "https://download.qt.io/archive/qt/6.10/CVE-2026-16762-qtbase-6.10-0001.diff.meta4"
+  },
+  {
+    "filename": "CVE-2026-16762-qtbase-6.10-0002.diff",
+    "url": "https://download.qt.io/archive/qt/6.10/CVE-2026-16762-qtbase-6.10-0002.diff",
+    "sha256": "e92cc8dff694def3d4a0e2b83f1f055751921eea22255e9453407ef5f3c94316",
+    "size": 3188,
+    "metadata_url": "https://download.qt.io/archive/qt/6.10/CVE-2026-16762-qtbase-6.10-0002.diff.meta4"
+  }
+]

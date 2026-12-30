@@ -1,0 +1,58 @@
+[
+  {
+    "filename": "qttools-everywhere-src-6.10.3.tar.xz",
+    "url": "https://download.qt.io/archive/qt/6.10/6.10.3/submodules/qttools-everywhere-src-6.10.3.tar.xz",
+    "sha256": "8f00b9e3d1f80973d81cff67684972b89993183ef19924404d5b8ff0f89675b6",
+    "size": 10078596,
+    "metadata_url": "https://download.qt.io/archive/qt/6.10/6.10.3/submodules/qttools-everywhere-src-6.10.3.tar.xz.meta4"
+  },
+  {
+    "filename": "qt5compat-everywhere-src-6.10.3.tar.xz",
+    "url": "https://download.qt.io/archive/qt/6.10/6.10.3/submodules/qt5compat-everywhere-src-6.10.3.tar.xz",
+    "sha256": "60e8980a8eaedd65a6e4092e8acbbec61aa50ce907d0a69a1e52ad256373d3f4",
+    "size": 14616476,
+    "metadata_url": "https://download.qt.io/archive/qt/6.10/6.10.3/submodules/qt5compat-everywhere-src-6.10.3.tar.xz.meta4"
+  },
+  {
+    "filename": "qtwayland-everywhere-src-6.10.3.tar.xz",
+    "url": "https://download.qt.io/archive/qt/6.10/6.10.3/submodules/qtwayland-everywhere-src-6.10.3.tar.xz",
+    "sha256": "2e93322a86b562113cfa3a5f0aa8b1e4e185d6284af49b529578d27d52ca85d3",
+    "size": 901620,
+    "metadata_url": "https://download.qt.io/archive/qt/6.10/6.10.3/submodules/qtwayland-everywhere-src-6.10.3.tar.xz.meta4"
+  },
+  {
+    "filename": "qtimageformats-everywhere-src-6.10.3.tar.xz",
+    "url": "https://download.qt.io/archive/qt/6.10/6.10.3/submodules/qtimageformats-everywhere-src-6.10.3.tar.xz",
+    "sha256": "84605dd91037482b5b7c7ecc5c27aee8acc1cd7f1fe77bc564777ddf365d7d28",
+    "size": 2027960,
+    "metadata_url": "https://download.qt.io/archive/qt/6.10/6.10.3/submodules/qtimageformats-everywhere-src-6.10.3.tar.xz.meta4"
+  },
+  {
+    "filename": "qttranslations-everywhere-src-6.10.3.tar.xz",
+    "url": "https://download.qt.io/archive/qt/6.10/6.10.3/submodules/qttranslations-everywhere-src-6.10.3.tar.xz",
+    "sha256": "52689984b114d4d34516d5d7bfb0c75857b1c3ff529921042144f09ab2de3a83",
+    "size": 1680584,
+    "metadata_url": "https://download.qt.io/archive/qt/6.10/6.10.3/submodules/qttranslations-everywhere-src-6.10.3.tar.xz.meta4"
+  },
+  {
+    "filename": "CVE-2026-101201-qtqt5compat-6.10-0001.diff",
+    "url": "https://download.qt.io/archive/qt/6.10/CVE-2026-101201-qtqt5compat-6.10-0001.diff",
+    "sha256": "40b67e2ed21e89c70072827e81fdea47cf7dcf479a836a49c069832c4cfbed2e",
+    "size": 9781,
+    "metadata_url": "https://download.qt.io/archive/qt/6.10/CVE-2026-101201-qtqt5compat-6.10-0001.diff.meta4"
+  },
+  {
+    "filename": "CVE-2026-101201-qtqt5compat-6.10-0002.diff",
+    "url": "https://download.qt.io/archive/qt/6.10/CVE-2026-101201-qtqt5compat-6.10-0002.diff",
+    "sha256": "349d774b8f664d511e66782ddf080719ec93bb874a1782502fd78e7a6adc6e40",
+    "size": 1937,
+    "metadata_url": "https://download.qt.io/archive/qt/6.10/CVE-2026-101201-qtqt5compat-6.10-0002.diff.meta4"
+  },
+  {
+    "filename": "CVE-2026-9499-qt5compat-6.10.diff",
+    "url": "https://download.qt.io/archive/qt/6.10/CVE-2026-9499-qt5compat-6.10.diff",
+    "sha256": "b53019892fe6e8d6bdef13d6b856243cbed467a668050dcb313c3970b3a5bef9",
+    "size": 3040,
+    "metadata_url": "https://download.qt.io/archive/qt/6.10/CVE-2026-9499-qt5compat-6.10.diff.meta4"
+  }
+]
