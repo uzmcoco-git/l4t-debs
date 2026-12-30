@@ -33,7 +33,10 @@ for model in tegra210-odin tegra210b01-odin tegra210b01-vali tegra210b01-fric; d
   fdtget -t s "$out/dtbs/$model.dtb" / compatible
 done
 readelf -h vmlinux | grep -E 'Machine: +AArch64'
-find "$out/modules" -type f -name '*.ko' | grep -m1 .
+# Avoid SIGPIPE from early-exiting grep under pipefail; still require a real module.
+first_module=$(find "$out/modules" -type f -name '*.ko' -print -quit)
+test -n "$first_module"
+printf 'Verified kernel module: %s\n' "$first_module"
 aarch64-linux-gnu-gcc --version > "$out/compiler.txt"
 # R32 module is main; additionally build R35/36 for future driver compatibility.
 make -j"$(nproc)" M="../nvgpu-r36/drivers/gpu/nvgpu" srctree.nvgpu=../nvgpu-r36 srctree.nvidia="$root/nvidia" CONFIG_NVGPU_IVM_BUILD=n modules
