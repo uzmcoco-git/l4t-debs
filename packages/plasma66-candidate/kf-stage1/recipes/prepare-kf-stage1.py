@@ -6,8 +6,11 @@ fp='1FA881591C26B276D7A5518EEAAF29B42A678C20';assert lock['signer_primary']==fp 
 out=pathlib.Path(sys.argv[1]).resolve();out.mkdir();src=out/'corresponding-source';src.mkdir()
 gpg=out/'gpg';gpg.mkdir(mode=0o700)
 args=['gpg','--batch','--no-auto-key-retrieve','--homedir',str(gpg)]
-subprocess.run(args+['--import',str(root/'reference/framework-release-key.asc')],check=True)
-p=subprocess.check_output(args+['--with-colons','--fingerprint'],text=True)
+keyring=gpg/'pinned-release-key.gpg'
+subprocess.run(args+['--output',str(keyring),'--dearmor',str(root/'reference/framework-release-key.asc')],check=True)
+# This legacy release key has no importable UID on Noble. Verify the exact
+# pinned key packets directly without relying on ambient keyrings or trustdb.
+p=subprocess.check_output(args+['--with-colons','--show-keys',str(keyring)],text=True)
 assert [s.split(':')[9] for s in p.splitlines() if s.startswith('fpr:')]==[fp,'E6D56D758B304D6FE27ABE1994757AC607FFD259']
 def sha(p):
     with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
@@ -18,7 +21,7 @@ for row in lock['sources']:
     assert row['primary']==fp and row['url']=='https://download.kde.org/stable/frameworks/6.24.1/'+n
     p=src/n;sig=src/(n+'.sig');fetch(row['url'],p);fetch(row['url']+'.sig',sig)
     assert p.stat().st_size==row['size'] and sha(p)==row['sha256'] and sha(sig)==row['sig_sha256']
-    s=subprocess.check_output(args+['--status-fd','1','--verify',str(sig),str(p)],text=True)
+    s=subprocess.check_output(args+['--no-default-keyring','--keyring',str(keyring),'--status-fd','1','--verify',str(sig),str(p)],text=True)
     v=[x.split() for x in s.splitlines() if x.startswith('[GNUPG:] VALIDSIG ')]
     assert len(v)==1 and v[0][2]==row['signing_key'] and fp in (v[0][2],v[0][-1])
     with tarfile.open(p) as t:
