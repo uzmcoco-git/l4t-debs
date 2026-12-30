@@ -1,0 +1,8 @@
+4ee3724b1ca5dbb65302ebc09bd111d24d4714ea24ff7d4ccd5b2b881e03d0bf  ./README.md
+44ae950e972ce93c7f34cf063cdbf7a885980a6c87d0106a2790f1e1227730c3  ./recipes/build-qtmodules.sh
+13e99d899d57cd0614c1c9af979c75b8677a6b06758d640342356d09d8ff122a  ./recipes/prepare-qtmodules.py
+3f5029236ac1d1d850b60cb1b9a2aaaeee787eddf7697a853bedf87939b37bd8  ./recipes/proposed-qtmodules-arm64.yml
+2ad1c92f0828e664db36fb07e809d380c92311326da166404027074ccfdf8cc2  ./recipes/verify-qtbase-artifact.py
+6030eb12a472996146a9eaccd63d6d08291d27647353d68a95243297ec85548b  ./reference/kf6-6.24.1-source-lock.json
+8dfac95d3f5c2acaf2452311688a2a7d850da1c33a63a72a59387d4335b7433e  ./reference/qtbase-artifact.sha256
+c69d12e4999313f6ae2803395b3d00ce024814e4717fc8075bf555337656b282  ./reference/qtmodules-source-lock.json

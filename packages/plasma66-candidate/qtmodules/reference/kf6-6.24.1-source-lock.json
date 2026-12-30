@@ -1,0 +1,440 @@
+{
+  "version": "6.24.1",
+  "source_page": "https://kde.org/info/kde-frameworks-6.24.1/",
+  "signer_primary": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+  "status": "Metadata only; detached signatures and tar payloads not yet checked",
+  "sources": [
+    {
+      "filename": "attica-6.24.1.tar.xz",
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/attica-6.24.1.tar.xz",
+      "sha256": "4081f4e96aeed1b2e64f5184647d87f48abbc2494605552f985965916d4e75c9",
+      "size_display": "67kB"
+    },
+    {
+      "filename": "baloo-6.24.1.tar.xz",
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/baloo-6.24.1.tar.xz",
+      "sha256": "b4b606c3b9890568a9c44a5fc19ea4ed2c1715e8ff0d5780df6c4980f2e81ef3",
+      "size_display": "326kB"
+    },
+    {
+      "filename": "bluez-qt-6.24.1.tar.xz",
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/bluez-qt-6.24.1.tar.xz",
+      "sha256": "676819ea90c0a743392843d68d334601d15d35fd31ff7350d88af38c01a79cba",
+      "size_display": "114kB"
+    },
+    {
+      "filename": "breeze-icons-6.24.1.tar.xz",
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/breeze-icons-6.24.1.tar.xz",
+      "sha256": "769ed4dad7e17abf41b72dd0aa0236cfa122a9177c00749a6de5f015250150f7",
+      "size_display": "2.0MB"
+    },
+    {
+      "filename": "extra-cmake-modules-6.24.1.tar.xz",
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/extra-cmake-modules-6.24.1.tar.xz",
+      "sha256": "796a161aa68144997cb81372b2ff8599e0ffb36da73c3709d168a12679019e26",
+      "size_display": "331kB"
+    },
+    {
+      "filename": "frameworkintegration-6.24.1.tar.xz",
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/frameworkintegration-6.24.1.tar.xz",
+      "sha256": "caf76d55c23c460407408568118c92aabd70037147bccc11884e89800370b510",
+      "size_display": "55kB"
+    },
+    {
+      "filename": "kapidox-6.24.1.tar.xz",
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kapidox-6.24.1.tar.xz",
+      "sha256": "4789db571083e1aaa37bf31dae6a5654326ca88f542a3fb635a970f4ea544ccd",
+      "size_display": "194kB"
+    },
+    {
+      "filename": "karchive-6.24.1.tar.xz",
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/karchive-6.24.1.tar.xz",
+      "sha256": "5b1edcae5bbc8c6e264252ef52f933867bdac0e73b5bd8ffddb30b4cd2513441",
+      "size_display": "1.0MB"
+    },
+    {
+      "filename": "kauth-6.24.1.tar.xz",
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kauth-6.24.1.tar.xz",
+      "sha256": "f4b50974d2ec0eedd1e589d41ffec6e53c864ecf3644ebdb0990837cf4a0990b",
+      "size_display": "2.1MB"
+    },
+    {
+      "filename": "kbookmarks-6.24.1.tar.xz",
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kbookmarks-6.24.1.tar.xz",
+      "sha256": "cb19e3cb86c3269b91c03079bfb69d84fd2eed0145e2a3e98deb43701c83d7f2",
+      "size_display": "1.0MB"
+    },
+    {
+      "filename": "kcalendarcore-6.24.1.tar.xz",
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kcalendarcore-6.24.1.tar.xz",
+      "sha256": "8d703586dabf48409f34376afe0d67cb764dd81d3c9eb1822533540b73891962",
+      "size_display": "312kB"
+    },
+    {
+      "filename": "kcmutils-6.24.1.tar.xz",
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kcmutils-6.24.1.tar.xz",
+      "sha256": "7d3255f324b1fb89b90fbc3847c5705334b0103301432c07090fb26043257a5b",
+      "size_display": "2.2MB"
+    },
+    {
+      "filename": "kcodecs-6.24.1.tar.xz",
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kcodecs-6.24.1.tar.xz",
+      "sha256": "de6a83552df0d29a2e277d910d10fc0f20e7054d737ddef093079f39dbb90342",
+      "size_display": "2.3MB"
+    },
+    {
+      "filename": "kcolorscheme-6.24.1.tar.xz",
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kcolorscheme-6.24.1.tar.xz",
+      "sha256": "40c22e9538a7fd0307a0f15967bd945283ab171dd3502d587031e47534e975c5",
+      "size_display": "50kB"
+    },
+    {
+      "filename": "kcompletion-6.24.1.tar.xz",
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kcompletion-6.24.1.tar.xz",
+      "sha256": "dfca5880b2fc576bcac8e91f9cbb24accab3ec29391e3317a8f93d6bd17f6652",
+      "size_display": "2.1MB"
+    },
+    {
+      "filename": "kconfig-6.24.1.tar.xz",
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kconfig-6.24.1.tar.xz",
+      "sha256": "4578284e4f277fff8a8d96431c93a894aa78f6c83f37e4feb28f2230c2c9d2d1",
+      "size_display": "368kB"
+    },
+    {
+      "filename": "kconfigwidgets-6.24.1.tar.xz",
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kconfigwidgets-6.24.1.tar.xz",
+      "sha256": "80466eaf5a53bdb380f77bc666310ed1f212c2855b2cf6ad13df9e2b42c735e5",
+      "size_display": "2.3MB"
+    },
+    {
+      "filename": "kcontacts-6.24.1.tar.xz",
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kcontacts-6.24.1.tar.xz",
+      "sha256": "36625e36ca9667527693333dccd63afea04f5434c7be973c9cda5b1a083abd78",
+      "size_display": "209kB"
+    },
+    {
+      "filename": "kcoreaddons-6.24.1.tar.xz",
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kcoreaddons-6.24.1.tar.xz",
+      "sha256": "5db2bb5e1134519af100d52f6b744ef8f93f94331db760ef224c4fb60da1c674",
+      "size_display": "2.4MB"
+    },
+    {
+      "filename": "kcrash-6.24.1.tar.xz",
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kcrash-6.24.1.tar.xz",
+      "sha256": "d841bcf0aab756c54908fb80f4219bb0da080f3312d98e86d6a10a303283b05c",
+      "size_display": "29kB"
+    },
+    {
+      "filename": "kdav-6.24.1.tar.xz",
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kdav-6.24.1.tar.xz",
+      "sha256": "e5dda6621b8e1c6e8ae603b5a3132b0c2865af0dc25b7022029296a5cd25179f",
+      "size_display": "68kB"
+    },
+    {
+      "filename": "kdbusaddons-6.24.1.tar.xz",
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kdbusaddons-6.24.1.tar.xz",
+      "sha256": "b6a2672f8a6e15e09460acb3dd77837952eb04cf381330925a2a2a496c50c5c9",
+      "size_display": "45kB"
+    },
+    {
+      "filename": "kdeclarative-6.24.1.tar.xz",
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kdeclarative-6.24.1.tar.xz",
+      "sha256": "b7018cf598aaba2392ec31fb85e94c413bd988a1cd629d44400c999cf8579512",
+      "size_display": "2.2MB"
+    },
+    {
+      "filename": "kded-6.24.1.tar.xz",
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kded-6.24.1.tar.xz",
+      "sha256": "942a99443c5d2fe7482c907d6eb503471e3943a56867f7ceefe100d58e665c02",
+      "size_display": "35kB"
+    },
+    {
+      "filename": "kdesu-6.24.1.tar.xz",
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kdesu-6.24.1.tar.xz",
+      "sha256": "376ea250e0eb04edcd39bcf319dda2fc255785f65f2d3abba1ff5b089b540a01",
+      "size_display": "56kB"
+    },
+    {
+      "filename": "kdnssd-6.24.1.tar.xz",
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kdnssd-6.24.1.tar.xz",
+      "sha256": "e37170246fdf6885ed7407187d445f5354d1d9f236a3678d7f18875dca773bf6",
+      "size_display": "2.1MB"
+    },
+    {
+      "filename": "kdoctools-6.24.1.tar.xz",
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kdoctools-6.24.1.tar.xz",
+      "sha256": "17c1f68530f720f16c08e2618d56eda435639122bd8124a1903f1a1b8a6e4da7",
+      "size_display": "454kB"
+    },
+    {
+      "filename": "kfilemetadata-6.24.1.tar.xz",
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kfilemetadata-6.24.1.tar.xz",
+      "sha256": "c3a62fe5bc92f4fd73b9755a43cb7da6412e2340570818256032e2fc813b9cd1",
+      "size_display": "680kB"
+    },
+    {
+      "filename": "kglobalaccel-6.24.1.tar.xz",
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kglobalaccel-6.24.1.tar.xz",
+      "sha256": "5b49723a291ad57c087f7bbb607651b0b8b3db77ec36f0744c1cdf4c449b5731",
+      "size_display": "2.1MB"
+    },
+    {
+      "filename": "kguiaddons-6.24.1.tar.xz",
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kguiaddons-6.24.1.tar.xz",
+      "sha256": "e1c18652d20b08a2144342a8926152dcc338bc4054a0b0c789788c7158e0ed4a",
+      "size_display": "93kB"
+    },
+    {
+      "filename": "kholidays-6.24.1.tar.xz",
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kholidays-6.24.1.tar.xz",
+      "sha256": "583aee42fbc18ae4f778c23c5363e84e8d2cfb852805693c7cf31bb1c142dae6",
+      "size_display": "235kB"
+    },
+    {
+      "filename": "ki18n-6.24.1.tar.xz",
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/ki18n-6.24.1.tar.xz",
+      "sha256": "a28dec52ece68f9b05c813801cdfa9d5c4fb74d5904b79f2a67e988ee8e54781",
+      "size_display": "2.9MB"
+    },
+    {
+      "filename": "kiconthemes-6.24.1.tar.xz",
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kiconthemes-6.24.1.tar.xz",
+      "sha256": "7e5a0f994a9c57c73fe6335c71611ca70c038c631ad14d36f9d6bd34b2aba7c7",
+      "size_display": "1.1MB"
+    },
+    {
+      "filename": "kidletime-6.24.1.tar.xz",
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kidletime-6.24.1.tar.xz",
+      "sha256": "9a5da859a42b98a961e22639bb36bbfcda90d8587da00fdf1c18c59e09d8287a",
+      "size_display": "30kB"
+    },
+    {
+      "filename": "kimageformats-6.24.1.tar.xz",
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kimageformats-6.24.1.tar.xz",
+      "sha256": "a285b602c83dbf3295c1763fdb89791ea95c0a75ea7916d6da1b7f9cdf271093",
+      "size_display": "30MB"
+    },
+    {
+      "filename": "kio-6.24.1.tar.xz",
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kio-6.24.1.tar.xz",
+      "sha256": "972ed2204361fd824b604b7f9308259f883f0e29ad9c9b18a4951ab886b5498c",
+      "size_display": "3.3MB"
+    },
+    {
+      "filename": "kirigami-6.24.1.tar.xz",
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kirigami-6.24.1.tar.xz",
+      "sha256": "567852d66b91f24e342b9dd40b25d9117dc7fbbabb250168873f8b70f961fb30",
+      "size_display": "621kB"
+    },
+    {
+      "filename": "kitemmodels-6.24.1.tar.xz",
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kitemmodels-6.24.1.tar.xz",
+      "sha256": "22263a72fe9bc6cf106c40c47a590d765baa626406dbb71093b21961f9bfd830",
+      "size_display": "388kB"
+    },
+    {
+      "filename": "kitemviews-6.24.1.tar.xz",
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kitemviews-6.24.1.tar.xz",
+      "sha256": "2b07af89d0229c7e2e8be830b67981b2bdca9072f18d6f5fa437b23e3ef4f22b",
+      "size_display": "2.0MB"
+    },
+    {
+      "filename": "kjobwidgets-6.24.1.tar.xz",
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kjobwidgets-6.24.1.tar.xz",
+      "sha256": "8fbd42ff12b2fbb9e2dd6aeb3bdc0c4b7a9a4e42d03ca0564cd30e6990eb89a0",
+      "size_display": "2.1MB"
+    },
+    {
+      "filename": "knewstuff-6.24.1.tar.xz",
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/knewstuff-6.24.1.tar.xz",
+      "sha256": "8eb0dacff208a38a921cabc7516182f591d44a18733bc63552ae7091cb2af89a",
+      "size_display": "2.9MB"
+    },
+    {
+      "filename": "knotifications-6.24.1.tar.xz",
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/knotifications-6.24.1.tar.xz",
+      "sha256": "f0a16c750a2bfd99a4efb735c1c2644f34c6b595206d94146a277b2b9e070616",
+      "size_display": "2.1MB"
+    },
+    {
+      "filename": "knotifyconfig-6.24.1.tar.xz",
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/knotifyconfig-6.24.1.tar.xz",
+      "sha256": "51b2014b2f00645fbd36dde82abd10621784c7c83676835fa199de7207d527fb",
+      "size_display": "2.2MB"
+    },
+    {
+      "filename": "kpackage-6.24.1.tar.xz",
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kpackage-6.24.1.tar.xz",
+      "sha256": "e051dc001155d403fc2a3006b822c760a8b9284eb33dd4df7f4f14256f9a8f9f",
+      "size_display": "178kB"
+    },
+    {
+      "filename": "kparts-6.24.1.tar.xz",
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kparts-6.24.1.tar.xz",
+      "sha256": "e92766d8de689f32c930e7647d8a0dfa2b445204d3d4b60cc7f4a35763bdc47f",
+      "size_display": "2.2MB"
+    },
+    {
+      "filename": "kpeople-6.24.1.tar.xz",
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kpeople-6.24.1.tar.xz",
+      "sha256": "b03c2787c482179f83777aff3767b6835168b9934c8a4dca075e4f134ec62f50",
+      "size_display": "66kB"
+    },
+    {
+      "filename": "kplotting-6.24.1.tar.xz",
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kplotting-6.24.1.tar.xz",
+      "sha256": "6d9ce7679df497accebe2cd88f5326ede7ed8260bde10b2a5ae5b74eea6494fd",
+      "size_display": "33kB"
+    },
+    {
+      "filename": "kpty-6.24.1.tar.xz",
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kpty-6.24.1.tar.xz",
+      "sha256": "035d46bf16e635db24ad41f946ca2d763e1dda663248ddf69aabecbd35cd00e1",
+      "size_display": "2.2MB"
+    },
+    {
+      "filename": "kquickcharts-6.24.1.tar.xz",
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kquickcharts-6.24.1.tar.xz",
+      "sha256": "ad58b47ad4e1b3027618537c2e3291e7c7311bf17778051abe2218f02dc4bca5",
+      "size_display": "110kB"
+    },
+    {
+      "filename": "krunner-6.24.1.tar.xz",
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/krunner-6.24.1.tar.xz",
+      "sha256": "816315eddfda5745c228f0cd71aa49d9f22279704b1f7f3503b985ff87014a1f",
+      "size_display": "132kB"
+    },
+    {
+      "filename": "kservice-6.24.1.tar.xz",
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kservice-6.24.1.tar.xz",
+      "sha256": "8f32b061e250b194ede2aae772bb6ee6889f6ca226f14b357c51ec98fb8e202e",
+      "size_display": "2.2MB"
+    },
+    {
+      "filename": "kstatusnotifieritem-6.24.1.tar.xz",
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kstatusnotifieritem-6.24.1.tar.xz",
+      "sha256": "b4f883aa60794805debf9a2a4760826a0b089263a4fd8650372515bceb208e24",
+      "size_display": "49kB"
+    },
+    {
+      "filename": "ksvg-6.24.1.tar.xz",
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/ksvg-6.24.1.tar.xz",
+      "sha256": "056748d151240ed9656ce4b3bcc5ea7f39c3dd3e775739ae1ff1b4dca1686cc7",
+      "size_display": "84kB"
+    },
+    {
+      "filename": "ktexteditor-6.24.1.tar.xz",
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/ktexteditor-6.24.1.tar.xz",
+      "sha256": "7a8aeaae8a78f8a5421e148f3608e3bc23d75e5d686a5367d7bdae54e5ace014",
+      "size_display": "2.8MB"
+    },
+    {
+      "filename": "ktexttemplate-6.24.1.tar.xz",
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/ktexttemplate-6.24.1.tar.xz",
+      "sha256": "ef84ccfc34a31afa9555616818989bb7393ba6482e6476cfbe76142bd7778fcc",
+      "size_display": "829kB"
+    },
+    {
+      "filename": "ktextwidgets-6.24.1.tar.xz",
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/ktextwidgets-6.24.1.tar.xz",
+      "sha256": "af948749879fc4179695f3774a0773cb5b7c037ba12d9a7c8bbadb991716cbba",
+      "size_display": "2.3MB"
+    },
+    {
+      "filename": "kunitconversion-6.24.1.tar.xz",
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kunitconversion-6.24.1.tar.xz",
+      "sha256": "d9e3665209974e3580dc90305b1ad10f67ba492ffead2b7cb74b04c8d338e922",
+      "size_display": "962kB"
+    },
+    {
+      "filename": "kuserfeedback-6.24.1.tar.xz",
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kuserfeedback-6.24.1.tar.xz",
+      "sha256": "7049b51841529450a1adad3e47c060e049e972280357d913e2ec8248cab1bbcc",
+      "size_display": "266kB"
+    },
+    {
+      "filename": "kwallet-6.24.1.tar.xz",
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kwallet-6.24.1.tar.xz",
+      "sha256": "551671b27350d3a659c40882dc1fe7d7549c4fa76dad39dc000db9ffb44b19c5",
+      "size_display": "366kB"
+    },
+    {
+      "filename": "kwidgetsaddons-6.24.1.tar.xz",
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kwidgetsaddons-6.24.1.tar.xz",
+      "sha256": "82750054c3c7f1aae4dff0ef65e9772ae9c28e89b8e64165116027e343fc4766",
+      "size_display": "4.0MB"
+    },
+    {
+      "filename": "kwindowsystem-6.24.1.tar.xz",
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kwindowsystem-6.24.1.tar.xz",
+      "sha256": "0c3d1399a0709a1d0ba0ae55f5413045d09b1b3b6fadfef8806a13ea501e700a",
+      "size_display": "2.2MB"
+    },
+    {
+      "filename": "kxmlgui-6.24.1.tar.xz",
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kxmlgui-6.24.1.tar.xz",
+      "sha256": "f73b1c10ddfb749cb0d3fc6cfcf3c2f5c53c41996f2896c711901576eb772c5e",
+      "size_display": "2.7MB"
+    },
+    {
+      "filename": "modemmanager-qt-6.24.1.tar.xz",
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/modemmanager-qt-6.24.1.tar.xz",
+      "sha256": "69a281cd079f3782c689c31942d547359d36005b1d6dd69fc8fc1ccf1feadf12",
+      "size_display": "117kB"
+    },
+    {
+      "filename": "networkmanager-qt-6.24.1.tar.xz",
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/networkmanager-qt-6.24.1.tar.xz",
+      "sha256": "4ca66793ceb935c374d5d188502aeea690425fa5f44cd4b308f4a3363db1949e",
+      "size_display": "185kB"
+    },
+    {
+      "filename": "prison-6.24.1.tar.xz",
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/prison-6.24.1.tar.xz",
+      "sha256": "9545721f61c8e457af13c1f70af7ca8ca03205e9c944497c56a773c612513244",
+      "size_display": "56kB"
+    },
+    {
+      "filename": "purpose-6.24.1.tar.xz",
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/purpose-6.24.1.tar.xz",
+      "sha256": "c383fc44e3e8657752c0c87cd3f06db8b7055a6dd868073935ce13a0f4d6c6f9",
+      "size_display": "188kB"
+    },
+    {
+      "filename": "qqc2-desktop-style-6.24.1.tar.xz",
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/qqc2-desktop-style-6.24.1.tar.xz",
+      "sha256": "f12add95eeffe7d7df81ccfbb539ee40f3e05e6550d63522e41d70876c2434d6",
+      "size_display": "90kB"
+    },
+    {
+      "filename": "solid-6.24.1.tar.xz",
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/solid-6.24.1.tar.xz",
+      "sha256": "18abcb39af0b1cbb2e97066ff2f88720ab717b19669e0c5c56fa7227f90fad15",
+      "size_display": "299kB"
+    },
+    {
+      "filename": "sonnet-6.24.1.tar.xz",
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/sonnet-6.24.1.tar.xz",
+      "sha256": "da4b321cbfae4a2bf3cda6c29ba61b2e82867da827fe37464c643c10f03997ff",
+      "size_display": "2.3MB"
+    },
+    {
+      "filename": "syndication-6.24.1.tar.xz",
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/syndication-6.24.1.tar.xz",
+      "sha256": "6d0b9ad6e9450cb7b8895f29e2889c27022fb4f984b6d5705239bf8563dc973e",
+      "size_display": "557kB"
+    },
+    {
+      "filename": "syntax-highlighting-6.24.1.tar.xz",
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/syntax-highlighting-6.24.1.tar.xz",
+      "sha256": "e48bf0f997de590f4656c92985891914255efc3e9ed463c41cad0d527195a19d",
+      "size_display": "3.6MB"
+    },
+    {
+      "filename": "threadweaver-6.24.1.tar.xz",
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/threadweaver-6.24.1.tar.xz",
+      "sha256": "fdb61ab09002ea08858922231e34e123143d3f0497a10b5ee3303b10c8045f6e",
+      "size_display": "1.3MB"
+    }
+  ]
+}

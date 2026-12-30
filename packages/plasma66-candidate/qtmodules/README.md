@@ -1,0 +1,21 @@
+# Qt 6.10.3 follow-on candidate / Switch Ubuntu Noble ARM64
+
+First real follow-on build: QtShaderTools -> QtSvg -> QtDeclarative. Prior coherent Qtbase + private Wayland 1.26.0 SDK run 52797671398 succeeded; artifact 18261044615 is accepted solely by the exact review ZIP digest and exact independent 46-member manifest and 4517 payload hashes. The candidate uses the tested prefix /opt/switch-plasma6/qt-6.10.3 on a disposable free public native runner, not on the Switch. No package publication or DEB yet.
+
+## Verified source and build gates
+- Official Qt archive and 6.10 CVE metadata: https://download.qt.io/archive/qt/6.10/ . All 26 source/patch metadata entries collected, only the 13 first-stage files downloaded and independently size/SHA checked, then patched independently twice.
+- SVG CVE-2026-6210 and CVE-2026-8168 five-patch series applied with zero fuzz; 0001 has outdated context expecting QSvgRefCounter instead of 6.10.3 raw pointer. Recipe changes one context line only, checks exact adapted checksum and applies all additions/deletions unchanged. No fuzz/partial patch or silent skips.
+- QtDeclarative 2025-12385-0001 runtime exact reverse dry-run and all 81 test additions proven present in 6.10.3; 0002 and CVE-2025-14576 reverse cleanly. CVE-2026-79616 applied exactly.
+- Real prior Library artifact verified: raw ZIP hash, exact 14 ZIP files (13 entries + manifest), independently pinned inner hashes and all 4240 payload files. Qt tools paths confirmed. No native module compilation yet on local amd64 machine.
+- CI only on uzmcoco-git/l4t-debs candidate/plasma66-noble. Native Noble/GCC13/glibc2.39, read-only actions and contents token, pinned actions, at least 7GiB free, per-module staged install, collision guard and original Qtbase unchanged. Real qsb shader compilation and C++ SVG pixels + QML/Quick component test must pass; checks ARM64 ELFs and libc symbols. This does not prove GPU acceleration or Switch hardware compatibility.
+- Source, patch receipts and logs accompany review artifacts; no complete production package; later dependency/SBOM/license review required.
+
+## Further sequence
+1. ShaderTools -> Svg -> Declarative (QML/Quick). qtlanguageserver optional in exact QtDeclarative CMake; can build later for qmlls development tooling.
+2. QtTools (Linguist, QtHelp), Qt5Compat (GraphicalEffects and legacy APIs), QtImageFormats, QtTranslations after QtTools. Metadata for 3 Qt5Compat CVE patches and Connectivity patch pinned but actual patch application pending.
+3. QtWayland (client libraries for KDE build-time deps, not claiming Switch Wayland support), QtMultimedia (FFmpeg/audio backend, no NVIDIA replacement), QtConnectivity, QtSpeech, QtVirtualKeyboard as needed. QtWayland / KWin/LibKScreen may require newer Wayland/protocols than Noble installed 1.22. Verify each and isolate backports. Qt WebEngine separate optional build: 841MB source, no initial default.
+4. Frameworks 6.24.1 maintenance release exists: https://download.kde.org/stable/frameworks/6.24.1/ and 72 official checksum entries pinned in reference; verify each signature before building. Signer differs from Gear; pin exact announced fingerprint, not arbitrary key. Adopt coherent 6.24.1 and update earlier KCalc 6.24.0 gates accordingly. ECM first; independent tier-one frameworks KArchive, KCodecs, KCoreAddons, KConfig, KGuiAddons, KI18n, KItemModels, KItemViews, KWidgetsAddons, KWindowSystem, Solid, etc.; then dependent tiers KCrash, KColorScheme, KCompletion, KConfigWidgets, KAuth, KDBusAddons, KIconThemes, KNotifications, KXmlGui, KIO, KPackage, KDeclarative, Kirigami etc. Derive exact dependency DAG from authenticated CMake source and KDE CI metadata; this grouping is illustrative, not yet build-tested. KCalc follows exact libraries.
+5. Plasma 6.6.7 X11, KWin-X11 and ordinary KWin DBus interface SDK required by workspace, then Gear 25.12.4 groups. No live Switch updates before native stage packages, runtime checks and cloned SD rollback tests.
+
+## TR
+Bu aday yalnızca QtShaderTools / QtSvg / QtDeclarative (QML) yerel ARM64 derlemesini yapar. Mevcut Qtbase çıktısı bütün dosyalarıyla doğrulandı; güvenlik yamaları uygulandı veya önceden yer aldığı kanıtlandı. Sonraki Qt modülleri ve Frameworks 6.24.1 ayrı aşamalarda tamamlanacak. Ana dal, sürüm yayımı, kullanıcının Switch cihazı ve NVIDIA sürücüleri değişmez.
