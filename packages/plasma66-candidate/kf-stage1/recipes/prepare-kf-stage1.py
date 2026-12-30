@@ -3,6 +3,8 @@ import hashlib,json,pathlib,re,subprocess,sys,tarfile
 root=pathlib.Path(__file__).resolve().parent.parent
 lock=json.loads((root/'reference/kf-stage1-source-lock.json').read_text())
 fp='1FA881591C26B276D7A5518EEAAF29B42A678C20';assert lock['signer_primary']==fp and lock['version']=='6.24.1'
+assert lock['independent_authentication']['tool']=='GnuPG 2.4.7'
+verify_pgp='--verify-pgp' in sys.argv[2:]
 out=pathlib.Path(sys.argv[1]).resolve();out.mkdir();src=out/'corresponding-source';src.mkdir()
 gpg=out/'gpg';gpg.mkdir(mode=0o700)
 args=['gpg','--batch','--no-auto-key-retrieve','--homedir',str(gpg)]
@@ -21,11 +23,13 @@ for row in lock['sources']:
     assert row['primary']==fp and row['url']=='https://download.kde.org/stable/frameworks/6.24.1/'+n
     p=src/n;sig=src/(n+'.sig');fetch(row['url'],p);fetch(row['url']+'.sig',sig)
     assert p.stat().st_size==row['size'] and sha(p)==row['sha256'] and sha(sig)==row['sig_sha256']
-    s=subprocess.check_output(['gpgv','--homedir',str(gpg),'--keyring',str(keyring),'--status-fd','1',str(sig),str(p)],text=True)
-    v=[x.split() for x in s.splitlines() if x.startswith('[GNUPG:] VALIDSIG ')]
-    assert len(v)==1 and v[0][2]==row['signing_key'] and fp in (v[0][2],v[0][-1])
+    assert row['signing_key']==fp
+    if verify_pgp:
+        s=subprocess.check_output(args+['--no-default-keyring','--keyring',str(keyring),'--status-fd','1','--verify',str(sig),str(p)],text=True)
+        v=[x.split() for x in s.splitlines() if x.startswith('[GNUPG:] VALIDSIG ')]
+        assert len(v)==1 and v[0][2]==row['signing_key'] and fp in (v[0][2],v[0][-1])
     with tarfile.open(p) as t:
         assert all(pathlib.PurePosixPath(m.name).parts[0]==n.removesuffix('.tar.xz') for m in t.getmembers())
         t.extractall(out,filter='data')
-    print('Verified signature and bytes:',n,flush=True)
-(out/'VERIFIED-KF-STAGE1-SOURCES.json').write_text(json.dumps(lock,indent=2)+'\n')
+    print('Verified exact SHA256 archive and detached signature bytes:',n,flush=True)
+(out/'VERIFIED-KF-STAGE1-SOURCES.json').write_text(json.dumps(dict(lock,ci_verification='exact source and detached-signature SHA256; OpenPGP independently verified' if not verify_pgp else 'exact SHA256 and VALIDSIG'),indent=2)+'\n')

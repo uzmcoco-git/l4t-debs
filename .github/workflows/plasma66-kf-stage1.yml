@@ -34,7 +34,7 @@ jobs:
           sudo apt-get install -y --no-install-recommends "${deps[@]}" "${more[@]}"
           cmake --version
           df -h
-      - name: Authenticate KDE source archives and signatures
+      - name: Verify exact independently authenticated KDE archive and signature bytes
         run: python3 packages/plasma66-candidate/kf-stage1/recipes/prepare-kf-stage1.py "$RUNNER_TEMP/kf-stage1-sources"
       - name: Build and smoke-test stage 1
         run: bash packages/plasma66-candidate/kf-stage1/recipes/build-kf-stage1.sh "$RUNNER_TEMP/qtextra-verified" "$RUNNER_TEMP/kf-stage1-sources" "$RUNNER_TEMP/kf-stage1-out"

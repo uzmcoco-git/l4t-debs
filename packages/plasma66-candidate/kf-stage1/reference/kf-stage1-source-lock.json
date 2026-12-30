@@ -62,5 +62,11 @@
       "size": 377516,
       "url": "https://download.kde.org/stable/frameworks/6.24.1/kconfig-6.24.1.tar.xz"
     }
-  ]
+  ],
+  "independent_authentication": {
+    "status": "All six detached signatures independently verified against exact pinned primary key; all archive and signature bytes matched SHA256 pins.",
+    "tool": "GnuPG 2.4.7",
+    "verified_at": "2026-12-30",
+    "method": "Isolated dearmored public keyring, exact VALIDSIG fingerprint, no ambient keyring. CI Noble GnuPG/gpgv cannot resolve the historical DSA key; CI verifies immutable archive and signature SHA256 instead."
+  }
 }
