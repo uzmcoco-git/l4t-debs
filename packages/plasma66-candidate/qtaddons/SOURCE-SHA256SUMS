@@ -1,0 +1,7 @@
+a1500bcaebbbcff31bd3f7dacf4321a7a5ef9c5f99629b3ebd492205658c8d9e  ./README.md
+3cba08a02cf6108c3c773a8ddcde9818dfe41b7568b4945b806655f0f913a34e  ./recipes/build-qtaddons.sh
+03749de818f1c9c5d0f21a5ba05f08a250ac3931889379788e67e22a3a98d5af  ./recipes/prepare-qtaddons.py
+1ec5859c8640e6b056b45b9956226473dd302cacb5e1a6870cd3848252116f07  ./recipes/proposed-qtaddons-arm64.yml
+f46dd3ae6ac5276e413480eb68363452e88587eaf543852c60a948fe1490dfeb  ./recipes/verify-qtmodules-artifact.py
+e8ebc6370219942d3b2158dc601d2bda88eb8b7b2c3f2d4505195a15517c1d5b  ./reference/qtaddons-source-lock.json
+341c2a404ba65b748ad7ffe0de1b97c97d0c9d4153db560ccfae4fbe8fa7d8b7  ./reference/qtmodules-artifact.sha256
