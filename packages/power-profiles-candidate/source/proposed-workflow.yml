@@ -1,0 +1,71 @@
+name: Verify and build independent Switch power and fan menus
+on:
+  push:
+    branches: [candidate/power-profiles-noble]
+    paths:
+      - 'packages/power-profiles-candidate/**'
+      - '.github/workflows/power-profiles-candidate.yml'
+permissions:
+  contents: write
+jobs:
+  verify-build:
+    if: github.repository == 'uzmcoco-git/l4t-debs' && github.ref == 'refs/heads/candidate/power-profiles-noble'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install GTK3 test and package tools
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends python3-gi gir1.2-gtk-3.0 xvfb xauth zstd binutils
+      - name: Verify signed exact base and stock configuration
+        run: |
+          set -euo pipefail
+          base=pool/noble/s/switch-bsp/switch-bsp_5.1.2-37+24.04_all.deb
+          echo "53a1c13aa5d05960936f730a7cf48d33cde190c60d93555e3d3e443a8f9fb583  $base" | sha256sum -c
+          root=packages/power-profiles-candidate
+          mkdir -p "$root/verification"
+          dpkg-deb --fsys-tarfile "$base" | tar -xOf - ./usr/share/nvpmodel_indicator/nvpmodel_indicator.py > "$root/verification/vendor-indicator.py"
+          dpkg-deb --fsys-tarfile "$base" | tar -xOf - ./etc/nvpmodel/nvpmodel_t210.conf > "$root/verification/t210.conf"
+          dpkg-deb --fsys-tarfile "$base" | tar -xOf - ./etc/nvpmodel/nvpmodel_t210b01.conf > "$root/verification/t210b01.conf"
+          echo "17cf4b3552de73a86f39790477d3994bf7559a96b27883b27f5ad1effb925260  $root/verification/vendor-indicator.py" | sha256sum -c
+      - name: Test independent profiles with mock backend and real GTK3 menu
+        run: |
+          set -euo pipefail
+          root=packages/power-profiles-candidate
+          mkdir -p "$RUNNER_TEMP/profile-logs"
+          /usr/bin/python3 "$root/source/test_profiles.py" 2>&1 | tee "$RUNNER_TEMP/profile-logs/test-mocks.log"
+          xvfb-run -a /usr/bin/python3 "$root/source/test_gtk.py" 2>&1 | tee "$RUNNER_TEMP/profile-logs/test-gtk.log"
+      - name: Rebuild version 38 with all unrelated raw archive members preserved
+        run: |
+          set -euo pipefail
+          base=pool/noble/s/switch-bsp/switch-bsp_5.1.2-37+24.04_all.deb
+          /usr/bin/python3 packages/power-profiles-candidate/source/rebuild_candidate.py "$base" "$RUNNER_TEMP/profile-out"
+          cp "$RUNNER_TEMP/profile-logs/"* "$RUNNER_TEMP/profile-out/"
+          cd "$RUNNER_TEMP/profile-out"
+          sha256sum *.deb switch-bsp-indicator BUILD-RECEIPT.json *.log > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: success()
+        with:
+          name: switch-bsp-38-power-profiles-candidate
+          path: ${{ runner.temp }}/profile-out/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Stage candidate package only on the authorized candidate branch
+        if: success()
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/candidate/power-profiles-noble
+          # No signed index, key, release, or main-branch change.
+          path=pool/noble/s/switch-bsp/switch-bsp_5.1.2-38+24.04_all.deb
+          cp "$RUNNER_TEMP/profile-out/$(basename "$path")" "$path"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- "$path"
+          if git diff --cached --quiet; then exit 0; fi
+          test "$(git diff --cached --name-only)" = "$path"
+          git commit -m "Stage switch-bsp 5.1.2-38 power and fan menu candidate"
+          # Ordinary fast-forward only; concurrent branch changes fail closed.
+          git push origin HEAD:refs/heads/candidate/power-profiles-noble

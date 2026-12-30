@@ -1,0 +1,361 @@
+#!/usr/bin/python3
+import ast, sys, pathlib, os, hashlib
+titles = {"nvpmodel_apps": "Switch Ayarları", "nvpmodel": "Güç ve Fan Profilleri"}
+english_titles = {"nvpmodel_apps": "Switch Settings", "nvpmodel": "Power and Fan Profiles"}
+
+def session_language(env=None):
+    """Choose Turkish only when the session’s preferred message language is Turkish."""
+    env = os.environ if env is None else env
+    effective = next((env.get(key) for key in ("LC_ALL", "LC_MESSAGES", "LANG") if env.get(key)), "")
+    def language(value):
+        return value.split(".", 1)[0].split("@", 1)[0].replace("-", "_").split("_", 1)[0].lower()
+    if language(effective) in ("c", "posix"):
+        return "en"
+    preferred = next((value for value in env.get("LANGUAGE", "").split(":") if value), effective)
+    return "tr" if language(preferred) == "tr" else "en"
+
+labels = {
+    "Power mode:": "Güç profili:", "Fan mode:": "Fan profili:",
+    "Settings:": "Ayarlar:", "Automatic profiles": "Otomatik profiller",
+    "Charging Limit:": "Şarj sınırı:", "Color Mode:": "Renk modu:",
+    "Washed Out": "Soluk", "Basic": "Temel", "Natural": "Doğal",
+    "Vivid": "Canlı", "Saturated": "Doygun", "Night Mode": "Gece modu",
+    "Apps:": "Uygulamalar:", "Tegra Stats": "Tegra İstatistikleri",
+    "Reboot 2 Config": "Başlatma yapılandırmasına dön",
+    "Joy-Con Mapping Help": "Joy-Con tuş eşleme yardımı",
+    "Joy-Con Mapping": "Joy-Con tuş eşlemesi",
+    "WARNING": "UYARI", "System reboot is required to apply changes": "Değişikliklerin uygulanması için yeniden başlatma gerekiyor.",
+    "Do you want to reboot NOW?": "Şimdi yeniden başlatmak istiyor musunuz?",
+    "Battery charging limit protection": "Pil şarj sınırı koruması",
+}
+warning_translations = {
+    "4f70473bff02c5dafe16baec6a3bd053eaf01cbca8632550b4eb8171da398beb": "Bu özellik, pil ömrünü kısaltan uzun süreli yüksek voltaja karşı pili korur.\n\nUyku sırasında şarjı da devre dışı bırakır.\n\n(Bu koruma L4T dışında çalışmaz.)",
+}
+profiles = {
+    "Console": "Konsol", "Handheld": "El tipi", "OC CPU": "İşlemci hız aşırtma",
+    "OC GPU": "Grafik hız aşırtma", "OC All": "Tümü hız aşırtmalı",
+    "Perf All": "Yüksek performans", "Perf OC All": "En yüksek performans (hız aşırtma)",
+    "Cool": "Serin", "No Limit": "Sınır yok", "Always Docked": "Sürekli dock kullanımı",
+    "High Charge": "Yüksek şarj",
+}
+def _switch_tr_profile(name):
+    return profiles.get(name, name)
+class Translate(ast.NodeTransformer):
+    def __init__(self):
+        self.dynamic=0
+    def visit_Constant(self,node):
+        if isinstance(node.value,str) and node.value in labels:
+            return ast.copy_location(ast.Constant(labels[node.value]),node)
+        if isinstance(node.value,str):
+            digest = hashlib.sha256(node.value.encode("utf-8")).hexdigest()
+            if digest in warning_translations:
+                return ast.copy_location(ast.Constant(warning_translations[digest]),node)
+        return node
+    def visit_Assign(self,node):
+        # Only display label assignments; identifiers and device profile names remain unchanged.
+        if any(isinstance(t,ast.Name) and t.id=="label" for t in node.targets):
+            for part in ast.walk(node.value):
+                if isinstance(part,ast.Attribute) and isinstance(part.value,ast.Name) and part.value.id=="mode" and part.attr=="name":
+                    self.dynamic+=1
+            class DisplayOnly(ast.NodeTransformer):
+                def visit_Attribute(self,part):
+                    if isinstance(part.value,ast.Name) and part.value.id=="mode" and part.attr=="name":
+                        return ast.copy_location(ast.Call(ast.Name("_switch_tr_profile",ast.Load()),[part],[]),part)
+                    return self.generic_visit(part)
+            node.value=DisplayOnly().visit(node.value)
+        return self.generic_visit(node)
+    def visit_BinOp(self,node):
+        # Panel's active power-profile label only (not operations on profile names).
+        if isinstance(node.op,ast.Add) and isinstance(node.right,ast.Constant) and node.right.value=="  " and isinstance(node.left,ast.Call) and isinstance(node.left.func,ast.Attribute) and isinstance(node.left.func.value,ast.Name) and node.left.func.value.id=="pm" and node.left.func.attr=="get_name_by_id":
+            node.left=ast.copy_location(ast.Call(ast.Name("_switch_tr_profile",ast.Load()),[node.left],[]),node.left)
+        return self.generic_visit(node)
+def translated_code(source, filename):
+    tree=ast.parse(source, filename=filename)
+    translator=Translate()
+    tree=translator.visit(tree)
+    if translator.dynamic != 3:
+        # Unknown upstream structure: retain original behavior, not a partial patch.
+        return compile(source, filename, "exec"), False
+    ast.fix_missing_locations(tree)
+    return compile(tree, filename, "exec"), True
+
+# Independent, display-only simplification. The vendor script and profile
+# configuration files stay intact; only this session's menu is substituted.
+VENDOR_INDICATOR_SHA256 = "17cf4b3552de73a86f39790477d3994bf7559a96b27883b27f5ad1effb925260"
+STOCK_CONFIG_SHA256 = {
+    "140cff26e5c4496a879cc805ec679a062f65653c81b2ac535038b9f2fee948a0", # T210B01
+    "020717a189619e7e0e1d0532c047c1deda34005a3b04282cf0488bec4b948c11", # T210
+}
+POWER_CHOICES = (("5", "Perf All", "Performance", "Performans"),
+                 ("0", "Console", "Balanced", "Dengeli"),
+                 ("1", "Handheld", "Efficiency", "Verimlilik"))
+FAN_CHOICES = (("0", "Console", "Normal", "Normal"),
+               ("2", "Cool", "Cool", "Serin"),
+               ("1", "Handheld", "Quiet", "Sessiz"))
+MENU_TEXT = {
+    "en": dict(power="Power profile:", fan="Fan profile:",
+               auto="Automatic profiles", custom="Custom", unknown="Unknown",
+               failed="The requested setting could not be applied.",
+               unsupported="Custom or unsupported configuration. No setting changed.",
+               warning="Warning"),
+    "tr": dict(power="Güç profili:", fan="Fan profili:",
+               auto="Otomatik profiller", custom="Özel", unknown="Bilinmiyor",
+               failed="İstenen ayar uygulanamadı.",
+               unsupported="Özel veya desteklenmeyen yapılandırma. Ayar değiştirilmedi.",
+               warning="Uyarı"),
+}
+
+def _switch_safe_cur(backend):
+    try:
+        current = backend.cur_mode()
+        return str(current) if current is not None else None
+    except (OSError, ValueError, TypeError):
+        return None
+
+def _config_digest(lines):
+    rows = [line.strip() for line in lines
+            if line.strip() and not line.strip().startswith("#")]
+    return hashlib.sha256("\n".join(rows).encode("utf-8")).hexdigest()
+
+def _verified_config(backend):
+    """Refuse to apply choices to altered or unrecognized clock/fan config."""
+    try:
+        raw = _config_digest(backend.raw_conf)
+        path = pathlib.Path(backend.conf_path)
+        on_disk = _config_digest(path.read_text(encoding="utf-8").splitlines())
+        return raw == on_disk and raw in STOCK_CONFIG_SHA256
+    except (AttributeError, OSError, TypeError, UnicodeError, ValueError):
+        return False
+
+def _known_modes(backend, modes_method):
+    try:
+        modes = getattr(backend, modes_method)()
+        return {str(mode.id): mode.name.replace("_", " ") for mode in modes}
+    except (AttributeError, ValueError, TypeError, OSError):
+        return {}
+
+class ProfileMenu:
+    """Independent power and fan choices; startup and monitor are read-only."""
+    def __init__(self, env, language, config_check=_verified_config):
+        self.env = env
+        self.gtk = env["gtk"]
+        self.pm, self.fm = env["pm"], env["fm"]
+        self.language = language
+        self.words = MENU_TEXT[language]
+        self.config_check = config_check
+        self.power = {}
+        self.fan = {}
+        self.auto_item = None
+        self.refreshing = False
+        self.busy = False
+
+    def _label(self, row):
+        return row[3 if self.language == "tr" else 2]
+
+    def _status(self):
+        pmap = _known_modes(self.pm, "power_modes")
+        fmap = _known_modes(self.fm, "fan_modes")
+        supported = self.config_check(self.pm) and self.config_check(self.fm)
+        power_ok = supported and all(pmap.get(row[0]) == row[1] for row in POWER_CHOICES)
+        fan_ok = supported and all(fmap.get(row[0]) == row[1] for row in FAN_CHOICES)
+        pcur, fcur = _switch_safe_cur(self.pm), _switch_safe_cur(self.fm)
+        return power_ok and pcur in pmap, fan_ok and fcur in fmap, pcur, fcur
+
+    def _get_auto(self):
+        try:
+            result = self.env["subprocess"].call([self.env["nvpmodel_helper_path"],
+                                                   self.env["GET_AUTO_PROFILES"]])
+            return bool(result) if result in (0, 1) else None
+        except (OSError, ValueError):
+            return None
+
+    def _append_group(self, menu, caption, rows, items, callback):
+        heading = self.gtk.MenuItem.new_with_label(caption)
+        heading.set_sensitive(False)
+        menu.append(heading)
+        # CheckMenuItem with radio appearance, not a RadioMenuItem group, lets
+        # all rows remain unselected for custom/unknown active modes.
+        for row in rows:
+            item = self.gtk.CheckMenuItem.new_with_label(self._label(row))
+            item.set_draw_as_radio(True)
+            item.connect("activate", callback, row[0])
+            items[row[0]] = item
+            menu.append(item)
+
+    def build(self):
+        menu = self.gtk.Menu()
+        self._append_group(menu, self.words["power"], POWER_CHOICES,
+                           self.power, self._select_power)
+        menu.append(self.gtk.SeparatorMenuItem())
+        self._append_group(menu, self.words["fan"], FAN_CHOICES,
+                           self.fan, self._select_fan)
+        menu.append(self.gtk.SeparatorMenuItem())
+        self.auto_item = self.gtk.CheckMenuItem.new_with_label(self.words["auto"])
+        self.auto_item.connect("activate", self._select_auto)
+        menu.append(self.auto_item)
+        self.refresh()
+        menu.show_all()
+        return menu
+
+    def _message(self, key):
+        dialog = self.gtk.MessageDialog(None, 0, self.gtk.MessageType.WARNING,
+                                       self.gtk.ButtonsType.OK, self.words[key])
+        dialog.set_title(self.words["warning"])
+        dialog.run()
+        dialog.destroy()
+
+    def _select_power(self, item, mode_id):
+        self._select("power", mode_id)
+
+    def _select_fan(self, item, mode_id):
+        self._select("fan", mode_id)
+
+    def _select(self, category, mode_id):
+        if self.refreshing or self.busy:
+            return
+        self.busy = True
+        try:
+            power_ok, fan_ok, pcur, fcur = self._status()
+            if category == "power":
+                backend, allowed, current, supported = self.pm, self.power, pcur, power_ok
+            else:
+                backend, allowed, current, supported = self.fm, self.fan, fcur, fan_ok
+            if not supported or mode_id not in allowed:
+                self._message("unsupported")
+            elif current != mode_id:
+                # Same existing vendor backend and polkit authorization; no
+                # force, no unrequested reboot, no clocks or sysfs writes here.
+                try:
+                    success = backend.set_mode(mode_id, ["pkexec"])
+                except (OSError, ValueError, TypeError):
+                    success = False
+                if not success:
+                    self._message("failed")
+        finally:
+            self.busy = False
+            self.refresh()
+
+    def _select_auto(self, item):
+        if self.refreshing or self.busy:
+            return
+        self.busy = True
+        try:
+            current = self._get_auto()
+            desired = item.get_active()
+            if current is None or not (self.config_check(self.pm) and self.config_check(self.fm)):
+                self._message("unsupported")
+            elif current != desired:
+                try:
+                    rc = self.env["subprocess"].call([self.env["nvpmodel_helper_path"],
+                                                      self.env["SET_AUTO_PROFILES"],
+                                                      "1" if desired else "0"])
+                except (OSError, ValueError):
+                    rc = 1
+                if rc:
+                    self._message("failed")
+        finally:
+            self.busy = False
+            self.refresh()
+
+    def refresh(self):
+        if self.busy or self.refreshing:
+            return True
+        self.refreshing = True
+        try:
+            power_ok, fan_ok, pcur, fcur = self._status()
+            for key, item in self.power.items():
+                item.set_sensitive(power_ok)
+                item.set_active(power_ok and key == pcur)
+            for key, item in self.fan.items():
+                item.set_sensitive(fan_ok)
+                item.set_active(fan_ok and key == fcur)
+            auto = self._get_auto()
+            if self.auto_item is not None:
+                self.auto_item.set_sensitive(auto is not None and power_ok and fan_ok)
+                self.auto_item.set_active(auto is True)
+            power_labels = {r[0]: self._label(r) for r in POWER_CHOICES}
+            label = (power_labels.get(pcur, self.words["custom"]) if power_ok
+                     else self.words["unknown"])
+            self.env["indicator"].set_label(label + "  ", self.env["INDICATOR_ID"])
+        finally:
+            self.refreshing = False
+        return True
+
+def simplified_code(source, filename, language):
+    """Patch the verified upstream AST only, keeping the other indicator intact."""
+    if hashlib.sha256(source).hexdigest() != VENDOR_INDICATOR_SHA256:
+        return None
+    tree = ast.parse(source, filename=filename)
+    if language == "tr":
+        translator = Translate()
+        tree = translator.visit(tree)
+        if translator.dynamic != 3:
+            return None
+    calls = {"build": 0, "initial": 0, "monitor": 0, "status": 0}
+    for index, node in enumerate(tree.body):
+        if isinstance(node, ast.FunctionDef) and node.name == "build_menu":
+            node.body = ast.parse("return _switch_build_menu()").body
+            calls["build"] += 1
+        elif (isinstance(node, ast.For)
+              and ast.unparse(node.iter) == "main_menu.get_children()"):
+            tree.body[index] = ast.parse("_switch_refresh()").body[0]
+            calls["initial"] += 1
+        elif (isinstance(node, ast.Expr)
+              and ast.unparse(node.value) == "threading.Thread(target=mode_change_monitor, args=[running]).start()"):
+            tree.body[index] = ast.parse("_switch_start_monitor()").body[0]
+            calls["monitor"] += 1
+        elif isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name):
+            if node.targets[0].id in ("pwr_mode", "fan_mode") and ast.unparse(node.value) in ("pm.cur_mode()", "fm.cur_mode()"):
+                backend = "pm" if node.targets[0].id == "pwr_mode" else "fm"
+                node.value = ast.parse("_switch_safe_cur(" + backend + ")", mode="eval").body
+                calls["status"] += 1
+    if calls != {"build": 1, "initial": 1, "monitor": 1, "status": 2}:
+        return None
+    ast.fix_missing_locations(tree)
+    return compile(tree, filename, "exec")
+
+def main():
+    if os.geteuid() == 0:
+        raise SystemExit("Run this desktop helper as the session user, not root.")
+    import gi
+    gi.require_version("AppIndicator3", "0.1")
+    from gi.repository import AppIndicator3
+    language = session_language()
+    display_titles = titles if language == "tr" else english_titles
+    original_new = AppIndicator3.Indicator.new
+    def titled_new(identifier, *args, **kwargs):
+        item = original_new(identifier, *args, **kwargs)
+        if identifier in display_titles:
+            item.set_title(display_titles[identifier])
+        return item
+    AppIndicator3.Indicator.new = staticmethod(titled_new)
+    path=pathlib.Path("/usr/share/nvpmodel_indicator/nvpmodel_indicator.py")
+    sys.path.insert(0,str(path.parent))
+    source = path.read_bytes()
+    code = simplified_code(source, str(path), language)
+    if code is None:
+        # Unrecognized upstream source: retain original, previously shipped
+        # behavior instead of partially transforming an unknown menu.
+        if language == "tr":
+            code, translated = translated_code(source, str(path))
+        else:
+            code = compile(source, str(path), "exec")
+        print("Unknown vendor menu structure; starting original menu.", file=sys.stderr)
+    env = {"__name__":"__main__", "__file__":str(path),
+           "_switch_tr_profile":_switch_tr_profile,
+           "_switch_safe_cur":_switch_safe_cur}
+    controller = []
+    def build():
+        controller.append(ProfileMenu(env, language))
+        return controller[-1].build()
+    def refresh():
+        return controller[-1].refresh()
+    def start():
+        env["GObject"].timeout_add(2000, refresh)
+    env.update(_switch_build_menu=build, _switch_refresh=refresh,
+               _switch_start_monitor=start)
+    sys.argv[0]=str(path)
+    exec(code, env)
+
+if __name__ == "__main__":
+    main()
