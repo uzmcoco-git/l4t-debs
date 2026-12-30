@@ -4,6 +4,7 @@ on:
     branches: [candidate/plasma66-noble]
     paths:
       - 'packages/plasma66-qtbase-wayland/**'
+      - 'packages/plasma66-candidate/recipes/noble-qtbase-build-deps.txt'
       - '.github/workflows/plasma66-qtbase-wayland.yml'
 permissions:
   contents: read
@@ -24,6 +25,7 @@ jobs:
           extra=(libwayland-dev libwayland-bin wayland-protocols xvfb xauth meson libffi-dev libexpat1-dev libxml2-dev gpg gpgv)
           sudo apt-get -s install --no-install-recommends "${deps[@]}" "${extra[@]}"
           sudo apt-get install -y --no-install-recommends "${deps[@]}" "${extra[@]}"
+          test -e /usr/lib/aarch64-linux-gnu/libmd4c-html.so.0.4.8
           pkg-config --atleast-version=1.15 wayland-client
           wayland-scanner --version
           pkg-config --modversion wayland-client wayland-server wayland-protocols | tee "$RUNNER_TEMP/system-wayland-versions.log"
