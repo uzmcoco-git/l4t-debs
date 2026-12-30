@@ -16,3 +16,5 @@ while read -r path url sha; do
   git -C "$root/$path" checkout --detach "$sha"
   test "$(git -C "$root/$path" rev-parse HEAD)" = "$sha"
 done < "$here/sources.tsv"
+
+python3 "$here/apply-ci-fixes.py" "$root"

@@ -10,7 +10,7 @@ export KBUILD_BUILD_USER=switch-kernel KBUILD_BUILD_HOST=ci KBUILD_BUILD_VERSION
 test "$(aarch64-linux-gnu-gcc -dumpfullversion)" = 7.5.0
 cd "$root/kernel-4.9"
 git config --global --add safe.directory "$root/kernel-4.9"
-test "$(git write-tree)" = 82d7f6acf642e5a187e10285b893fb0cecc6c9dc
+test "$(git write-tree)" = 61c844ef2d1ad1c93b8b09c8738a5fcb5e83a53c
 cp "$here/kernel.config" .config
 scripts/config --enable HARDEN_BRANCH_PREDICTOR --enable MITIGATE_SPECTRE_BRANCH_HISTORY
 make olddefconfig
