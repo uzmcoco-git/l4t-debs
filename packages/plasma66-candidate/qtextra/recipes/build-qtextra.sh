@@ -51,7 +51,7 @@ for m in qtmultimedia qtconnectivity qtspeech qtvirtualkeyboard qtcharts; do
   extra=()
   case "$m" in
     qtmultimedia) extra=(-DFEATURE_ffmpeg=ON -DFEATURE_gstreamer=ON);;
-    qtvirtualkeyboard) extra=(-DFEATURE_vkb-sensitive-debug=OFF);;
+    qtvirtualkeyboard) extra=(-DFEATURE_vkb_sensitive_debug=OFF);;
   esac
   "$prefix/bin/qt-cmake" -S "$sources/$m-everywhere-src-6.10.3" -B "$build" -G Ninja \
     -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$prefix" -DCMAKE_PREFIX_PATH="$prefix;$wlprefix" \
