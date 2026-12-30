@@ -1,0 +1,3 @@
+# KDE Frameworks 6.24.1 native Noble ARM64 stage 2 (candidate only)
+
+Exact stage1 artifact 18280249996, including 13,007 verified files / 319 native ARM64 ELF binaries, remains intact. Builds BluezQt, KCalendarCore, KDBusAddons, KDNSSD, KWidgetsAddons, KItemViews, KItemModels, ThreadWeaver and KPlotting using the coherent private Qt / Wayland / KF SDK and native Noble dependencies. All nine archive and detached signature byte hashes independently authenticated with GnuPG 2.4.7; CI verifies exact SHA256 of both, no runner key policy changed. Optional KWidgetsAddons Python bindings deferred until compatible native Shiboken/PySide. Offscreen native consumer smoke in private D-Bus session. No Switch deployment, main publication or DEB-completion claim.

@@ -1,0 +1,102 @@
+{
+  "version": "6.24.1",
+  "signer_primary": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+  "sources": [
+    {
+      "name": "bluez-qt",
+      "file": "bluez-qt-6.24.1.tar.xz",
+      "sha256": "676819ea90c0a743392843d68d334601d15d35fd31ff7350d88af38c01a79cba",
+      "sig_sha256": "a277fa85612fb3450cfa422d3eda91af29fafe86cf9dd2f0619ed532080cc2ae",
+      "primary": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "signing_key": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "size": 117348,
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/bluez-qt-6.24.1.tar.xz"
+    },
+    {
+      "name": "kcalendarcore",
+      "file": "kcalendarcore-6.24.1.tar.xz",
+      "sha256": "8d703586dabf48409f34376afe0d67cb764dd81d3c9eb1822533540b73891962",
+      "sig_sha256": "4a8eb3c22c7b5b765822b022c80561f62e7099c743d655b692eea9a57fed4067",
+      "primary": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "signing_key": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "size": 320388,
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kcalendarcore-6.24.1.tar.xz"
+    },
+    {
+      "name": "kdbusaddons",
+      "file": "kdbusaddons-6.24.1.tar.xz",
+      "sha256": "b6a2672f8a6e15e09460acb3dd77837952eb04cf381330925a2a2a496c50c5c9",
+      "sig_sha256": "86afefc32512b0ab8b1d495aaca8ad5b11a50f3f78163a902abc9c045ec89bda",
+      "primary": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "signing_key": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "size": 46896,
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kdbusaddons-6.24.1.tar.xz"
+    },
+    {
+      "name": "kdnssd",
+      "file": "kdnssd-6.24.1.tar.xz",
+      "sha256": "e37170246fdf6885ed7407187d445f5354d1d9f236a3678d7f18875dca773bf6",
+      "sig_sha256": "5f370ccb3c4bbc43ef497d94435682002940ee21214be2ef4c4d0fa636617892",
+      "primary": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "signing_key": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "size": 2210572,
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kdnssd-6.24.1.tar.xz"
+    },
+    {
+      "name": "kwidgetsaddons",
+      "file": "kwidgetsaddons-6.24.1.tar.xz",
+      "sha256": "82750054c3c7f1aae4dff0ef65e9772ae9c28e89b8e64165116027e343fc4766",
+      "sig_sha256": "ea3979f719ee87452eef5185a7052efb56a90388f304c5a0bc93c23fc4e647e1",
+      "primary": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "signing_key": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "size": 4224676,
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kwidgetsaddons-6.24.1.tar.xz"
+    },
+    {
+      "name": "kitemviews",
+      "file": "kitemviews-6.24.1.tar.xz",
+      "sha256": "2b07af89d0229c7e2e8be830b67981b2bdca9072f18d6f5fa437b23e3ef4f22b",
+      "sig_sha256": "42c5bae8aff959f944791867ae44800c6d06cd0be0f5c1f614c2daa0c18d55e9",
+      "primary": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "signing_key": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "size": 2193164,
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kitemviews-6.24.1.tar.xz"
+    },
+    {
+      "name": "kitemmodels",
+      "file": "kitemmodels-6.24.1.tar.xz",
+      "sha256": "22263a72fe9bc6cf106c40c47a590d765baa626406dbb71093b21961f9bfd830",
+      "sig_sha256": "52dd663cb674cb92c8cce06f9fe9fa35c78fd1f7c3db2fa2255767b040255665",
+      "primary": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "signing_key": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "size": 397584,
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kitemmodels-6.24.1.tar.xz"
+    },
+    {
+      "name": "threadweaver",
+      "file": "threadweaver-6.24.1.tar.xz",
+      "sha256": "fdb61ab09002ea08858922231e34e123143d3f0497a10b5ee3303b10c8045f6e",
+      "sig_sha256": "9529d13626a972a0b1c83e917969bbe9e9df8599e46b7248a3d47f98e1322f1c",
+      "primary": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "signing_key": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "size": 1415352,
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/threadweaver-6.24.1.tar.xz"
+    },
+    {
+      "name": "kplotting",
+      "file": "kplotting-6.24.1.tar.xz",
+      "sha256": "6d9ce7679df497accebe2cd88f5326ede7ed8260bde10b2a5ae5b74eea6494fd",
+      "sig_sha256": "2af268d24b4271eee6e870949c0d91039e277cf05cada0fbb49cedd26b248009",
+      "primary": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "signing_key": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "size": 34180,
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kplotting-6.24.1.tar.xz"
+    }
+  ],
+  "independent_authentication": {
+    "status": "All nine detached signatures independently verified against exact pinned primary key in authenticated 72/72 source review; all archive and signature bytes matched SHA256 pins.",
+    "tool": "GnuPG 2.4.7",
+    "verified_at": "2026-12-30",
+    "method": "Isolated dearmored public keyring, exact VALIDSIG fingerprint, no ambient keyring. CI Noble GnuPG/gpgv cannot resolve the historical DSA key; CI verifies immutable archive and signature SHA256 instead."
+  }
+}
