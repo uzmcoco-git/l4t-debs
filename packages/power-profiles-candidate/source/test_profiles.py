@@ -153,5 +153,72 @@ class TestProfiles(unittest.TestCase):
         self.assertEqual(M["session_language"]({"LANG":"tr_TR.UTF-8"}),"tr")
         self.assertEqual(M["session_language"]({"LANG":"en_US.UTF-8"}),"en")
         self.assertEqual(M["session_language"]({"LC_ALL":"C","LANGUAGE":"tr"}),"en")
+    def test_standalone_settings_launcher_requires_both_files(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path=pathlib.Path(directory)
+            exe=path/"switch-settings-qt"
+            desktop=path/"switch-settings-qt.desktop"
+            check=lambda: M["standalone_settings_installed"](exe,desktop)
+            self.assertFalse(check())
+            exe.write_text("#!/bin/sh\n")
+            exe.chmod(0o755)
+            self.assertFalse(check())
+            desktop.write_text("[Desktop Entry]\nExec=/usr/bin/switch-settings-qt\n")
+            self.assertTrue(check())
+            exe.chmod(0o644)
+            self.assertFalse(check())
+            exe.chmod(0o755)
+            desktop.unlink()
+            self.assertFalse(check())
+
+    def test_guard_skips_only_legacy_indicator_registration(self):
+        source=(ROOT.parent/"verification"/"vendor-indicator.py").read_bytes()
+        for language in ("en","tr"):
+            tree=ast.parse(source)
+            if language=="tr":
+                tree=M["Translate"]().visit(tree)
+            before_functions={n.name:ast.dump(n) for n in tree.body if isinstance(n,ast.FunctionDef)}
+            self.assertTrue(M["guard_legacy_settings"](tree))
+            self.assertEqual(before_functions,{n.name:ast.dump(n) for n in tree.body if isinstance(n,ast.FunctionDef)})
+            guards=[n for n in tree.body if isinstance(n,ast.If) and ast.unparse(n.test)=="_switch_show_legacy_settings"]
+            self.assertEqual(len(guards),5)
+            power=[n for n in tree.body if ast.unparse(n).startswith("indicator = appindicator.Indicator.new(")]
+            self.assertEqual(len(power),1)
+            # Execute only the exact five guarded startup statements and the
+            # stock power-indicator constructor. No vendor import/hardware calls.
+            subset=[n for n in tree.body if n in guards or n in power]
+            program=compile(ast.fix_missing_locations(ast.Module(body=subset,type_ignores=[])),"tray-guard","exec")
+            for show_legacy in (False,True):
+                calls=[]
+                def new(identifier,icon,category):
+                    calls.append(("new",identifier,icon,category))
+                    return types.SimpleNamespace(
+                        set_status=lambda value:calls.append(("status",identifier,value)),
+                        set_menu=lambda value:calls.append(("menu",identifier,value)))
+                def build_app_menu():
+                    calls.append(("build_app_menu",))
+                    return types.SimpleNamespace(get_children=lambda: [])
+                env=dict(_switch_show_legacy_settings=show_legacy,
+                         appindicator=types.SimpleNamespace(
+                             Indicator=types.SimpleNamespace(new=new),
+                             IndicatorCategory=types.SimpleNamespace(SYSTEM_SERVICES="system"),
+                             IndicatorStatus=types.SimpleNamespace(ACTIVE="active")),
+                         INDICATOR_ID="nvpmodel",INDICATORAPPS_ID="nvpmodel_apps",
+                         ICON_SHADOW="power",ICON_DEFAULT="settings",
+                         build_app_menu=build_app_menu)
+                exec(program,env)
+                ids=[call[1] for call in calls if call[0]=="new"]
+                self.assertEqual(ids,["nvpmodel_apps","nvpmodel"] if show_legacy else ["nvpmodel"])
+                self.assertEqual(any(call[0]=="build_app_menu" for call in calls),show_legacy)
+                self.assertEqual("indicatorApps" in env,show_legacy)
+                self.assertIn("indicator",env)
+
+    def test_guard_rejects_incomplete_vendor_structure(self):
+        source=(ROOT.parent/"verification"/"vendor-indicator.py").read_bytes()
+        tree=ast.parse(source)
+        tree.body=[node for node in tree.body if ast.unparse(node)!="main_app_menu = build_app_menu()"]
+        before=ast.dump(tree)
+        self.assertFalse(M["guard_legacy_settings"](tree))
+        self.assertEqual(ast.dump(tree),before)
 if __name__=="__main__":
     unittest.main(verbosity=2)
