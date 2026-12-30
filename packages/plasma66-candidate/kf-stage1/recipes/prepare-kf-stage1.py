@@ -21,7 +21,7 @@ for row in lock['sources']:
     assert row['primary']==fp and row['url']=='https://download.kde.org/stable/frameworks/6.24.1/'+n
     p=src/n;sig=src/(n+'.sig');fetch(row['url'],p);fetch(row['url']+'.sig',sig)
     assert p.stat().st_size==row['size'] and sha(p)==row['sha256'] and sha(sig)==row['sig_sha256']
-    s=subprocess.check_output(args+['--no-default-keyring','--keyring',str(keyring),'--status-fd','1','--verify',str(sig),str(p)],text=True)
+    s=subprocess.check_output(['gpgv','--homedir',str(gpg),'--keyring',str(keyring),'--status-fd','1',str(sig),str(p)],text=True)
     v=[x.split() for x in s.splitlines() if x.startswith('[GNUPG:] VALIDSIG ')]
     assert len(v)==1 and v[0][2]==row['signing_key'] and fp in (v[0][2],v[0][-1])
     with tarfile.open(p) as t:
