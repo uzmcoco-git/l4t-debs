@@ -1,0 +1,2440 @@
+{
+  "compilation_authorized": false,
+  "remaining": {
+    "Makefile": {
+      "1": {
+        "blob": "a9aed232623361a7dcf8bb9dd08e4391bd30680f",
+        "mode": "100644"
+      },
+      "2": {
+        "blob": "df64ce6071e79829826f5c24173795b3fc67db28",
+        "mode": "100644"
+      },
+      "3": {
+        "blob": "7d01532022177f228e4e855a87000c646d79c1e9",
+        "mode": "100644"
+      }
+    },
+    "arch/arm64/include/asm/arch_gicv3.h": {
+      "1": {
+        "blob": "f8ae6d6e4767e070c26574cd961cac01e2761b71",
+        "mode": "100644"
+      },
+      "2": {
+        "blob": "fecf7bf863f012450621a5b7775285ba63c2f04c",
+        "mode": "100644"
+      },
+      "3": {
+        "blob": "85a15b38b6d8c88e792a541d703b0b6b750cfbd9",
+        "mode": "100644"
+      }
+    },
+    "arch/arm64/include/asm/futex.h": {
+      "1": {
+        "blob": "2a5090fb9113f5d876f6bc0fe8f20504ba803f48",
+        "mode": "100644"
+      },
+      "2": {
+        "blob": "a891bb6bb3d485fc4014f61fefa76db57f468290",
+        "mode": "100644"
+      },
+      "3": {
+        "blob": "bdf5ec2b8356527f26179a3b298d2976d3e7a4d1",
+        "mode": "100644"
+      }
+    },
+    "arch/arm64/include/asm/mmu.h": {
+      "1": {
+        "blob": "6ac34c75f4e136a831cfc5d8b9db0281e12355a7",
+        "mode": "100644"
+      },
+      "2": {
+        "blob": "62011d1e6279ddd9c16d73c06c079ae2bc56680a",
+        "mode": "100644"
+      },
+      "3": {
+        "blob": "c944253b3a4b639aab3163828885eb669e71bd1e",
+        "mode": "100644"
+      }
+    },
+    "arch/arm64/include/asm/pgtable.h": {
+      "1": {
+        "blob": "3a30a3994e4a259b93f2ccf3c5c33e63d435f8e2",
+        "mode": "100644"
+      },
+      "2": {
+        "blob": "5a4adf58fdde9f734270af6ac5fa3686ec636970",
+        "mode": "100644"
+      },
+      "3": {
+        "blob": "60e92da7bf37b7447a748f0cd31979c71df64044",
+        "mode": "100644"
+      }
+    },
+    "arch/arm64/kernel/bpi.S": {
+      "1": {
+        "blob": "dc4eb154e33b58edc7ac6fec4b1c6391d2500194",
+        "mode": "100644"
+      },
+      "2": {
+        "blob": "55c81d3a5f514c75607febfd1159fe874f6b5c54",
+        "mode": "100644"
+      },
+      "3": {
+        "blob": "d3fd8bf42d868c8ebf0eda59a02093aec089fb07",
+        "mode": "100644"
+      }
+    },
+    "arch/arm64/kernel/cpufeature.c": {
+      "1": {
+        "blob": "a3ab7dfad50a7c368ee7c30b157bccf7197b76a9",
+        "mode": "100644"
+      },
+      "2": {
+        "blob": "256dc5b5cd4addea4c181ad6188fb4723d59ee04",
+        "mode": "100644"
+      },
+      "3": {
+        "blob": "0f62adbe1b075b9f09a0003e76e53dd8fbd3f4e2",
+        "mode": "100644"
+      }
+    },
+    "arch/arm64/kernel/entry.S": {
+      "1": {
+        "blob": "ca978d7d98eb49e5d1ecdbf769b36311ed38586e",
+        "mode": "100644"
+      },
+      "2": {
+        "blob": "65032400eb016a2e4418736abc44111ef46d5ed3",
+        "mode": "100644"
+      },
+      "3": {
+        "blob": "4551c0f35fc44c95051cbf2a69d5d8d48ac471e7",
+        "mode": "100644"
+      }
+    },
+    "arch/arm64/kernel/traps.c": {
+      "1": {
+        "blob": "5963be2e05f0d0cc5b70a9eaf346e848edc81b65",
+        "mode": "100644"
+      },
+      "2": {
+        "blob": "b4272908676ef948f4b723eb9d8e19c122d303be",
+        "mode": "100644"
+      },
+      "3": {
+        "blob": "adf18b9a2c03354c898aeef655889cf87b6cd1b5",
+        "mode": "100644"
+      }
+    },
+    "arch/arm64/mm/fault.c": {
+      "1": {
+        "blob": "ad49ae8f3967b442ee8d1be292cc34f93f1e3665",
+        "mode": "100644"
+      },
+      "2": {
+        "blob": "c14f67ef3d8eb1d723659e775997a3a2faa65434",
+        "mode": "100644"
+      },
+      "3": {
+        "blob": "a0c3efbc3717eacb4a165c62ef3990bfc23326bc",
+        "mode": "100644"
+      }
+    },
+    "arch/arm64/mm/mmu.c": {
+      "1": {
+        "blob": "0a56898f8410c9b9b7b0e48604f31d69d9aab8d2",
+        "mode": "100644"
+      },
+      "2": {
+        "blob": "610b545bfd803468f95971ad4cc0c7666d612756",
+        "mode": "100644"
+      },
+      "3": {
+        "blob": "784ea7c8d99667e2778e66287c11f8d5e6e282d9",
+        "mode": "100644"
+      }
+    },
+    "arch/arm64/mm/proc.S": {
+      "1": {
+        "blob": "18d96d349a8b442da1af4a3130ea6efa41723dbb",
+        "mode": "100644"
+      },
+      "2": {
+        "blob": "b5f5e98f2c41e86ff052549875047988c49b16d3",
+        "mode": "100644"
+      },
+      "3": {
+        "blob": "266211a0ecd6df5957e6c52bbe90a1968afc7df3",
+        "mode": "100644"
+      }
+    },
+    "arch/mips/include/uapi/asm/Kbuild": {
+      "1": {
+        "blob": "f2cf4146114679253195769bab10b859f41026d6",
+        "mode": "100644"
+      },
+      "2": {
+        "blob": "a0266feba9e6d996d5469ed18fd23df081a2ab38",
+        "mode": "100644"
+      },
+      "3": {
+        "blob": "6298280cb2fe0aa0b6e91fbbc2e873f76a14e848",
+        "mode": "100644"
+      }
+    },
+    "arch/powerpc/include/uapi/asm/Kbuild": {
+      "1": {
+        "blob": "dab3717e3ea09db41c4db172aa675f27059843fc",
+        "mode": "100644"
+      },
+      "2": {
+        "blob": "b15bf6bc0e94f46f035e8781ffa921060341fe91",
+        "mode": "100644"
+      },
+      "3": {
+        "blob": "95cff4782218021dbb0ae2829cc83a9eec1e7a7c",
+        "mode": "100644"
+      }
+    },
+    "arch/x86/entry/vdso/Makefile": {
+      "1": {
+        "blob": "d5409660f5de6f7dcef0066e8cf6be93c2ad59d7",
+        "mode": "100644"
+      },
+      "2": {
+        "blob": "51a858ea9158a737d2d45ffe6fc5b41b0dd654c8",
+        "mode": "100644"
+      },
+      "3": {
+        "blob": "0d3ebdfa07396aa662901ab5ee8519bac08bef29",
+        "mode": "100644"
+      }
+    },
+    "arch/x86/include/uapi/asm/Kbuild": {
+      "1": {
+        "blob": "3dec769cadf756a48a2f703a75298fb8f5a2cd05",
+        "mode": "100644"
+      },
+      "2": {
+        "blob": "da1489cb64dce5fcec622f2869cd26d2b58d00ac",
+        "mode": "100644"
+      },
+      "3": {
+        "blob": "1c532b3f18ea84da0ce4843a66be7215a5ed0a55",
+        "mode": "100644"
+      }
+    },
+    "drivers/clk/tegra/clk-tegra-periph.c": {
+      "1": {
+        "blob": "4ce4e7fb1124d0aa38323454af5a782edffae42c",
+        "mode": "100644"
+      },
+      "2": {
+        "blob": "e96c0327370fb9f223e0de6e708bfbec6049519f",
+        "mode": "100644"
+      },
+      "3": {
+        "blob": "bf88f90e6c43833f8e4b3872f6a3e8f2da7068d6",
+        "mode": "100644"
+      }
+    },
+    "drivers/devfreq/devfreq.c": {
+      "1": {
+        "blob": "db70cee71caa167706b78d0d65979bf945e33bfd",
+        "mode": "100644"
+      },
+      "2": {
+        "blob": "66266a92fcc757860718c782474b2f172cce2403",
+        "mode": "100644"
+      },
+      "3": {
+        "blob": "1ba9d02381e8333b70c656a6359f4bf20f37a3fc",
+        "mode": "100644"
+      }
+    },
+    "drivers/media/platform/vivid/vivid-kthread-cap.c": {
+      "1": {
+        "blob": "6ca71aabb57664182e4d80926bdf18a6778e7f11",
+        "mode": "100644"
+      },
+      "2": {
+        "blob": "ac61c09c8f5b615f8748b413ae149f6f863fcd5f",
+        "mode": "100644"
+      },
+      "3": {
+        "blob": "2ca9c928ed2f201095e7fd2e7fd00ac3d95af0c1",
+        "mode": "100644"
+      }
+    },
+    "drivers/media/platform/vivid/vivid-kthread-out.c": {
+      "1": {
+        "blob": "98eed5889bc17e96243a23b4e215460ff89169af",
+        "mode": "100644"
+      },
+      "2": {
+        "blob": "1e678b0ada3d18b216030007137907098c998432",
+        "mode": "100644"
+      },
+      "3": {
+        "blob": "ed5d8fb854b46459630554bbc88237cfb5a313bd",
+        "mode": "100644"
+      }
+    },
+    "drivers/media/v4l2-core/v4l2-ioctl.c": {
+      "1": {
+        "blob": "4510e8a3724408a4110b2d2dbb42db5df86f0598",
+        "mode": "100644"
+      },
+      "2": {
+        "blob": "0c559476b8e559f50572cc19e7730de50e5eece3",
+        "mode": "100644"
+      },
+      "3": {
+        "blob": "2cdd6d84e51962eb85d40729932e49e5373da2aa",
+        "mode": "100644"
+      }
+    },
+    "drivers/mmc/core/core.c": {
+      "1": {
+        "blob": "cff5829790c9e4f2b795d8ea712bdce6e1bbb558",
+        "mode": "100644"
+      },
+      "2": {
+        "blob": "0d1b77a327824a330b2f3a65f74e6ec1981e0a88",
+        "mode": "100644"
+      },
+      "3": {
+        "blob": "0dbb8f1824aa299ecb5393592bb5e865eccaafed",
+        "mode": "100644"
+      }
+    },
+    "drivers/mmc/core/mmc.c": {
+      "1": {
+        "blob": "0c6de9f12ee8903a6fb6544507fcbf32cd522a9b",
+        "mode": "100644"
+      },
+      "2": {
+        "blob": "621a53901d7f394c4e7be6fa5bac793425eee660",
+        "mode": "100644"
+      },
+      "3": {
+        "blob": "e76455024d8b3f4db1e3010e35b669ddc1da9f6d",
+        "mode": "100644"
+      }
+    },
+    "drivers/mmc/core/mmc_ops.c": {
+      "1": {
+        "blob": "ad6e9798e9491f32ef6b7b9957c9853d2a251a0f",
+        "mode": "100644"
+      },
+      "2": {
+        "blob": "48e17ac5e9fe422d3b8beb3b8f156be93b2c9a66",
+        "mode": "100644"
+      },
+      "3": {
+        "blob": "3d8907fc2a52047caa2c6cef9874db13dd660d03",
+        "mode": "100644"
+      }
+    },
+    "drivers/mmc/host/sdhci.c": {
+      "1": {
+        "blob": "6bf58d27b6fc0d28151496fb813995470971ae25",
+        "mode": "100644"
+      },
+      "2": {
+        "blob": "987488351489589eb2592ec58d30861d0cf3099a",
+        "mode": "100644"
+      },
+      "3": {
+        "blob": "f3e2aba53ffad081df1e1243ca72f84bc4f26c46",
+        "mode": "100644"
+      }
+    },
+    "drivers/net/usb/r8152.c": {
+      "1": {
+        "blob": "02e29562d254e5981cc9b960693c9cce8e0259f7",
+        "mode": "100644"
+      },
+      "2": {
+        "blob": "6c1ac6f34c0c746066f5bbf950769b5318042acf",
+        "mode": "100644"
+      },
+      "3": {
+        "blob": "a354695a22a9307e7fcb186161ddede46cf3c57f",
+        "mode": "100644"
+      }
+    },
+    "drivers/nfc/st21nfca/se.c": {
+      "1": {
+        "blob": "3a98563d4a121ddc99223ca367ee44a51f8fd92b",
+        "mode": "100644"
+      },
+      "2": {
+        "blob": "6e84e120150ddad98f77f3af3a42b194e13bf37f",
+        "mode": "100644"
+      },
+      "3": {
+        "blob": "21ab3e678cf36084f68e4a70ccee75cbd8df9ac1",
+        "mode": "100644"
+      }
+    },
+    "drivers/usb/core/hub.c": {
+      "1": {
+        "blob": "7aee55244b4a9f42ca45a0404b68c13004c08582",
+        "mode": "100644"
+      },
+      "2": {
+        "blob": "f1b0e1a9a7b54975bfd81b284b2d32a12a8d0deb",
+        "mode": "100644"
+      },
+      "3": {
+        "blob": "37867df5e901a428b94853433dcfa788d55ecf71",
+        "mode": "100644"
+      }
+    },
+    "drivers/usb/host/xhci-tegra.c": {
+      "1": {
+        "blob": "97d57a94776ac455ebbcf7c2e3f99d4333c71fd2",
+        "mode": "100644"
+      },
+      "2": {
+        "blob": "970a984e33c75a00fa03676130eeb23e4012557f",
+        "mode": "100644"
+      },
+      "3": {
+        "blob": "040c43097d558b50b3f2c8ef4581f1293844834d",
+        "mode": "100644"
+      }
+    },
+    "fs/crypto/fname.c": {
+      "1": {
+        "blob": "e14bb7b67e9c2276b1ac032f8f7cc6d82153c979",
+        "mode": "100644"
+      },
+      "2": {
+        "blob": "b18fa323d1d9131fdb94661a078e8bf1b494470d",
+        "mode": "100644"
+      },
+      "3": {
+        "blob": "5136ea195934743bec7f8a3917b4a440ee6f0108",
+        "mode": "100644"
+      }
+    },
+    "fs/crypto/policy.c": {
+      "1": {
+        "blob": "c160d2d0e18d7762e99a51e0e2e3a4ff4a14019c",
+        "mode": "100644"
+      },
+      "2": {
+        "blob": "2f2c53f2e1366d3dd1793094f7ffa59634041add",
+        "mode": "100644"
+      },
+      "3": {
+        "blob": "2bf6e0a2a57ca137490c2ada96efe18f535875f3",
+        "mode": "100644"
+      }
+    },
+    "fs/ext4/ext4.h": {
+      "1": {
+        "blob": "567a6c7af677c6eb2b4b93932f33cea5869fe698",
+        "mode": "100644"
+      },
+      "2": {
+        "blob": "5f3d2e2bdbdf754d8a260c367098d2b755b62ce0",
+        "mode": "100644"
+      },
+      "3": {
+        "blob": "75372afe2525670584e0b82e118d94b3ea5193eb",
+        "mode": "100644"
+      }
+    },
+    "fs/ext4/ioctl.c": {
+      "1": {
+        "blob": "2880e017cd0a45c7d7a366297be2ad6bdbde00b8",
+        "mode": "100644"
+      },
+      "2": {
+        "blob": "4bc35e6a5cc0b201a9316ae8b50c97e1f5ce0710",
+        "mode": "100644"
+      },
+      "3": {
+        "blob": "ac9f678ac4aed33fb2c634da435c6e15c7854147",
+        "mode": "100644"
+      }
+    },
+    "fs/ext4/namei.c": {
+      "1": {
+        "blob": "3c3757ee11f09be4f8b49a91a74503b84d481eb0",
+        "mode": "100644"
+      },
+      "2": {
+        "blob": "1c6275363daa7e9fd8f723c973c00caf41b31ab5",
+        "mode": "100644"
+      },
+      "3": {
+        "blob": "1ed95357eb52d05b61225c07102addef3b929823",
+        "mode": "100644"
+      }
+    },
+    "include/linux/bpf.h": {
+      "1": {
+        "blob": "7995940d41877e3f718635914d89dbcce672c374",
+        "mode": "100644"
+      },
+      "2": {
+        "blob": "cd6aaf08324d0ab9c68f79493b42c4a96c01dd9a",
+        "mode": "100644"
+      },
+      "3": {
+        "blob": "7a1e6d3d0fd9d5cebe5b1c1ac65c7e9b3d09ae01",
+        "mode": "100644"
+      }
+    },
+    "include/linux/extcon/extcon-adc-jack.h": {
+      "1": {
+        "blob": "a0e03b13b449dbaa721abae03977470e571afc39",
+        "mode": "100644"
+      },
+      "2": {
+        "blob": "359c06457482f869b776c7341cf7a88e38051afe",
+        "mode": "100644"
+      },
+      "3": {
+        "blob": "2aa32075bca15bc29302d02836057ebc0880512d",
+        "mode": "100644"
+      }
+    },
+    "include/linux/fscrypto.h": {
+      "1": {
+        "blob": "f6dfc2950f764c94e1eb96b71c8d772fe33854fe",
+        "mode": "100644"
+      },
+      "3": {
+        "blob": "3b1f17dbf92d92b9d47a91eb9e0cff0b89c6aa9f",
+        "mode": "100644"
+      }
+    },
+    "include/uapi/drm/Kbuild": {
+      "1": {
+        "blob": "9355dd8eff3ba39401dfe37e7fbf7737f0397f11",
+        "mode": "100644"
+      },
+      "3": {
+        "blob": "489b093580dd04b50ebf5c86b32f056a207e503f",
+        "mode": "100644"
+      }
+    },
+    "include/uapi/linux/Kbuild": {
+      "1": {
+        "blob": "cd2be1c8e9fb6cfac94b6dc9e734274a7c1f9932",
+        "mode": "100644"
+      },
+      "2": {
+        "blob": "aed4bfc1bc3623fcc28e6fb566b6c675bcf514a3",
+        "mode": "100644"
+      },
+      "3": {
+        "blob": "39bf68b36332eb8ac11dac51786906be2ee9b5b5",
+        "mode": "100644"
+      }
+    },
+    "include/uapi/linux/btrfs_tree.h": {
+      "1": {
+        "blob": "c794c9af6c0fd1c80546dc9f685a330f1a4a3c46",
+        "mode": "100644"
+      },
+      "2": {
+        "blob": "eaebc24cc1c401ea3e3f1ccd2dbc13a9f67ca89d",
+        "mode": "100644"
+      },
+      "3": {
+        "blob": "2abf660e9f65c429eccc3a2320fa20a95783c812",
+        "mode": "100644"
+      }
+    },
+    "kernel/bpf/hashtab.c": {
+      "1": {
+        "blob": "a36a532c056df4bbc86061c2f77208e5b18bba45",
+        "mode": "100644"
+      },
+      "2": {
+        "blob": "9c86d5d180bb9a3f4a0b4202e1341473d1844633",
+        "mode": "100644"
+      },
+      "3": {
+        "blob": "1253261fdb3ba936a70daf85760642b5ab7f5619",
+        "mode": "100644"
+      }
+    },
+    "mm/gup.c": {
+      "1": {
+        "blob": "d71da7216c6e184926448e0a1c8b768e70b5189e",
+        "mode": "100644"
+      },
+      "2": {
+        "blob": "170ad31f3833f6911a654d05a677b5c8aaad7664",
+        "mode": "100644"
+      },
+      "3": {
+        "blob": "0b80bf3878dcf5c3e4b35b8177d8b0ca75f6dfed",
+        "mode": "100644"
+      }
+    },
+    "security/selinux/hooks.c": {
+      "1": {
+        "blob": "8ded80867b922cf704132e10060f1a021f464eb6",
+        "mode": "100644"
+      },
+      "2": {
+        "blob": "70b8ac1893e44a1fe10e4e6b62554f2a46e8fa22",
+        "mode": "100644"
+      },
+      "3": {
+        "blob": "ac2381eec27fad50742c480594ec962c9e5501c6",
+        "mode": "100644"
+      }
+    },
+    "sound/pci/hda/patch_hdmi.c": {
+      "1": {
+        "blob": "76ae627e3f930b1e23518ac534ce0c28834954f2",
+        "mode": "100644"
+      },
+      "2": {
+        "blob": "fb60538f9b00fd9572ed49b35cd1a5e37dbf1796",
+        "mode": "100644"
+      },
+      "3": {
+        "blob": "d149cb00282cd21d10151526388645abb2c83de6",
+        "mode": "100644"
+      }
+    }
+  },
+  "resolved": {
+    "arch/arm64/boot/Makefile": {
+      "manifest": "resolutions/reviewed.json",
+      "reason": "Keep vendor zImage and appended DTB configuration; add compressed target bookkeeping for stable Image.bz2/lz4/lzma/lzo rules.",
+      "result_blob": "c1ec7071e9fe4fec3109432418d448228bc93c3c",
+      "stages": {
+        "1": {
+          "blob": "1f012c506434360f764655a89eb4719c2aabd0f9",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "da679e1c3442e0ebd1d908113986e57393b600cf",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "cd3414898d10f9c6c41db7cf461f49744515071a",
+          "mode": "100644"
+        }
+      }
+    },
+    "arch/arm64/include/asm/checksum.h": {
+      "manifest": "resolutions/reviewed.json",
+      "reason": "Keep vendor aligned register-pair load and endian-aware union; stable uses signed n for decrement and termination instead of unsigned ihl.",
+      "result_blob": "6043f06b3424f132a62fe955a0facecfb4855c53",
+      "stages": {
+        "1": {
+          "blob": "09f65339d66df819272baeda20f35991ccc9f055",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "3f5e3d0f080f9505423b362be6c71fce313e808c",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "e6d66c508d81b74d073bbb2f6c4d2f886dffe52d",
+          "mode": "100644"
+        }
+      }
+    },
+    "arch/arm64/include/asm/cpucaps.h": {
+      "manifest": "resolutions/reviewed.json",
+      "reason": "Preserve vendor capability 20 and allocate stable mitigation capabilities 21\u201323, increase NCAPS to 24; all references use symbolic IDs.",
+      "result_blob": "53377ddb9fa11a73bac8135423412470fdb4b7b2",
+      "stages": {
+        "1": {
+          "blob": "8c7c4b23a8b1829d947e21f86635035c2593c578",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "6ea2fe17e66aaddfae188634e845abaee21c37e1",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "91d365d87694e9bfeea517bebb1220904cdf7f8c",
+          "mode": "100644"
+        }
+      }
+    },
+    "arch/arm64/include/asm/cputype.h": {
+      "manifest": "resolutions/reviewed.json",
+      "reason": "Retain vendor Denver/Carmel MIDRs and add new ARM cores for mitigation tables, removing identical A55 macro duplicates from overlapping additions.",
+      "result_blob": "9ea206f664dfbaa753b7c8a676c90fc4566c28df",
+      "stages": {
+        "1": {
+          "blob": "39d1db68748db3e339d88ee9aa6b85bd4fec221c",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "a87595dbb61a6b9f0e3936d09ac61b75d86aaaa3",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "7ffa41caa4178ecd901dd5692a2a73e3bfcdfb49",
+          "mode": "100644"
+        }
+      }
+    },
+    "arch/arm64/kernel/cpu_errata.c": {
+      "manifest": "batch13/new-entries.json",
+      "reason": "Retain vendor Denver/Carmel feature-gated indirect predictor/RSB flush and KVM vectors alongside stable Spectre-BHB handlers. Migrate vendor callback to stable void capability-pointer CPU enable interface, preserve fallback SMCCC call, and classify vendor CPUs requiring predictor mitigation conservatively in BHB eligibility.",
+      "result_blob": "1f848ce47bcd1f6863e1c05464dabf77ef81b7a5",
+      "stages": {
+        "1": {
+          "blob": "930e74d9fcbdc3cf7b52329ecbf2d2b49fd3af95",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "d18518f3b4add38232fbcab87ac9a3db311096d0",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "ae11af9c8cbdea8e647eb74c8f75be55527a269c",
+          "mode": "100644"
+        }
+      }
+    },
+    "arch/arm64/kernel/vdso.c": {
+      "manifest": "resolutions/reviewed.json",
+      "reason": "Retain vendor sym_to_pfn and phys_to_page symbol translation; stable changes vdso_start/end to arrays and fixes symbol size and clock resolution reads.",
+      "result_blob": "56956a1c235d0c400772972448431723b6cd0b50",
+      "stages": {
+        "1": {
+          "blob": "4bcfe01b5aad40e173912a0fd77bf75d7228f848",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "7492d90096108ad327a0000710b6560f01235aca",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "c0f315ecfa7c08fe6213f1311bf2cf4363d00945",
+          "mode": "100644"
+        }
+      }
+    },
+    "arch/x86/um/os-Linux/registers.c": {
+      "manifest": "resolutions/reviewed.json",
+      "reason": "Stable includes vendor PTRACE guards and fallback, adds FP_SIZE-sized allocation and frees it; reviewed base/vendor/stable diffs.",
+      "result_blob": "3c423dfcd78bf0d7f96883266f15b50fd8ffa55c",
+      "stages": {
+        "1": {
+          "blob": "00f54a91bb4b06ae29d9b643a815e00de9c5c6a5",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "28775f55bde240fc29fcc2030748e2078c0747c5",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "3c423dfcd78bf0d7f96883266f15b50fd8ffa55c",
+          "mode": "100644"
+        }
+      }
+    },
+    "arch/x86/um/user-offsets.c": {
+      "manifest": "resolutions/reviewed.json",
+      "reason": "Stable host FP buffer capacity/fallback retained together with vendor linux/ptrace.h compatibility include.",
+      "result_blob": "3099c209546f8722c03f84c25c9615adee9c4095",
+      "stages": {
+        "1": {
+          "blob": "cb3c22370cf58bdf25e2ce895371eb5c7ab9597a",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "02250b2633b839c7fa56704d804dd4953f244121",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "7bcd10614f8b23e554f9751b78de52199e768adc",
+          "mode": "100644"
+        }
+      }
+    },
+    "crypto/xts.c": {
+      "manifest": "resolutions/reviewed.json",
+      "reason": "Vendor xts_free and its callback already avoid generic free symbol collision addressed by stable free_inst rename, preserving matching definition and template pointer.",
+      "result_blob": "1ee95b7f089e2394bb14559e2f58fba3c148872d",
+      "stages": {
+        "1": {
+          "blob": "305343f22a02a839d2710b785a4679b842ffc7f7",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "1ee95b7f089e2394bb14559e2f58fba3c148872d",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "e41ed483e8a5802b600bdfec488bb6495f3fa0a6",
+          "mode": "100644"
+        }
+      }
+    },
+    "drivers/android/binder.c": {
+      "manifest": "batch14/new-entries.json",
+      "reason": "Vendor Android Binder is a fine-grained implementation with separate allocator and locked FD lifecycle; preserve full vendor API, priority, buffer, transaction and reference logic, already protected %pK logging and poll bit. Apply stable immutable opener credential lifetime and all LSM checks, adapt self-target and context-manager own descriptor rejection to vendor lock/error/refcleanup, use stable wake_up_pollfree plus existing RCU grace. Preserve vendor security-context and sender identity by obtaining secid/EUID from same pinned creds. Allocator coredump guard and credential-secID LSM dispatch are stage-zero companion changes; SELinux hook added to prior reviewed result.",
+      "result_blob": "af1eea0aa793a29a90467d4ea22a06c84e2cf2f4",
+      "stages": {
+        "1": {
+          "blob": "49199bd2ab93ca5a2353d59b355c7188e8bf7e75",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "2363b400105510387f85d659e45fc090dda01091",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "31a204ebfa6c5570285d9c61251a9a26ee01bb9b",
+          "mode": "100644"
+        }
+      }
+    },
+    "drivers/clocksource/Kconfig": {
+      "manifest": "resolutions/reviewed.json",
+      "reason": "Retain vendor virtual counter userspace access and Tegra210 timer configuration; add stable out-of-line erratum workaround symbol selected by FSL/ARM64 code.",
+      "result_blob": "04cb957cd80ba83896d4262dc9f4483a13bd3bda",
+      "stages": {
+        "1": {
+          "blob": "e2c6e43cf8ca31e27af1b6c8630f7a0c590e8b7a",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "033b2a406e18147f0660467471acd467256ff404",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "3d748eac1a6881efc0f4786447dc8fe0c9912d47",
+          "mode": "100644"
+        }
+      }
+    },
+    "drivers/cpufreq/cpufreq.c": {
+      "manifest": "resolutions/reviewed.json",
+      "reason": "Vendor already guards resume after failed suspend, with diagnostic; stable equivalent guard subsumed.",
+      "result_blob": "dab935f90dd74631f8847092522cda89bb72e1a7",
+      "stages": {
+        "1": {
+          "blob": "d6d91e8afa9ea63e6bf859e42eef01a0409ba7a9",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "0f12f43a32841b538e071f2835ee24b72cf7232e",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "86d48f8c6a2e252e6debeb70fdc7f5e2edbfe22b",
+          "mode": "100644"
+        }
+      }
+    },
+    "drivers/dma/tegra210-adma.c": {
+      "manifest": "batch13/new-entries.json",
+      "reason": "Vendor already implements direct AHUB clock, suspend channel register save/restore and virtual-controller handling. Preserve them and semaphore workaround. Use stable ordering: initialize all channels before runtime resume; balance get_sync error and dispose only initialized IRQs after PM unwind; preserve vendor DT node removal. Check semaphore resource and ioremap failure before access.",
+      "result_blob": "a9dd840de92f55093e57fa165b88a321e6fe4ac4",
+      "stages": {
+        "1": {
+          "blob": "b10cbaa82ff537b1cfb68d93d80aecdfebcd6c22",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "59951e4558b65d4f490a0c626e8feb791d04dbc8",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "54296e262deabb5af82ffa62c348d5cf6daeb0de",
+          "mode": "100644"
+        }
+      }
+    },
+    "drivers/firmware/efi/libstub/Makefile": {
+      "manifest": "resolutions/reviewed.json",
+      "reason": "Keep vendor -g0 for ARM and independent LTO disabling; stable checks -mno-single-pic-base compiler support instead of unconditional GCC flag.",
+      "result_blob": "52947c50f96ae5dcaefd2121b9e853b368d7bb59",
+      "stages": {
+        "1": {
+          "blob": "2cd9496eb696809e941be8b80c0d81242ffa31fe",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "ae6abcb060ae751211d56131e0a9e865a7f3672e",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "310f8feb51746cd0e54235fbba9b062ef7c47fba",
+          "mode": "100644"
+        }
+      }
+    },
+    "drivers/firmware/efi/libstub/arm-stub.c": {
+      "manifest": "resolutions/reviewed.json",
+      "reason": "Both vendor and stable remove local duplicate __nokaslr and use shared option parsing; preserve merged stable changes, no duplicate definition.",
+      "result_blob": "7ec09ea81b9422b070be166c4f6cb764f696cea5",
+      "stages": {
+        "1": {
+          "blob": "993aa56755f60afb929f90521485fd5fab335583",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "7ec09ea81b9422b070be166c4f6cb764f696cea5",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "726d1467b77821f108a65e304b4f7fff0ba330ba",
+          "mode": "100644"
+        }
+      }
+    },
+    "drivers/hid/hid-ids.h": {
+      "manifest": "resolutions/reviewed.json",
+      "reason": "Keep vendor EXC80/EXC80 bootloader plus all existing Nintendo/NVIDIA IDs and add upstream eGalax C002, referenced by hid-multitouch.c.",
+      "result_blob": "c57dd7bc830c7d37bb6066833ae4590c3906d9e1",
+      "stages": {
+        "1": {
+          "blob": "8913f357e78f834735ee0e6841f2c027d0e5a560",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "6183e9bef973e8eb37f2aa07fa998fc3ff59c11d",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "4d69551dbc52abead8f19c27a503c77a9be175e4",
+          "mode": "100644"
+        }
+      }
+    },
+    "drivers/hid/usbhid/hid-quirks.c": {
+      "manifest": "resolutions/reviewed.json",
+      "reason": "Preserve vendor Logitech C007 always-poll and upstream HP Pixart 0641 always-poll with their independent distinct IDs.",
+      "result_blob": "1911760418e89a4fb0bd3ca539372a9fc4b930e9",
+      "stages": {
+        "1": {
+          "blob": "617ae294a3182e4f54b100b586c72c7657daccab",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "0c92facf70e7f4f237ec362f7417dbff3e8bec7f",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "e851926be8b05612b1153d08eb48a5a957aef69f",
+          "mode": "100644"
+        }
+      }
+    },
+    "drivers/hwtracing/coresight/coresight-etm4x.c": {
+      "manifest": "resolutions/reviewed.json",
+      "reason": "Keep vendor OF helpers, add stable ARM virtualization declarations for merged hypervisor-aware trace path.",
+      "result_blob": "01b748d6b841db28d2cdfe6df2acee91aa843199",
+      "stages": {
+        "1": {
+          "blob": "4db8d6a4d0cbbe0545e5724b7de75fbae0438c68",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "1c54080374d62e4df6c5d8508be182507f8765b1",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "22079f886f452489f552cdbc22f2c43c85bc88b0",
+          "mode": "100644"
+        }
+      }
+    },
+    "drivers/i2c/busses/i2c-tegra.c": {
+      "manifest": "batch10/new-entries.json",
+      "reason": "Stable legacy 4096-minus-header limit addresses transmit packet buffer size; vendor dynamically allocates larger packet-chain buffers and supports splitting. Preserve its 4K/64K hardware payload capabilities while ensuring every header plus aligned payload fits before writing into buffers.",
+      "result_blob": "2f53037f33e5a279a6ca9e0128d01128a4bd1d9b",
+      "stages": {
+        "1": {
+          "blob": "586e557e113a593aa5858766f62dd8cfdfa7fd46",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "da646c64de1f10afa7c83fb901778b19e11bb800",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "36100f453f314e095dba183ce8c6cf11188fcb3b",
+          "mode": "100644"
+        }
+      }
+    },
+    "drivers/iommu/arm-smmu.c": {
+      "manifest": "batch13/new-entries.json",
+      "reason": "Upstream delta only adds Qualcomm SMMUv2 match enum/table (no implementation-specific code). Adapt alias to vendor direct enum-valued match data, retaining NVIDIA register/debugfs and SMMU probe ABI without reintroducing upstream structs or incompatible match pointers.",
+      "result_blob": "af561b93283a26861d994d962ade40acc3c67899",
+      "stages": {
+        "1": {
+          "blob": "5a9a4416f467f58f1f5961957826dd3fa2acd877",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "b5a7cdfbe3e8482bebcc1e28efd22a3c2ae18df9",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "f7ecb30a0bac84708227583540102a4be74b693f",
+          "mode": "100644"
+        }
+      }
+    },
+    "drivers/iommu/tegra-smmu.c": {
+      "manifest": "batch13/new-entries.json",
+      "reason": "Vendor SMMU uses direct physical page tables with SMMU_EX_PTBL_PAGE and SMMU_PFN_MASK (already masks and widens before shift), variable ASID width based on chip_data->num_asids (4/128 encoded by stable rule). Preserve these APIs and apply equivalent mask/widen in the large-page split path that otherwise truncated 64-bit address and retained attributes. Do not restore incompatible upstream DMA table ownership structures.",
+      "result_blob": "1e4aa3cc0c537d7bcc65b64a2d00bbeb7b67cb3d",
+      "stages": {
+        "1": {
+          "blob": "9305964250acaf94cef7da5ce7f5a2fb6e78b5ce",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "227aa5a1c7b1fcb96e8af766268bd8bb6c7ea102",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "04cec050e42bf677b13b5d2d882b5815286b06a5",
+          "mode": "100644"
+        }
+      }
+    },
+    "drivers/irqchip/irq-tegra.c": {
+      "manifest": "resolutions/reviewed.json",
+      "reason": "Keep vendor BPMPL guard for COP register access; stable uses explicitly 32-bit mask consistent with other IER_CLR writes.",
+      "result_blob": "a0ec0040c536055813012627a0c5a08cfaf639cd",
+      "stages": {
+        "1": {
+          "blob": "3973a14bb15bafdeeced9c0362e6b1b84b68648d",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "2311084d9ef465d5e5416e0621c813048fe2fde9",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "02ffefd5011adbbf91e03fe569b104ae86e2664b",
+          "mode": "100644"
+        }
+      }
+    },
+    "drivers/md/dm-table.c": {
+      "manifest": "resolutions/reviewed.json",
+      "reason": "Preserve vendor NULL copy avoidance without dropping initial size update; use stable renamed pointer parameter and always update size when allocation succeeds.",
+      "result_blob": "9d7731ee485386c2f52f539ff0eabc833487aafc",
+      "stages": {
+        "1": {
+          "blob": "5ac239d0f78763d120a2110a265738e9c9ca6811",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "5e18708864f312d0538759ab215459da8263f64a",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "4fc68c00c231582278980db0be78e5d004b0d603",
+          "mode": "100644"
+        }
+      }
+    },
+    "drivers/md/dm-verity-target.c": {
+      "manifest": "resolutions/reviewed.json",
+      "reason": "Preserve vendor verity version 1.4 capabilities; add stable immutable target flag preventing table type replacement.",
+      "result_blob": "068910d693325804e7940a7aab60621020e436d6",
+      "stages": {
+        "1": {
+          "blob": "0aba34a7b3b3feefaadc992299e457a8eb7a644d",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "b03e80849ed8afacb742b9d838a3defbddb228f1",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "bd9d9f183e4b95b00a53387ffe3074df0727bd15",
+          "mode": "100644"
+        }
+      }
+    },
+    "drivers/media/v4l2-core/v4l2-event.c": {
+      "manifest": "batch11/new-entries.json",
+      "reason": "Apply stable subscription serialization, queue capacity initialization, and failure cleanup without recursion; use coordinated exact-stage0 mutex field and initialization overlays for vendor file handle API.",
+      "result_blob": "2ee23343fe797f25dfdb7dec1f717f0501308ce9",
+      "stages": {
+        "1": {
+          "blob": "567d86835f0011fda388c721af84c7a44d6ac193",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "8d3171c6bee8e5be0d5f06d1e104151b4ee06485",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "1fda2873375f656dce96b8791ca5e4211bc3630a",
+          "mode": "100644"
+        }
+      }
+    },
+    "drivers/mmc/core/sdio_bus.c": {
+      "manifest": "resolutions/reviewed.json",
+      "reason": "Preserve vendor embedded SDIO allocation guard and stable NONSTD_SDIO CIS ownership guard; only free tables allocated by normal non-embedded path.",
+      "result_blob": "65082d3937ecbc282ae2f295f51fa90c939a85c6",
+      "stages": {
+        "1": {
+          "blob": "d56a3b6c2fb9db689e329fc5aa91b720eaa9788b",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "528524a22c8091107d1ca34787413c616ed3bb37",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "edbd684b7591680a435cbe3ab59bf09225ea08ce",
+          "mode": "100644"
+        }
+      }
+    },
+    "drivers/net/ethernet/intel/igb/igb_main.c": {
+      "manifest": "batch12/new-entries.json",
+      "reason": "Serialize reset with RTNL and both vendor PM state and stable DOWN/RESETTING guards. Keep vendor PM status transitions; stable delegates PCI power-state management to core and shutdown already handles nullable wake pointer.",
+      "result_blob": "11e39ee4a2dac9a813106e1c7b60070db2ea09b4",
+      "stages": {
+        "1": {
+          "blob": "3a61491421b1d69c255c3cadbbbddb0bdd4a8b0f",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "821493094c1f3ee0b8cf99a867dccb1edf7da91b",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "bbca786f042703bcc89ab61f59ad45a996049bca",
+          "mode": "100644"
+        }
+      }
+    },
+    "drivers/net/ethernet/intel/ixgbe/ixgbe.h": {
+      "manifest": "batch12/new-entries.json",
+      "reason": "Declare the stable TX timestamp recovery entry point alongside vendor named PTP prototypes; retain vendor u16 queue-only filter ABI.",
+      "result_blob": "b7f88e6a58fcd23bc4293e6d94c6bcfad48c356d",
+      "stages": {
+        "1": {
+          "blob": "b06e32d0d22af4dc0c9bc3cfbc5fc184da2d6c57",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "824dd48744c221fa08403cc896498dda1c5dd8f9",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "293ff8cc699483044cda46ec136950301055cbe9",
+          "mode": "100644"
+        }
+      }
+    },
+    "drivers/net/ethernet/intel/ixgbe/ixgbe_common.c": {
+      "manifest": "batch12/new-entries.json",
+      "reason": "Keep vendor DCB traffic-class constant and make pause-time multiplication unsigned as stable requires.",
+      "result_blob": "5448d6193e99e18b72d5d164182e8bddbb05465e",
+      "stages": {
+        "1": {
+          "blob": "0d2baec546e165411c4d2518163e8292f333488b",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "38a017a54c5f2d93fdfaa7d6b7fb65436b393d10",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "c17135b7fca756eaebbb73ddfb1e5b636cb9a967",
+          "mode": "100644"
+        }
+      }
+    },
+    "drivers/net/ethernet/intel/ixgbe/ixgbe_main.c": {
+      "manifest": "batch12/new-entries.json",
+      "reason": "Stable restore validates queue before dereference, adapted to vendor u16 PF-only filter ABI (ethtool rejects VF cookie and out-of-range index); retain cloud-mode argument. Vendor removed upstream cls_u32 offload and uses MQPRIO-only setup, so do not resurrect removed failure path. Keep PTP and hardware guards, call stable TX hang, disable AER on allocation failure before vendor BAR release.",
+      "result_blob": "0f8f3369f180144dcd4cc42a5deb7f4cbaa76a61",
+      "stages": {
+        "1": {
+          "blob": "a5428b6abdac2d6db342cc87be8e98e31f5745c4",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "c36bbba4a11dd5ec99f219c72563405ce1892b0d",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "2266552532c45299373e39db30553be3e705b0a9",
+          "mode": "100644"
+        }
+      }
+    },
+    "drivers/net/ethernet/intel/ixgbe/ixgbe_phy.h": {
+      "manifest": "batch12/new-entries.json",
+      "reason": "Retain vendor definitions and add stable digital diagnostics capability bit consumed by ethtool.",
+      "result_blob": "ed5459fd5fbf53ac636437816549935effc9d76e",
+      "stages": {
+        "1": {
+          "blob": "cc735ec3e045f74facb025ebdf0a3d147d01f065",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "b8a65ef4eefa3ba3b48930a15d777c48eea22b7d",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "25090b4880b3a8e393ff5446783410b4131ef45c",
+          "mode": "100644"
+        }
+      }
+    },
+    "drivers/net/ethernet/intel/ixgbe/ixgbe_ptp.c": {
+      "manifest": "batch12/new-entries.json",
+      "reason": "Stable SYSTIME initialization is separated from cyclecounter; remove redundant variable and use vendor enum spelling for X550EM_a. Retain vendor frequency compensation and stable TX hang routine.",
+      "result_blob": "099a25b9e9e19b39093211dc8aaa2381ce6d88d3",
+      "stages": {
+        "1": {
+          "blob": "a92277683a649b4bf7f42987a7d0ecdad311f04c",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "fb832f02156ab23b567ef0323ee94276f1d1e018",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "2ae59af3e16f0678f69bfc060cfb4dbf53636591",
+          "mode": "100644"
+        }
+      }
+    },
+    "drivers/net/ethernet/intel/ixgbe/ixgbe_x550.c": {
+      "manifest": "batch12/new-entries.json",
+      "reason": "Both 1G LX media variants and early MDIO setting already implemented by vendor; keep stable intent and exactly one PHY initialization comment, retaining later vendor speed setup.",
+      "result_blob": "9d04862fab1c5da4826ab33132b967ffe4df4305",
+      "stages": {
+        "1": {
+          "blob": "77a60aa5dc7e96cdd96dff15efe8a101d7788f3f",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "f247062c2bc56ce0118ce5054090c73609d6070f",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "5029db8835d7ddb86fa408ec6d55bb9e425ec608",
+          "mode": "100644"
+        }
+      }
+    },
+    "drivers/of/fdt.c": {
+      "manifest": "resolutions/reviewed.json",
+      "reason": "Preserve vendor command-line initial state and pointer; stable adds RNG seed reading, recording and erasure from FDT.",
+      "result_blob": "7b289543a359e5bc3a91488dbbdbfd816bcdc8d6",
+      "stages": {
+        "1": {
+          "blob": "e9360d5cbcbacc21445617d0b170cfd97a8eec17",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "4db46eb2a2abd8ee3d220c958222049ab47d8b74",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "513558eecfd6ce3dd40db1a3157e117857d8e098",
+          "mode": "100644"
+        }
+      }
+    },
+    "drivers/pci/host/pci-tegra.c": {
+      "manifest": "batch8/new-entries.json",
+      "reason": "Preserve vendor lane mapping, GPIO/presence and thermal binding; stable node-put error cleanup on all root-port parse failures including vendor-only GPIO/resource branches; correctly recognize devm_ioremap_resource error pointers.",
+      "result_blob": "1016cf338b84dfcbb4a6a1c1300ae818d812edc0",
+      "stages": {
+        "1": {
+          "blob": "8dfccf7332411b379d262c165829efc3195ac21a",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "a4243a22b715cdaf197face9ba64a718af3d4f75",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "90be00c1bab995e2dbcf2a3760bf37866455dd0b",
+          "mode": "100644"
+        }
+      }
+    },
+    "drivers/power/supply/max17042_battery.c": {
+      "manifest": "resolutions/reviewed.json",
+      "reason": "Stable prevents SOC threshold underflow and checks status read; keep vendor SOC diagnostic, add check on its read to avoid reporting uninitialized value.",
+      "result_blob": "8b8a657e6efb63135edd49d5a2fd074e52d16654",
+      "stages": {
+        "1": {
+          "blob": "da7a75f824891200f9db4c9dd4d274c5125d3dd8",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "e3c23140b604b01d58dcad5e135b5d5036117063",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "01ca03c809d0575049ef08798126e7e0159a318c",
+          "mode": "100644"
+        }
+      }
+    },
+    "drivers/pwm/pwm-tegra.c": {
+      "manifest": "batch8/new-entries.json",
+      "reason": "Use stable reset instead of obsolete per-channel disable loop; balance vendor atomic/non-atomic clock callbacks and probe prepare reference, refuse to reset a still-busy PWM chip when removal fails.",
+      "result_blob": "fa5e6f1920fda3ed0807313d6ca6d00c8cc5c4a3",
+      "stages": {
+        "1": {
+          "blob": "7e8906d6ab7a93721a1271486599a1b27101d8d6",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "7504a51c5cc6a33c815e626e14833d8b941f79f3",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "d76698ce6472e3e40436c8727e1e303ef1dfa5c9",
+          "mode": "100644"
+        }
+      }
+    },
+    "drivers/regulator/core.c": {
+      "manifest": "resolutions/reviewed.json",
+      "reason": "Preserve vendor distinction for machine constraints, allocate stable persistent rdev constraints before use and retain allocation-failure cleanup.",
+      "result_blob": "7b32712846885f6d9f1582e5acd3caa007d6b90c",
+      "stages": {
+        "1": {
+          "blob": "18d57c0efe9fc861df009426d76fa3af2014ca5d",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "b08529c972ac73d3018a0ba7f95023cc0caa70d6",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "cbc3397258f6f2db67aca195cac949a9363579e5",
+          "mode": "100644"
+        }
+      }
+    },
+    "drivers/scsi/sd.c": {
+      "manifest": "resolutions/reviewed.json",
+      "reason": "Restore correct units: io_opt bytes, rw_max sectors; stable validation rejects bogus preferred transfer sizes and clears stale io_opt. Vendor's only conflicting change multiplied by bytes for both, violating max_sectors units.",
+      "result_blob": "426f1b3aa15e2150ae744de7cdc6bae39fc763db",
+      "stages": {
+        "1": {
+          "blob": "ab999c4444b8cde0be3d86b30064332148d2931e",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "496fd8a29869ab96fe916fa1679f46e764e874c7",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "426f1b3aa15e2150ae744de7cdc6bae39fc763db",
+          "mode": "100644"
+        }
+      }
+    },
+    "drivers/scsi/ufs/ufshcd-pltfrm.c": {
+      "manifest": "batch8/new-entries.json",
+      "reason": "Stable runtime PM enable after successful UFS initialization; early dev_set_drvdata in ufshcd_init now supplies platform driver data, removing duplicate late registration.",
+      "result_blob": "ff2d1f503acb972ec8c7de0ea53f07287d1081eb",
+      "stages": {
+        "1": {
+          "blob": "db53f38da864f76baa3c5f697b1673d109539c32",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "b4cacd9faa5cef89cf38410fba18ac13ec0e9d29",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "d4ab22b42d69b21492e6fd6ae8843cd601a59ac1",
+          "mode": "100644"
+        }
+      }
+    },
+    "drivers/scsi/ufs/ufshcd.c": {
+      "manifest": "batch8/new-entries.json",
+      "reason": "Preserve vendor pointer-based SCSI host private storage and latency tracing, while applying stable reset-command LUN selection and NULL-HBA error handling on all PM entry paths.",
+      "result_blob": "83b9d93acd262b704acccb2aa6af0dc52aaefa96",
+      "stages": {
+        "1": {
+          "blob": "f857086ce2fa986a690b59012000443d67b5dc3c",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "644fc1ac97c233f0aed39c22de6f491398528949",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "cf7946c84016526d1da0073720f3ec04d9ec1303",
+          "mode": "100644"
+        }
+      }
+    },
+    "drivers/soc/tegra/common.c": {
+      "manifest": "resolutions/reviewed.json",
+      "reason": "Retain vendor split Tegra model detection; stable balances OF node reference after lookup, apply analogous ref put in later Tegra path.",
+      "result_blob": "bf9c1911bef4a1d980d2e1c3e458b3801f9acf54",
+      "stages": {
+        "1": {
+          "blob": "cd8f41351addfdd69432d4d6e7d5136be4b28e68",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "0839008a2191bccef9bb9d42fbcb95fecddb9c43",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "7bfb154d6fa5ebe3ed6a78b38dd5177430801e3a",
+          "mode": "100644"
+        }
+      }
+    },
+    "drivers/soc/tegra/fuse/fuse-tegra.c": {
+      "manifest": "resolutions/reviewed.json",
+      "reason": "Keep vendor runtime callable fuse accessor and init registration/control interface; stable u32 return avoids bool bit-shift promotion issues, consistent in definition and declaration.",
+      "result_blob": "1d7a1a8d0cc793e006239de8fa58c77a94b77dda",
+      "stages": {
+        "1": {
+          "blob": "de2c1bfe28b5f6297f6c51dc570951556d064f34",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "c0588da51c2368ce5763e4702d3f10975fe9b5a4",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "9397e8ba264692432af9f95ed564476dede5c6c9",
+          "mode": "100644"
+        }
+      }
+    },
+    "drivers/soc/tegra/fuse/fuse.h": {
+      "manifest": "resolutions/reviewed.json",
+      "reason": "Keep vendor runtime callable fuse accessor and init registration/control interface; stable u32 return avoids bool bit-shift promotion issues, consistent in definition and declaration.",
+      "result_blob": "a1c25c4db179a5e4155e9f6affdad671f05c3a45",
+      "stages": {
+        "1": {
+          "blob": "10c2076d5089aa347c1200ac66c03e0a5a2fe926",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "15882f6f2504cc62d44ccf320ca16369490e3902",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "f368bd537308873cc0e72e2e57a3e54dfafce82f",
+          "mode": "100644"
+        }
+      }
+    },
+    "drivers/soc/tegra/pmc.c": {
+      "manifest": "batch13/new-entries.json",
+      "reason": "Vendor replaces generic power domains with signed-ID register-backed fallback and separate TEGRA_POWERGATE implementation. Its unlocked status read and single-clock error unwind already match stable intent. Explicit reset assert/deassert error propagation ensures failed deassert disables clock and power, without reintroducing obsolete duplicate powergate APIs.",
+      "result_blob": "d4848fd37a0d8345e61f6466edb4f0ce2338b025",
+      "stages": {
+        "1": {
+          "blob": "9685f9b8be079caf8d37b25c5faee113a4b2599c",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "e5fca15a3f18c69cd6ecf29adf8e2ca77fbd6ae2",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "93da9351303971d1c85bc8b3b88c3fadb8ba800b",
+          "mode": "100644"
+        }
+      }
+    },
+    "drivers/spi/spi-tegra114.c": {
+      "manifest": "batch8/new-entries.json",
+      "reason": "Stable negative IRQ check and reset assert/delay/deassert before IRQ registration; preserve vendor production register defaults, SLCG and autosuspend, and balance PM usage if reset fails.",
+      "result_blob": "d61ceb31d12277790ca3c9fdb11bd9b6ad6d814a",
+      "stages": {
+        "1": {
+          "blob": "73779cecc3bbcf544ffb74f55048dcc6d06db952",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "d6e50c99329c98095f485a0e776d28cdb2140fe6",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "89a3121f4f25496bcee60b7bf20275c259ce5528",
+          "mode": "100644"
+        }
+      }
+    },
+    "drivers/tty/tty_buffer.c": {
+      "manifest": "batch10/new-entries.json",
+      "reason": "Retain vendor RT flush thread and data counters; apply stable reschedule and atomic PTY commit helper; clear consumed mutable flip-buffer bytes instead of writing via const ldisc API (which also accepts shared selection buffers).",
+      "result_blob": "0e20fe7e08cc2dc892678d3ef317d81269098ed1",
+      "stages": {
+        "1": {
+          "blob": "e99f1c5b1df665d9b351fdfb87ce9aee69c938ce",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "0409279ab7a3840ae24853c8d7c9cc3979504493",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "17ccfc33dc3d632f4b22871ee8662d41190e8382",
+          "mode": "100644"
+        }
+      }
+    },
+    "drivers/usb/class/cdc-acm.h": {
+      "manifest": "resolutions/reviewed.json",
+      "reason": "Keep vendor autosuspend flag bit 9 and assign stable echo flag an unused bit 10; both have independent checks and device entries in the merged cdc-acm.c.",
+      "result_blob": "025c67d30e7dbb32100d8933c929b08c55465b72",
+      "stages": {
+        "1": {
+          "blob": "b30ac5fcde6875a5e93b2006b86923a26538ad06",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "1efb86dae110a89925904e30a52ff6b03ebd2975",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "1ad9ff9f493d299502c15618082a79229ba7817e",
+          "mode": "100644"
+        }
+      }
+    },
+    "drivers/usb/core/quirks.c": {
+      "manifest": "resolutions/reviewed.json",
+      "reason": "Keep vendor Silicon Labs and SmartThings reset-resume quirks and stable Realtek reader/dock/ethernet and SONiX entries with distinct IDs.",
+      "result_blob": "35f3a04e99b45bb27a8bd79e175ebc72b801d0bc",
+      "stages": {
+        "1": {
+          "blob": "37a5e07b3488de2173574dbd757ff1520a2e9332",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "c7fe9e527a080868757a5a06fbfbe1039820694d",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "c102c7a9a3b4fe0bce8100671c6c46206ef7d717",
+          "mode": "100644"
+        }
+      }
+    },
+    "drivers/usb/gadget/composite.c": {
+      "manifest": "batch8/new-entries.json",
+      "reason": "Stable descriptor power encoding and USB2/USB3 maximum VBUS caps, including zero self-powered configurations on set/resume; preserve vendor self-power state handling at common done and resume paths.",
+      "result_blob": "103f52856b9dd36d3f29a82dfb77504539558b31",
+      "stages": {
+        "1": {
+          "blob": "2c022a08f16387a754b46f0091506fe374606480",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "118198a7c20cb2078b31d033d6af5368d4633af6",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "3b8a8e2d348484cea8461fd5a90cf2720cf9aa1d",
+          "mode": "100644"
+        }
+      }
+    },
+    "drivers/usb/gadget/configfs.c": {
+      "manifest": "batch10/new-entries.json",
+      "reason": "Retain vendor Android uevent/accessory handling inside stable configfs callback wrappers; preserve spinlock/unbind guard for setup, disconnect, suspend and resume regardless of CONFIG_USB_CONFIGFS_UEVENT.",
+      "result_blob": "8930ebdd3218bc9370a4f1150fbaed9dd83a6c5b",
+      "stages": {
+        "1": {
+          "blob": "a5ca409dc97e1cf381e73968d5e5df652313609a",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "f3dfd47dcf25e0bfcfbd9bea7fd0ba60e63d49be",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "4653eeb10e0e4c4c592288af0fe523f3d05f787a",
+          "mode": "100644"
+        }
+      }
+    },
+    "drivers/usb/gadget/function/u_ether.c": {
+      "manifest": "resolutions/reviewed.json",
+      "reason": "Both sides hold device lock during endpoint and size reads; retain vendor TX metadata snapshot, use one unlock on no endpoint and remove duplicated unlock on normal RX from auto-merged overlap.",
+      "result_blob": "4c4a52c52bd6748404bf7b4674399be724ce3a85",
+      "stages": {
+        "1": {
+          "blob": "5d1bd13a56c11f61b50c0b0ec4a772311946672b",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "52bdc79e2205e61c63dfab8f7cf8126b2e8430ab",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "5d72872310e72f7a13e0869b8b8a0750c93619c7",
+          "mode": "100644"
+        }
+      }
+    },
+    "drivers/usb/gadget/function/u_serial.c": {
+      "manifest": "resolutions/reviewed.json",
+      "reason": "Preserve vendor tty presence check after RX; stable kicks queued TX and wakes pending writers. Recheck tty after TX because gs_start_tx can drop the lock.",
+      "result_blob": "424094c3e06cc0f52b05ac05a6fb98ca16a6cdbf",
+      "stages": {
+        "1": {
+          "blob": "2f151e0aa6da02127411bb3c07ce26dd4db43c5d",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "11d19508bb9f36c740608fbdd8626d9940c9ef60",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "5d7d0f2e80a5eb3740333868fe2a3561ca8e84b1",
+          "mode": "100644"
+        }
+      }
+    },
+    "drivers/usb/host/xhci.c": {
+      "manifest": "batch12/new-entries.json",
+      "reason": "Stable moves PCI D3hot shutdown workaround to xhci_pci_shutdown (present in clean merged xhci-pci.c), eliminating generic platform/controller PCI conversion; preserve other shutdown handling and vendor platform code.",
+      "result_blob": "fc033268f827da7e8f29411556aacc6e72148b29",
+      "stages": {
+        "1": {
+          "blob": "e9f5f9c32b49ac6f49c89e6aa7ba929265284c62",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "8c46b5d3edf9f266eceb3a8b7ef408b604f090ca",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "ceb0a02c4ac37b6a90c89d8842a60cfb86c16154",
+          "mode": "100644"
+        }
+      }
+    },
+    "drivers/video/fbdev/core/fbmon.c": {
+      "manifest": "batch10/new-entries.json",
+      "reason": "Vendor external nvidia display edid.c at pinned a4cc2118 calls fb_edid_add_monspecs; preserve/export it rather than remove as unused upstream. Bound CTA blocks and extension arrays, HDMI VIC length and detailed timing geometry to address unsafe-parser risk.",
+      "result_blob": "6a6da2f2f2c09680facfb2ff38a95271038e819f",
+      "stages": {
+        "1": {
+          "blob": "62c0cf79674fec39137fe39552288b26e23773e5",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "97bb55b2bfe2afef0f7224eeafacafc75fa89762",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "63ec9c71fe84a8b487ea0d8301009298c94fe806",
+          "mode": "100644"
+        }
+      }
+    },
+    "drivers/video/fbdev/core/modedb.c": {
+      "manifest": "batch10/new-entries.json",
+      "reason": "Retain external Tegra CEA/HDMI extended mode tables and export symbols, while preserving stable zero htotal/vtotal guard (upstream table removal is not applicable to vendor display).",
+      "result_blob": "b247234e94493433a5660df8e79683a4c43621a4",
+      "stages": {
+        "1": {
+          "blob": "de119f11b78f964301ef9dafa4c3f1043b6e53e2",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "82955ceca2c36573a46949f4af41d7c34f4fcab7",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "a9d76e1b437815cd9123269f844c48669408250e",
+          "mode": "100644"
+        }
+      }
+    },
+    "fs/direct-io.c": {
+      "manifest": "resolutions/reviewed.json",
+      "reason": "Stable explicit nonzero i_size guard subsumes vendor signed comparison workaround and avoids negative-shift boundary for empty inode; eliminate obsolete cast/declaration.",
+      "result_blob": "b4c777c6693957d6e11437cda6baee6103d54d7e",
+      "stages": {
+        "1": {
+          "blob": "c6220a2daefd96642180d642cd3a6bfde23dd262",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "c19155f6ae674797e54df27777030ba445668167",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "a9b8e68e439dbe6f122a4fab5a029c40b48f1a0f",
+          "mode": "100644"
+        }
+      }
+    },
+    "fs/f2fs/checkpoint.c": {
+      "manifest": "batch9/new-entries.json",
+      "reason": "Preserve vendor serialized I/O fields and META/POR distinction; retain single stable checkpoint sanity check only after selecting cur_cp_pack, with vendor cleanup path.",
+      "result_blob": "c6c88cd075c291f1a850922454c4cd044ee7e6df",
+      "stages": {
+        "1": {
+          "blob": "aee2a066a446f0427f32fea808af5296893a7cfa",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "716344ac445aff4c004f47fb89e2148588eddfbe",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "5e9f8ec8251d30ff3d6ada8d750b0c674102cea8",
+          "mode": "100644"
+        }
+      }
+    },
+    "fs/f2fs/data.c": {
+      "manifest": "batch9/new-entries.json",
+      "reason": "Apply stable page-bio and old-block bounds checks in actual vendor merged write/post-read and IPU/OPU paths; preserve vendor post-read encryption and locking rather than restoring obsolete duplicated read-bio/writeback functions.",
+      "result_blob": "85c7221b9688c9db9fc97cebe258d203e227f724",
+      "stages": {
+        "1": {
+          "blob": "ae354ac67da19ac96231e2343710b75dc61ba579",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "3c326ee917a7aa0c29a3f58d843d964ebdabba76",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "b2cccd4083b8d1864d739dd67737fcb0c0782d02",
+          "mode": "100644"
+        }
+      }
+    },
+    "fs/f2fs/f2fs.h": {
+      "manifest": "batch9/new-entries.json",
+      "reason": "Preserve newer vendor F2FS I/O structure, checkpoint and iostat APIs, unified fscrypt header and direct-I/O restrictions; remove stale validator declaration in favor of stable f2fs_is_valid_blkaddr already declared above.",
+      "result_blob": "ad68a380952a84eecfca50342d786fb81488b5a4",
+      "stages": {
+        "1": {
+          "blob": "88e111ab068bcb02d33e5d26fd77542867a2bfde",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "13ed703ad8b13fc5f3266830275b3dd78f906899",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "7016a59142e3eb3fc6e9b1e1869c5611fa4a34d5",
+          "mode": "100644"
+        }
+      }
+    },
+    "fs/f2fs/file.c": {
+      "manifest": "batch9/new-entries.json",
+      "reason": "Retain newer vendor feature checks and request-time accounting; use stable shared fscrypt get/set policy ioctls without legacy duplicate user-copy.",
+      "result_blob": "6b641cbc169ba8e9c69d282d37bc520903af0951",
+      "stages": {
+        "1": {
+          "blob": "594e6e20d6dd0d64967bfb348ccb382a33b3f6bc",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "7894e77393c6ec122f6b6010fd2a9da486a9b2de",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "17f139892935381698e9e4208c4a02d409f610d4",
+          "mode": "100644"
+        }
+      }
+    },
+    "fs/f2fs/inode.c": {
+      "manifest": "batch9/new-entries.json",
+      "reason": "Retain vendor inode checksum, extra attributes, inline xattrs and project quota, add stable inode/footer/extent corruption checks and first-block validation only where data addresses are stored (non-inline regular files); bound extra-attribute offset and extent arithmetic.",
+      "result_blob": "0423beac82032da9119d02ab01a609ce8103c0bb",
+      "stages": {
+        "1": {
+          "blob": "d7369895a78a26059b65865f4a4e307fcd4aabf0",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "e0d9e8f27ed2b1ea3bf2f92f883d07caa7fde7a8",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "c56d04ec45dcfe369a54fd150d8b9b66d529daa4",
+          "mode": "100644"
+        }
+      }
+    },
+    "fs/f2fs/namei.c": {
+      "manifest": "batch9/new-entries.json",
+      "reason": "Preserve unified vendor fscrypt link/rename preparation, project quota and checkpoint checks; translate only incompatible encrypted context EPERM to stable EXDEV, keeping missing-key and other errors.",
+      "result_blob": "4855f35fd78a7972be0151ad15646bb91a12576f",
+      "stages": {
+        "1": {
+          "blob": "ccb99d5cfd8b044a3578edaec739b05b17657319",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "f1e1ff155d0daca0fe90e009c96e9c973a8617a0",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "ce0957318771cc379f520394b3bf07a36c95cdbc",
+          "mode": "100644"
+        }
+      }
+    },
+    "fs/f2fs/node.c": {
+      "manifest": "batch9/new-entries.json",
+      "reason": "Preserve newer vendor node writeback and NID list/bitmap accounting; stable invalid block redirty check applied to real __write_node_page, keep NAT cache check under vendor lock and handle radix preload/duplicate insertion failures without obsolete duplicate functions.",
+      "result_blob": "d42cd09d6d45c88aa624f6ff30f3c76724e98d67",
+      "stages": {
+        "1": {
+          "blob": "addff6a3b1768c3a6ccfbe264231d07fa6ee44aa",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "8ee0ade5bdd103e9ad2f91055a3e822346ed2a25",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "d87c48e4a9baae784cab228f2b3860c18e8456e0",
+          "mode": "100644"
+        }
+      }
+    },
+    "fs/f2fs/recovery.c": {
+      "manifest": "batch9/new-entries.json",
+      "reason": "Stable drops timestamp-based inode rejection already absent from vendor; preserve check-only recovery mode and quota-aware inode reconstruction instead of restoring legacy signature.",
+      "result_blob": "bd715f6944c14d6f386995d67b2b6ca04881f8ac",
+      "stages": {
+        "1": {
+          "blob": "98c1a63a4614e7f32d02bf89436b752ab9524582",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "4ddc2262baf10591fc0b24d74e49b8d33e0f1915",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "e87b7d7e80fc7557d78a57e6cb5374d8f6fb4e37",
+          "mode": "100644"
+        }
+      }
+    },
+    "fs/f2fs/segment.c": {
+      "manifest": "batch9/new-entries.json",
+      "reason": "Preserve vendor renamed flush-control state, remount/thread behavior, curseg rwsem and BIO_MAX_PAGES readahead; retain stable SIT error-return and create-flush-control semantics without starting a flush-merge thread when disabled.",
+      "result_blob": "51d3e894a9c6756a0e54fc0b6c1f847cabd40efb",
+      "stages": {
+        "1": {
+          "blob": "35d48ef0573cd361583599d2a7dad8081351c7cb",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "2a367f844c222fa63a0619f66decf992fd02ec15",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "c4c84af1ec17a0640c80f0137fb0ac0d34b9b669",
+          "mode": "100644"
+        }
+      }
+    },
+    "fs/f2fs/segment.h": {
+      "manifest": "batch9/new-entries.json",
+      "reason": "Keep vendor parenthesized L2R/R2L macros (avoid duplicate definitions) and pre-init geometry fallbacks; apply stable data-block validation, metadata-vs-data verification and non-panicking SIT corruption detection.",
+      "result_blob": "c47348bfcca5bfb7f13f6240fb390b16d29e035a",
+      "stages": {
+        "1": {
+          "blob": "3d9b9e98c4c243e62aae99651004abc5fa3a8c02",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "c9dddb2b9bb6f88bc7d1895e5b9288caa2b85f12",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "faca7fdb54b0816b4702b94a2742bb6d69814889",
+          "mode": "100644"
+        }
+      }
+    },
+    "fs/f2fs/super.c": {
+      "manifest": "batch9/new-entries.json",
+      "reason": "Apply stable user block-count sanity validation before using checkpoint geometry, with 64-bit arithmetic preserving on-disk count and avoiding overflow; retain vendor checkpoint layout checks.",
+      "result_blob": "026e41cb5ad60cab3c1a0f47879d8d9209d9337e",
+      "stages": {
+        "1": {
+          "blob": "91bf72334722f0830ef75ed299d9e208c666bdea",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "37941e9003dc02fa4d3481d55e75974196e19268",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "e0ac676e0a35c92429b27270bd2433b1de48cbaf",
+          "mode": "100644"
+        }
+      }
+    },
+    "fs/fs-writeback.c": {
+      "manifest": "resolutions/reviewed.json",
+      "reason": "Stable removes obsolete block_dump inode-print helper and call; vendor change only modified verbosity of that removed helper. Retain stable writeback queuing fixes and trace replacement.",
+      "result_blob": "1014659a19af38781a1bb1fef9781f08b76c4331",
+      "stages": {
+        "1": {
+          "blob": "f3aea1b8702c6ef888be261103b932a12d3b54b0",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "17ad41d88beab4d3f8bb8b8cd0c09f0812d06137",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "1014659a19af38781a1bb1fef9781f08b76c4331",
+          "mode": "100644"
+        }
+      }
+    },
+    "fs/hugetlbfs/inode.c": {
+      "manifest": "resolutions/reviewed.json",
+      "reason": "Transfer the hugetlb subpool pointer per stable before migrating page; preserve vendor no-copy migration mode and state transfer.",
+      "result_blob": "cc4fea6d5327b8421fffd0fd8215bc1ffd339ddc",
+      "stages": {
+        "1": {
+          "blob": "2c2f182cde03f32d6a1a2710c29d0a7e29220686",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "600873ed7a049a9e28328323623e82ab81b0ac63",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "e7339a39e7189a0434feb3bb259f25f0a987b09a",
+          "mode": "100644"
+        }
+      }
+    },
+    "fs/userfaultfd.c": {
+      "manifest": "resolutions/reviewed.json",
+      "reason": "Preserve vendor VMA names parameter and stable mmget_still_valid guard before merge after userfaultfd release.",
+      "result_blob": "0a0d492d2ada082152472d2e081e72a959204821",
+      "stages": {
+        "1": {
+          "blob": "784d667475ae8f2ee8caf8ba6927c033201c2d16",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "9d9c032d5fe5c41c280bf5302b3922684cefe23b",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "de63d4e2dfba1817b91837a062c0791fa6b6ddd6",
+          "mode": "100644"
+        }
+      }
+    },
+    "include/asm-generic/vmlinux.lds.h": {
+      "manifest": "resolutions/reviewed.json",
+      "reason": "Preserve vendor ftrace and CFI sections and stable hot/unlikely/unknown section wildcard grouping; merged alignment and sanitizer sections remain.",
+      "result_blob": "00d009fba034da67909bad79da34a548c34f8bda",
+      "stages": {
+        "1": {
+          "blob": "1462071a19bf2436f9d7cb54aaa3b18b54220e68",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "c874b4145da62b8414a1b0d6227185a54e7c0c7f",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "8cff6d157e5623ecd0eee0ac1a745cda20f6f1c7",
+          "mode": "100644"
+        }
+      }
+    },
+    "include/linux/compiler-clang.h": {
+      "manifest": "resolutions/reviewed.json",
+      "reason": "Preserve vendor Clang LTO/CFI and KASAN ABI features; add independent upstream built-in overflow availability probe.",
+      "result_blob": "cbc1e1722951585b16e6d54b2bb9a2d472079367",
+      "stages": {
+        "1": {
+          "blob": "21c88a7ac23b5f1b60e8b7b5de11b51440626783",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "ae0af8b2992bef85ef5ed1665b8d9d0cb95b3f43",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "697988be62df5c23d1f0ca4ca1c3a8c39ec674d6",
+          "mode": "100644"
+        }
+      }
+    },
+    "include/linux/cpu.h": {
+      "manifest": "resolutions/reviewed.json",
+      "reason": "Preserve vendor idle notifier declarations and add independent stable global mitigations query declarations.",
+      "result_blob": "07d653295fd7bbfd3a1b641b18648e4c8372de4f",
+      "stages": {
+        "1": {
+          "blob": "ae5ac89324df1ce25138814b5c073799e41e7ac7",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "fdf5be472eff6aa395e18844902f70603a7bd6cb",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "6c1cb1f1bd4b39fe1824ea92409c9df5a24a60bd",
+          "mode": "100644"
+        }
+      }
+    },
+    "include/linux/fb.h": {
+      "manifest": "batch10/new-entries.json",
+      "reason": "Keep declarations for vendor CEA and extended timing tables and restore external NVIDIA-used fb_edid_add_monspecs prototype removed by stable because unused upstream.",
+      "result_blob": "e5a368b592b0f5b7e5f9692c37569697f7085e4c",
+      "stages": {
+        "1": {
+          "blob": "a964d076b4dceb93dd50e8cbc30e16bf8922824a",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "e5a368b592b0f5b7e5f9692c37569697f7085e4c",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "493d6d7794ded2346d9ddf98f0bb7fe141431a90",
+          "mode": "100644"
+        }
+      }
+    },
+    "include/linux/thread_info.h": {
+      "manifest": "resolutions/reviewed.json",
+      "reason": "Retain vendor separate restart_block header and current task definition, add stable errno required for merged set_restart_fn helper.",
+      "result_blob": "03d1950b01c629292734893170b7200f09176fbd",
+      "stages": {
+        "1": {
+          "blob": "5e6436741f9681b12cca03ca3906e537472aaf61",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "ce98a8e7ef78f67c8ffc03d4e303fbb0867e70a0",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "330794252270d273238280f3a6bb9c47827d0716",
+          "mode": "100644"
+        }
+      }
+    },
+    "include/net/sock.h": {
+      "manifest": "resolutions/reviewed.json",
+      "reason": "Retain vendor sk_uid used for UID routing; add independent stable sk_peer_lock used by sock initialization and UNIX peer credential operations.",
+      "result_blob": "764ed2778dd5683fc0430a2daccf5f64a775c7e3",
+      "stages": {
+        "1": {
+          "blob": "6d42ed883bf9ce9f92dc8f04697143d8162ad835",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "badd144fca1c36ca9d5cf2aedac4ca625e8bbf41",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "efb7c0ff30d8a4547fa9cf59212c1980727c8394",
+          "mode": "100644"
+        }
+      }
+    },
+    "include/trace/events/sock.h": {
+      "manifest": "resolutions/reviewed.json",
+      "reason": "Preserve vendor NUL-terminated trace name; stable stores all three sysctl thresholds by value with READ_ONCE rather than recording a pointer.",
+      "result_blob": "d12832c9b65c10032012adcaa06c5d2c5ab37443",
+      "stages": {
+        "1": {
+          "blob": "779abb91df81032e28e0249b0d1947d35ac7d492",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "333d8b5a619ccc3794ecdc7623a7dbcaf40c5699",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "4b322fb2397286ead218fd6dce1e694fc3844e97",
+          "mode": "100644"
+        }
+      }
+    },
+    "include/trace/events/writeback.h": {
+      "manifest": "resolutions/reviewed.json",
+      "reason": "Stable strscpy_pad safely terminates and pads trace names (subsumes vendor strlcpy); stable bdi_dev_name handles missing device and queue trace uses new dirtied_before argument.",
+      "result_blob": "49a72adc7135c26652c78e0f8b249a6401a384eb",
+      "stages": {
+        "1": {
+          "blob": "2ccd9ccbf9efeaa7794eda0ca20589d42cf67784",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "5eebac31d7eb3f78b7e95170130f4802b9f2abac",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "49a72adc7135c26652c78e0f8b249a6401a384eb",
+          "mode": "100644"
+        }
+      }
+    },
+    "kernel/cpu.c": {
+      "manifest": "resolutions/reviewed.json",
+      "reason": "Retain vendor idle notifier chain and exports; add stable mitigations enum, boot argument parser with default AUTO, and query exports.",
+      "result_blob": "d70b47cdab3be926e56c76ec83f18e5fc8d88e1a",
+      "stages": {
+        "1": {
+          "blob": "b5a0165b7300c41f01a3366deea929a70d2c6f90",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "1a5906c91693d86af808bde81d0df220979bf94c",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "5ddac8914515a99844e4fc6e4d9cd9ad5a23f071",
+          "mode": "100644"
+        }
+      }
+    },
+    "kernel/debug/kdb/kdb_io.c": {
+      "manifest": "resolutions/reviewed.json",
+      "reason": "Preserve vendor CR/LF de-duplication state and add stable bounded buffer bookkeeping variables.",
+      "result_blob": "993abc341aa8f497a34d8393a39b273b465be89b",
+      "stages": {
+        "1": {
+          "blob": "77777d91867696484e09fef5f4302e1987f98139",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "3990c1f73e451bd2f5ba7860d594ccc8fac924b6",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "ae39b014b7d6c8ea35cc2ceb9b974783f09e0d89",
+          "mode": "100644"
+        }
+      }
+    },
+    "kernel/exit.c": {
+      "manifest": "resolutions/reviewed.json",
+      "reason": "Vendor schedtune task-exit hook retained; stable relocated preemption repair earlier and pi cleanup into futex_exit_release, avoiding duplicate obsolete sequence.",
+      "result_blob": "69ca698f29bb128fbaadf3c26070ff598f707230",
+      "stages": {
+        "1": {
+          "blob": "6dd7ff4b337acb0bdffbfb89c28fbb7c4debb434",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "dde0e5dc6e00b0b8c9e3d6061e5a2d18a0dc55fe",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "e0db254a405bb79427ca12874a0eb0290ee84c3d",
+          "mode": "100644"
+        }
+      }
+    },
+    "kernel/printk/printk.c": {
+      "manifest": "batch12/new-entries.json",
+      "reason": "Adapt vendor force console output to stable removal of previous-log flags and per-record prefix formatting; continuation prefix emitted only at fragment start, enlarged buffer accommodates numeric prefix, and keep paired printk-safe lock/unlock when replaying console buffer.",
+      "result_blob": "819340c51807cfe317b02a0bed4bc9d07d1c025d",
+      "stages": {
+        "1": {
+          "blob": "27adaaab96ba59e680b920ec9eaf343159be53e8",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "4063140266aeceb23f87abcaacfa2a4b4aa8b9a3",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "f1f115b3ee018252ddefbca48a18d906fbad34f6",
+          "mode": "100644"
+        }
+      }
+    },
+    "mm/kmemleak.c": {
+      "manifest": "resolutions/reviewed.json",
+      "reason": "Preserve vendor bounded NUL-terminated task name; stable distinguishes actually serving softirq from merely disabled or pending softirq.",
+      "result_blob": "6094a56a56613d5b99eab95ec048995ae024617a",
+      "stages": {
+        "1": {
+          "blob": "9e66449ed91f1b4eb048095ffeefb9e75c5d3024",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "4a6e4992a58316ce4646e890f028431af3adf46c",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "59bb2b9ec0e2e05494ffa2b814eb30c9a7a721d8",
+          "mode": "100644"
+        }
+      }
+    },
+    "mm/memory.c": {
+      "manifest": "batch10/new-entries.json",
+      "reason": "Preserve vendor HMM device-private PTE handling and dirty-file-page OOM policy; use stable COW-aware swap filtering with migration mapping checks; test dirty file mapping before clear and restore on racing dirty bit, avoiding leaked rmap/accounting after clearing PTE.",
+      "result_blob": "15b550caa6c5d650a39c64f353c8c6ce1832b182",
+      "stages": {
+        "1": {
+          "blob": "f3fef1df7402dc66b30ec074e1d1bae787939ec4",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "eb057c975f6cb99c8eb585127e23a80621adcf4a",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "a93ea671b8f17400f2121ecc860efbbe93ba8d87",
+          "mode": "100644"
+        }
+      }
+    },
+    "mm/page-writeback.c": {
+      "manifest": "resolutions/reviewed.json",
+      "reason": "Vendor already caches the memcg to avoid accessing freed page; stable provides lock_page_memcg return pin, explicit update helper and matching unlock. Remove duplicate vendor declaration.",
+      "result_blob": "498c924f2fcd609cb0e402c919de18fa301cf479",
+      "stages": {
+        "1": {
+          "blob": "807236aed275f0345ef0c0068d1430955806159b",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "77dd6fa6bcd2ac9cec30c4e74716e4b42551a1b1",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "498c924f2fcd609cb0e402c919de18fa301cf479",
+          "mode": "100644"
+        }
+      }
+    },
+    "mm/page_alloc.c": {
+      "manifest": "resolutions/reviewed.json",
+      "reason": "Preserve vendor strict CMA boundary checks and boot-singlecore state; stable fixes buddy merge max_order and disallows init-only zonelist path in memory hotplug.",
+      "result_blob": "625974c7e23c3fb034809e95d3e2aecdfc9ddd14",
+      "stages": {
+        "1": {
+          "blob": "28240ce475d637c64a1f93b16d2b2a81f061f9f9",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "d6edd58d185ddc02b698c1f3a21bb9971f55c451",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "6bd523d2d79b11363ef0b869e0a4b0ee0b8b9e6c",
+          "mode": "100644"
+        }
+      }
+    },
+    "mm/vmalloc.c": {
+      "manifest": "resolutions/reviewed.json",
+      "reason": "Keep vendor size definitions and add stable overflow helpers used by merged vmalloc checks.",
+      "result_blob": "11d05a43e661562a1cff1631bb51f792a0897490",
+      "stages": {
+        "1": {
+          "blob": "fa598162dbf0d7033c32260eb692bb36a2a2c95f",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "d780ed22c327a65ca443b8567d2725dc95cd0b37",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "5d11aeceb7f852f03053fce054430e0d503e5516",
+          "mode": "100644"
+        }
+      }
+    },
+    "net/core/netpoll.c": {
+      "manifest": "resolutions/reviewed.json",
+      "reason": "Stable fixes empty interface name like vendor, hoists net namespace used by new DSA iteration; no nested shadow or unmatched brace.",
+      "result_blob": "0fa6269c3f20d99a393ee5fda2318fe31949be90",
+      "stages": {
+        "1": {
+          "blob": "457f882b0f7bad4ecddfa449576ad46424a7ef21",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "9b2d61120c0d7e851d66565d57acb1a7e38f433d",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "0fa6269c3f20d99a393ee5fda2318fe31949be90",
+          "mode": "100644"
+        }
+      }
+    },
+    "net/ipv4/route.c": {
+      "manifest": "resolutions/reviewed.json",
+      "reason": "Retain vendor zero-init fib_result and UID-routing changes; stable old_mtu snapshot prevents an increase and handles minimum PMTU consistently.",
+      "result_blob": "ef5d269f466c95b5a4324145e1af05fecb2ae021",
+      "stages": {
+        "1": {
+          "blob": "890141d32ab97b95cb3450ceae64f2a386afaa93",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "11e3905ff96c2343dff18c7040028620ebe7f5e7",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "624bdd74583b6064385d5ee397798f4a411f7020",
+          "mode": "100644"
+        }
+      }
+    },
+    "net/ipv4/tcp_output.c": {
+      "manifest": "resolutions/reviewed.json",
+      "reason": "Vendor already had TCP retransmit fragmentation memory cap; stable refines same guard for send buffer overshoot and queue edges, preserving NET_INC_STATS and all vendor Tegra qdisc/window changes outside conflict.",
+      "result_blob": "7e68d5988551aa4673eb4294045a0b131d8eae3b",
+      "stages": {
+        "1": {
+          "blob": "bd68f073570b193bd0b63c134f4a8432a1d4fa5b",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "598671821963ba5e845f2f57cf9c0efdc1a0a53b",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "1acf67f0d3cf7ae42129fa625d34ff015a4e041a",
+          "mode": "100644"
+        }
+      }
+    },
+    "net/ipv6/ip6_tunnel.c": {
+      "manifest": "resolutions/reviewed.json",
+      "reason": "Retain vendor flow UID for both IPv4-in-IPv6 and IPv6-in-IPv6; relocate ECN encapsulation ahead of offload handling per stable to avoid using stale inner headers.",
+      "result_blob": "51801c97ffe5487eb73d4d840ef8237cdbc5108b",
+      "stages": {
+        "1": {
+          "blob": "9c5afa5153ce74f79b1752a6a5e8aba332b81903",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "778b20b1c24a261cd820616ed4d6e3b0ab661c86",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "322171a344c0959ea5efc1653aaa32d5a18dc81d",
+          "mode": "100644"
+        }
+      }
+    },
+    "net/netfilter/xt_bpf.c": {
+      "manifest": "resolutions/reviewed.json",
+      "reason": "Vendor refactored bytecode checker already validates length before creating the program; stable's identical maximum guard applies via len argument to both revisions, so preserve FD/path modes.",
+      "result_blob": "a8df0a9d68e65af3da5cde4138c4c6bc282e234e",
+      "stages": {
+        "1": {
+          "blob": "dffee9d47ec4b3333271ac0dd54a306cf9943e3b",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "a8df0a9d68e65af3da5cde4138c4c6bc282e234e",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "7b993f25aab9264619da6699c7dc4be72479e654",
+          "mode": "100644"
+        }
+      }
+    },
+    "sound/pci/hda/hda_tegra.c": {
+      "manifest": "batch11/new-entries.json",
+      "reason": "Vendor moved this HDA driver into pinned NVIDIA external source at a4cc2118. Preserve deletion; external runtime suspend already synchronizes IRQ and a separately hash-locked external overlay restores stable early negative IRQ handling.",
+      "result_blob": null,
+      "stages": {
+        "1": {
+          "blob": "0621920f7617f91900591c46970f6cbd03216771",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "b567c4bdae000e8a59025da23ec8abe491389c31",
+          "mode": "100644"
+        }
+      }
+    },
+    "sound/soc/codecs/rt5640.c": {
+      "manifest": "resolutions/reviewed.json",
+      "reason": "Vendor already uses corrected stable DAC/ADC dB minmax scales; retain Switch-specific speaker/headphone/mic limits and matching control configurations.",
+      "result_blob": "b118264ff0c23f765f04323f55a7f1d44ec6a738",
+      "stages": {
+        "1": {
+          "blob": "3cc1135fc2cd1cba29a5c39b5060b3899abe90df",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "b118264ff0c23f765f04323f55a7f1d44ec6a738",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "81fbbcaf8121c70bbf0b85a7458ab94fa232fc0a",
+          "mode": "100644"
+        }
+      }
+    },
+    "sound/usb/mixer_quirks.c": {
+      "manifest": "resolutions/reviewed.json",
+      "reason": "Vendor unsigned long shift avoids same signed-shift UB as stable unsigned int for u8 control values; retain existing fixes.",
+      "result_blob": "1381a3b269f6b67890602c5677d208f1fd14dae2",
+      "stages": {
+        "1": {
+          "blob": "5d2fc5f58bfe584d8f23949d8aa6675e54b15c1a",
+          "mode": "100644"
+        },
+        "2": {
+          "blob": "e58bd3f3b12609f1910def4a99a33e83c9336dc6",
+          "mode": "100644"
+        },
+        "3": {
+          "blob": "c94068874ea843618c1fbbde395197cc0b9d1551",
+          "mode": "100644"
+        }
+      }
+    }
+  },
+  "source_commits": {
+    "base": "e186413178a3d6a4d5c92ef5bced2e0b589a4649",
+    "target": "87a72e81764d2fc5411706c551462d61cdb97660",
+    "vendor": "b325e381f9e29b41e80256b5a3e45773ddd6fb77"
+  }
+}

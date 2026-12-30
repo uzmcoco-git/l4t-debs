@@ -1,0 +1,8 @@
+nvidia https://github.com/theofficialgman/switch-l4t-kernel-nvidia.git c1d95b19f28ef492d892eb48762d4cecb9e6fb93
+nvgpu https://gitlab.com/switchroot/kernel/l4t-kernel-nvgpu.git 1ae0167d360287ca78f5a2572f0de42594140312
+nvgpu-r36 https://github.com/theofficialgman/linux-nvgpu.git 1766fc7dfd83ac6aeab2679a0b37aae8187fb054
+hardware/nvidia/platform/t210/nx https://github.com/theofficialgman/switch-l4t-platform-t210-nx.git c4edd7d1a6a48f8777ea191e8833f59542d4d434
+hardware/nvidia/soc/t210 https://gitlab.com/switchroot/kernel/l4t-soc-t210.git 0d7816046cb06b637a3b70381a5e4994fd897c35
+hardware/nvidia/soc/tegra https://gitlab.com/switchroot/kernel/l4t-soc-tegra.git d2692b96d3a89e26d3bad94eb7e6bc4caccbdbdb
+hardware/nvidia/platform/tegra/common https://gitlab.com/switchroot/kernel/l4t-platform-tegra-common.git 1677f40a0b1bfa7c7273143b0f4944de28b73444
+hardware/nvidia/platform/t210/common https://gitlab.com/switchroot/kernel/l4t-platform-t210-common.git 846ce66ee941b49ff32bc721e4c8cc99eea2e979

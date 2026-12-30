@@ -1,0 +1,266 @@
+[
+  {
+    "path": "arch/mips/include/uapi/asm/Kbuild",
+    "stages": "100644 f2cf4146114679253195769bab10b859f41026d6 1\tarch/mips/include/uapi/asm/Kbuild\n100644 a0266feba9e6d996d5469ed18fd23df081a2ab38 2\tarch/mips/include/uapi/asm/Kbuild\n100644 6298280cb2fe0aa0b6e91fbbc2e873f76a14e848 3\tarch/mips/include/uapi/asm/Kbuild\n",
+    "after": "100644 a0266feba9e6d996d5469ed18fd23df081a2ab38 0\tarch/mips/include/uapi/asm/Kbuild\n",
+    "reason": "Vendor headersinst auto-enumerates headers and subdirs; upstream manual additions redundant; removed msr-index.h is absent on disk."
+  },
+  {
+    "path": "arch/powerpc/include/uapi/asm/Kbuild",
+    "stages": "100644 dab3717e3ea09db41c4db172aa675f27059843fc 1\tarch/powerpc/include/uapi/asm/Kbuild\n100644 b15bf6bc0e94f46f035e8781ffa921060341fe91 2\tarch/powerpc/include/uapi/asm/Kbuild\n100644 95cff4782218021dbb0ae2829cc83a9eec1e7a7c 3\tarch/powerpc/include/uapi/asm/Kbuild\n",
+    "after": "100644 b15bf6bc0e94f46f035e8781ffa921060341fe91 0\tarch/powerpc/include/uapi/asm/Kbuild\n",
+    "reason": "Vendor headersinst auto-enumerates headers and subdirs; upstream manual additions redundant; removed msr-index.h is absent on disk."
+  },
+  {
+    "path": "arch/x86/include/uapi/asm/Kbuild",
+    "stages": "100644 3dec769cadf756a48a2f703a75298fb8f5a2cd05 1\tarch/x86/include/uapi/asm/Kbuild\n100644 da1489cb64dce5fcec622f2869cd26d2b58d00ac 2\tarch/x86/include/uapi/asm/Kbuild\n100644 1c532b3f18ea84da0ce4843a66be7215a5ed0a55 3\tarch/x86/include/uapi/asm/Kbuild\n",
+    "after": "100644 da1489cb64dce5fcec622f2869cd26d2b58d00ac 0\tarch/x86/include/uapi/asm/Kbuild\n",
+    "reason": "Vendor headersinst auto-enumerates headers and subdirs; upstream manual additions redundant; removed msr-index.h is absent on disk."
+  },
+  {
+    "path": "include/uapi/linux/Kbuild",
+    "stages": "100644 cd2be1c8e9fb6cfac94b6dc9e734274a7c1f9932 1\tinclude/uapi/linux/Kbuild\n100644 aed4bfc1bc3623fcc28e6fb566b6c675bcf514a3 2\tinclude/uapi/linux/Kbuild\n100644 39bf68b36332eb8ac11dac51786906be2ee9b5b5 3\tinclude/uapi/linux/Kbuild\n",
+    "after": "100644 aed4bfc1bc3623fcc28e6fb566b6c675bcf514a3 0\tinclude/uapi/linux/Kbuild\n",
+    "reason": "Vendor headersinst auto-enumerates headers and subdirs; upstream manual additions redundant; removed msr-index.h is absent on disk."
+  },
+  {
+    "path": "include/uapi/drm/Kbuild",
+    "stages": "100644 9355dd8eff3ba39401dfe37e7fbf7737f0397f11 1\tinclude/uapi/drm/Kbuild\n100644 489b093580dd04b50ebf5c86b32f056a207e503f 3\tinclude/uapi/drm/Kbuild\n",
+    "after": null,
+    "reason": "No Kbuild needed: vendor headersinst automatically enumerates all three upstream-added DRM headers."
+  },
+  {
+    "path": "include/uapi/linux/btrfs_tree.h",
+    "stages": "100644 c794c9af6c0fd1c80546dc9f685a330f1a4a3c46 1\tinclude/uapi/linux/btrfs_tree.h\n100644 eaebc24cc1c401ea3e3f1ccd2dbc13a9f67ca89d 2\tinclude/uapi/linux/btrfs_tree.h\n100644 2abf660e9f65c429eccc3a2320fa20a95783c812 3\tinclude/uapi/linux/btrfs_tree.h\n",
+    "after": "100644 17fe57e2f2bd0a1a97a4006a3b48eace4a88ab8f 0\tinclude/uapi/linux/btrfs_tree.h\n",
+    "reason": "Vendor includes types.h already and needs added btrfs.h API."
+  },
+  {
+    "path": "arch/x86/entry/vdso/Makefile",
+    "stages": "100644 d5409660f5de6f7dcef0066e8cf6be93c2ad59d7 1\tarch/x86/entry/vdso/Makefile\n100644 51a858ea9158a737d2d45ffe6fc5b41b0dd654c8 2\tarch/x86/entry/vdso/Makefile\n100644 0d3ebdfa07396aa662901ab5ee8519bac08bef29 3\tarch/x86/entry/vdso/Makefile\n",
+    "after": "100644 0d3ebdfa07396aa662901ab5ee8519bac08bef29 0\tarch/x86/entry/vdso/Makefile\n",
+    "reason": "Use upstream ld options matching merged raw linker invocation, not GCC driver flags."
+  },
+  {
+    "path": "include/linux/extcon/extcon-adc-jack.h",
+    "stages": "100644 a0e03b13b449dbaa721abae03977470e571afc39 1\tinclude/linux/extcon/extcon-adc-jack.h\n100644 359c06457482f869b776c7341cf7a88e38051afe 2\tinclude/linux/extcon/extcon-adc-jack.h\n100644 2aa32075bca15bc29302d02836057ebc0880512d 3\tinclude/linux/extcon/extcon-adc-jack.h\n",
+    "after": "100644 359c06457482f869b776c7341cf7a88e38051afe 0\tinclude/linux/extcon/extcon-adc-jack.h\n",
+    "reason": "Vendor DT parser populates pdata->cable_names via nonconst of_property_read_u32_array; preserve mutable pointer."
+  },
+  {
+    "path": "drivers/media/platform/vivid/vivid-kthread-cap.c",
+    "stages": "100644 6ca71aabb57664182e4d80926bdf18a6778e7f11 1\tdrivers/media/platform/vivid/vivid-kthread-cap.c\n100644 ac61c09c8f5b615f8748b413ae149f6f863fcd5f 2\tdrivers/media/platform/vivid/vivid-kthread-cap.c\n100644 2ca9c928ed2f201095e7fd2e7fd00ac3d95af0c1 3\tdrivers/media/platform/vivid/vivid-kthread-cap.c\n",
+    "after": "100644 30236b9f8542caeb82d27740525696a78725f345 0\tdrivers/media/platform/vivid/vivid-kthread-cap.c\n",
+    "reason": "Retain vendor active state; upstream removes final mutex_lock paired with now-removed mutex_unlock, worker uses mutex_trylock."
+  },
+  {
+    "path": "drivers/media/platform/vivid/vivid-kthread-out.c",
+    "stages": "100644 98eed5889bc17e96243a23b4e215460ff89169af 1\tdrivers/media/platform/vivid/vivid-kthread-out.c\n100644 1e678b0ada3d18b216030007137907098c998432 2\tdrivers/media/platform/vivid/vivid-kthread-out.c\n100644 ed5d8fb854b46459630554bbc88237cfb5a313bd 3\tdrivers/media/platform/vivid/vivid-kthread-out.c\n",
+    "after": "100644 af2beef6c970161fcb93ba70f2373d6e4dd25460 0\tdrivers/media/platform/vivid/vivid-kthread-out.c\n",
+    "reason": "Retain vendor active state; upstream removes final mutex_lock paired with now-removed mutex_unlock, worker uses mutex_trylock."
+  },
+  {
+    "path": "fs/crypto/fname.c",
+    "stages": "100644 e14bb7b67e9c2276b1ac032f8f7cc6d82153c979 1\tfs/crypto/fname.c\n100644 b18fa323d1d9131fdb94661a078e8bf1b494470d 2\tfs/crypto/fname.c\n100644 5136ea195934743bec7f8a3917b4a440ee6f0108 3\tfs/crypto/fname.c\n",
+    "after": "100644 aabf8d23b50814c48204c45141a5b9248b6a6983 0\tfs/crypto/fname.c\n",
+    "reason": "Preserve vendor digest API and apply upstream hash correction using unconditional hash and minor_hash assignment."
+  },
+  {
+    "path": "Makefile",
+    "stages": "100644 a9aed232623361a7dcf8bb9dd08e4391bd30680f 1\tMakefile\n100644 df64ce6071e79829826f5c24173795b3fc67db28 2\tMakefile\n100644 7d01532022177f228e4e855a87000c646d79c1e9 3\tMakefile\n",
+    "after": "100644 896ec6c84fccb2d0cb40d7883b581e2413809315 0\tMakefile\n",
+    "reason": "Stable relocated clang flags earlier; preserve CLANG_TRIPLE custom target at new site and use stable toolchain flags."
+  },
+  {
+    "path": "arch/arm64/include/asm/mmu.h",
+    "stages": "100644 6ac34c75f4e136a831cfc5d8b9db0281e12355a7 1\tarch/arm64/include/asm/mmu.h\n100644 62011d1e6279ddd9c16d73c06c079ae2bc56680a 2\tarch/arm64/include/asm/mmu.h\n100644 c944253b3a4b639aab3163828885eb669e71bd1e 3\tarch/arm64/include/asm/mmu.h\n",
+    "after": "100644 58d39c8609f2fcac1356e412123d024ea071a23c 0\tarch/arm64/include/asm/mmu.h\n",
+    "reason": "Use stable FDT API matching merged implementation and callers; retain vendor memory hotplug declarations."
+  },
+  {
+    "path": "arch/arm64/include/asm/pgtable.h",
+    "stages": "100644 3a30a3994e4a259b93f2ccf3c5c33e63d435f8e2 1\tarch/arm64/include/asm/pgtable.h\n100644 5a4adf58fdde9f734270af6ac5fa3686ec636970 2\tarch/arm64/include/asm/pgtable.h\n100644 60e92da7bf37b7447a748f0cd31979c71df64044 3\tarch/arm64/include/asm/pgtable.h\n",
+    "after": "100644 c8ce3cb43afd9dd9eefb4e734b610ab82e450a9d 0\tarch/arm64/include/asm/pgtable.h\n",
+    "reason": "Retain vendor pmd_page_vaddr and add stable pte_unmap inline."
+  },
+  {
+    "path": "arch/arm64/kernel/bpi.S",
+    "stages": "100644 dc4eb154e33b58edc7ac6fec4b1c6391d2500194 1\tarch/arm64/kernel/bpi.S\n100644 55c81d3a5f514c75607febfd1159fe874f6b5c54 2\tarch/arm64/kernel/bpi.S\n100644 d3fd8bf42d868c8ebf0eda59a02093aec089fb07 3\tarch/arm64/kernel/bpi.S\n",
+    "after": "100644 f0934a30c3de53ef1229ea104fa2b6a4e45d9853 0\tarch/arm64/kernel/bpi.S\n",
+    "reason": "Keep Tegra workaround nop and include distinct stable BHB mitigation vectors."
+  },
+  {
+    "path": "arch/arm64/kernel/cpufeature.c",
+    "stages": "100644 a3ab7dfad50a7c368ee7c30b157bccf7197b76a9 1\tarch/arm64/kernel/cpufeature.c\n100644 256dc5b5cd4addea4c181ad6188fb4723d59ee04 2\tarch/arm64/kernel/cpufeature.c\n100644 0f62adbe1b075b9f09a0003e76e53dd8fbd3f4e2 3\tarch/arm64/kernel/cpufeature.c\n",
+    "after": "100644 2523d6909574279fa5b4a5fdfb41157002b830db 0\tarch/arm64/kernel/cpufeature.c\n",
+    "reason": "Retain vendor mm.h include; adopt stable cpu_enable void callback and keep __nocfi for physical remap call."
+  },
+  {
+    "path": "arch/arm64/kernel/entry.S",
+    "stages": "100644 ca978d7d98eb49e5d1ecdbf769b36311ed38586e 1\tarch/arm64/kernel/entry.S\n100644 65032400eb016a2e4418736abc44111ef46d5ed3 2\tarch/arm64/kernel/entry.S\n100644 4551c0f35fc44c95051cbf2a69d5d8d48ac471e7 3\tarch/arm64/kernel/entry.S\n",
+    "after": "100644 20bfcdbc29d8df7b7a4c2771b940cf4ae61ee36c 0\tarch/arm64/kernel/entry.S\n",
+    "reason": "New upstream KPTI/BHB vector implementation uses tramp_data_read_var and vector_start rather than older MSM-specific conditional (not Tegra). Keep unconditional isb before loading vector."
+  },
+  {
+    "path": "drivers/clk/tegra/clk-tegra-periph.c",
+    "stages": "100644 4ce4e7fb1124d0aa38323454af5a782edffae42c 1\tdrivers/clk/tegra/clk-tegra-periph.c\n100644 e96c0327370fb9f223e0de6e708bfbec6049519f 2\tdrivers/clk/tegra/clk-tegra-periph.c\n100644 bf88f90e6c43833f8e4b3872f6a3e8f2da7068d6 3\tdrivers/clk/tegra/clk-tegra-periph.c\n",
+    "after": "100644 3966badcf37d55d1f4e2aa43d3cd134ec313af64 0\tdrivers/clk/tegra/clk-tegra-periph.c\n",
+    "reason": "TEGRA210 hardware clock table at clk-tegra210.c:2602 marks se_8 present, not se_10; retain mapping to actual Tegra X1 supported clock."
+  },
+  {
+    "path": "drivers/devfreq/devfreq.c",
+    "stages": "100644 db70cee71caa167706b78d0d65979bf945e33bfd 1\tdrivers/devfreq/devfreq.c\n100644 66266a92fcc757860718c782474b2f172cce2403 2\tdrivers/devfreq/devfreq.c\n100644 1ba9d02381e8333b70c656a6359f4bf20f37a3fc 3\tdrivers/devfreq/devfreq.c\n",
+    "after": "100644 530a748debe5967d7b8b173eac805c907a437dba 0\tdrivers/devfreq/devfreq.c\n",
+    "reason": "Apply lock assertions and unlock before error return; retain vendor suspended check, frequency rounding and bounded formatting."
+  },
+  {
+    "path": "drivers/media/v4l2-core/v4l2-ioctl.c",
+    "stages": "100644 4510e8a3724408a4110b2d2dbb42db5df86f0598 1\tdrivers/media/v4l2-core/v4l2-ioctl.c\n100644 0c559476b8e559f50572cc19e7730de50e5eece3 2\tdrivers/media/v4l2-core/v4l2-ioctl.c\n100644 2cdd6d84e51962eb85d40729932e49e5373da2aa 3\tdrivers/media/v4l2-core/v4l2-ioctl.c\n",
+    "after": "100644 2a3a9f7297b3f0cf2f299d4066f5643fbff091fe 0\tdrivers/media/v4l2-core/v4l2-ioctl.c\n",
+    "reason": "Use correct separate stable array_buf allocation in vendor USER_DS compatibility helpers, preserve restore of old_fs."
+  },
+  {
+    "path": "drivers/net/usb/r8152.c",
+    "stages": "100644 02e29562d254e5981cc9b960693c9cce8e0259f7 1\tdrivers/net/usb/r8152.c\n100644 6c1ac6f34c0c746066f5bbf950769b5318042acf 2\tdrivers/net/usb/r8152.c\n100644 a354695a22a9307e7fcb186161ddede46cf3c57f 3\tdrivers/net/usb/r8152.c\n",
+    "after": "100644 60ff70e56d7baf1e18f4f1b444a00b0d8b154726 0\tdrivers/net/usb/r8152.c\n",
+    "reason": "Apply unplug cancellation to vendor shared PHY polling function, preserving all callers."
+  },
+  {
+    "path": "drivers/nfc/st21nfca/se.c",
+    "stages": "100644 3a98563d4a121ddc99223ca367ee44a51f8fd92b 1\tdrivers/nfc/st21nfca/se.c\n100644 6e84e120150ddad98f77f3af3a42b194e13bf37f 2\tdrivers/nfc/st21nfca/se.c\n100644 21ab3e678cf36084f68e4a70ccee75cbd8df9ac1 3\tdrivers/nfc/st21nfca/se.c\n",
+    "after": "100644 18cea14f248e99a844fc274ed0229ac68e704339 0\tdrivers/nfc/st21nfca/se.c\n",
+    "reason": "Vendor checks minimum TLV header lengths and payload bound; allocate fixed struct plus available parameter payload (not skb minus arbitrary 2) to prevent short AID buffer overrun and preserve free-on-error."
+  },
+  {
+    "path": "include/linux/bpf.h",
+    "stages": "100644 7995940d41877e3f718635914d89dbcce672c374 1\tinclude/linux/bpf.h\n100644 cd6aaf08324d0ab9c68f79493b42c4a96c01dd9a 2\tinclude/linux/bpf.h\n100644 7a1e6d3d0fd9d5cebe5b1c1ac65c7e9b3d09ae01 3\tinclude/linux/bpf.h\n",
+    "after": "100644 bb1d75fcda0edf115f7365cda132efdd9e7427a4 0\tinclude/linux/bpf.h\n",
+    "reason": "Vendor bpf path helpers and independent stable unprivileged-ebpf/charge stubs coexist."
+  },
+  {
+    "path": "kernel/bpf/hashtab.c",
+    "stages": "100644 a36a532c056df4bbc86061c2f77208e5b18bba45 1\tkernel/bpf/hashtab.c\n100644 9c86d5d180bb9a3f4a0b4202e1341473d1844633 2\tkernel/bpf/hashtab.c\n100644 1253261fdb3ba936a70daf85760642b5ab7f5619 3\tkernel/bpf/hashtab.c\n",
+    "after": "100644 998f7466e69dabc698ba565c695f22ccf21e01f9 0\tkernel/bpf/hashtab.c\n",
+    "reason": "Keep vendor HTAB_CREATE_FLAG_MASK and upstream compile-time checks for overlapping freelist/hash fields, confirmed struct union matches."
+  },
+  {
+    "path": "sound/pci/hda/patch_hdmi.c",
+    "stages": "100644 76ae627e3f930b1e23518ac534ce0c28834954f2 1\tsound/pci/hda/patch_hdmi.c\n100644 fb60538f9b00fd9572ed49b35cd1a5e37dbf1796 2\tsound/pci/hda/patch_hdmi.c\n100644 d149cb00282cd21d10151526388645abb2c83de6 3\tsound/pci/hda/patch_hdmi.c\n",
+    "after": "100644 c282cd2a3ff3d3c737dc7de3172e0c121e98f7b3 0\tsound/pci/hda/patch_hdmi.c\n",
+    "reason": "Preserve Tegra HDMI mute and custom ELD controls, use upstream unlock failure path and reset ELD validity; retain one shared suspend helper."
+  },
+  {
+    "path": "arch/arm64/include/asm/futex.h",
+    "stages": "100644 2a5090fb9113f5d876f6bc0fe8f20504ba803f48 1\tarch/arm64/include/asm/futex.h\n100644 a891bb6bb3d485fc4014f61fefa76db57f468290 2\tarch/arm64/include/asm/futex.h\n100644 bdf5ec2b8356527f26179a3b298d2976d3e7a4d1 3\tarch/arm64/include/asm/futex.h\n",
+    "after": "100644 f68ae914e2d4e02ea3f52550d217e645302100d3 0\tarch/arm64/include/asm/futex.h\n",
+    "reason": "Stable bounded retries and exception labels/operands; preserve vendor uaccess_enable/disable rather than PAN alternatives."
+  },
+  {
+    "path": "arch/arm64/kernel/traps.c",
+    "stages": "100644 5963be2e05f0d0cc5b70a9eaf346e848edc81b65 1\tarch/arm64/kernel/traps.c\n100644 b4272908676ef948f4b723eb9d8e19c122d303be 2\tarch/arm64/kernel/traps.c\n100644 adf18b9a2c03354c898aeef655889cf87b6cd1b5 3\tarch/arm64/kernel/traps.c\n",
+    "after": "100644 53af5e443000e495bfb04290e2670c2b9adc06ec 0\tarch/arm64/kernel/traps.c\n",
+    "reason": "Use upstream irqsave spinlock pairing; acquire before oops_enter and restore after panic checks."
+  },
+  {
+    "path": "arch/arm64/mm/fault.c",
+    "stages": "100644 ad49ae8f3967b442ee8d1be292cc34f93f1e3665 1\tarch/arm64/mm/fault.c\n100644 c14f67ef3d8eb1d723659e775997a3a2faa65434 2\tarch/arm64/mm/fault.c\n100644 a0c3efbc3717eacb4a165c62ef3990bfc23326bc 3\tarch/arm64/mm/fault.c\n",
+    "after": "100644 69f45d7b06cbb6dd425927de6fee7e3bfe8d2c96 0\tarch/arm64/mm/fault.c\n",
+    "reason": "Retain vendor diagnostic messages and trace exit; new stable no-mm argument API and no user-fault page table dump."
+  },
+  {
+    "path": "arch/arm64/mm/mmu.c",
+    "stages": "100644 0a56898f8410c9b9b7b0e48604f31d69d9aab8d2 1\tarch/arm64/mm/mmu.c\n100644 610b545bfd803468f95971ad4cc0c7666d612756 2\tarch/arm64/mm/mmu.c\n100644 784ea7c8d99667e2778e66287c11f8d5e6e282d9 3\tarch/arm64/mm/mmu.c\n",
+    "after": "100644 ecddc662d598a86772bdcc41eed197ee56c46164 0\tarch/arm64/mm/mmu.c\n",
+    "reason": "Keep vendor CMA/MM headers and split-PMD helper; stable attribute safety helper and pud_populate(lm_alias) matching pgalloc API. Drop duplicate headers already moved by stable."
+  },
+  {
+    "path": "arch/arm64/mm/proc.S",
+    "stages": "100644 18d96d349a8b442da1af4a3130ea6efa41723dbb 1\tarch/arm64/mm/proc.S\n100644 b5f5e98f2c41e86ff052549875047988c49b16d3 2\tarch/arm64/mm/proc.S\n100644 266211a0ecd6df5957e6c52bbe90a1968afc7df3 3\tarch/arm64/mm/proc.S\n",
+    "after": "100644 ecc40f84eb6f4c5a24a9ecfa402d09b64ad187b0 0\tarch/arm64/mm/proc.S\n",
+    "reason": "Stable saves OSDLR; vendor retains TPIDR_EL1 and SP_EL0. Save all 12 registers in exact paired offsets as auto-merged resume and NR_CTX_REGS=12."
+  },
+  {
+    "path": "fs/crypto/policy.c",
+    "stages": "100644 c160d2d0e18d7762e99a51e0e2e3a4ff4a14019c 1\tfs/crypto/policy.c\n100644 2f2c53f2e1366d3dd1793094f7ffa59634041add 2\tfs/crypto/policy.c\n100644 2bf6e0a2a57ca137490c2ada96efe18f535875f3 3\tfs/crypto/policy.c\n",
+    "after": "100644 8c137060de082fa0f2efccc46e3c589939f04bc2 0\tfs/crypto/policy.c\n",
+    "reason": "Vendor backported policy context and identical policy acceptance; add stable dead directory guard; empty_dir op is mandatory in vendor API."
+  },
+  {
+    "path": "fs/ext4/ext4.h",
+    "stages": "100644 567a6c7af677c6eb2b4b93932f33cea5869fe698 1\tfs/ext4/ext4.h\n100644 5f3d2e2bdbdf754d8a260c367098d2b755b62ce0 2\tfs/ext4/ext4.h\n100644 75372afe2525670584e0b82e118d94b3ea5193eb 3\tfs/ext4/ext4.h\n",
+    "after": "100644 fad2865d5623bfa1116fbd28bfea3c172d2eb243 0\tfs/ext4/ext4.h\n",
+    "reason": "Stable renamed semaphore matches merged inode/migrate/super callers; vendor uses modern fscrypt headers without legacy key prefix fields/macros."
+  },
+  {
+    "path": "fs/ext4/ioctl.c",
+    "stages": "100644 2880e017cd0a45c7d7a366297be2ad6bdbde00b8 1\tfs/ext4/ioctl.c\n100644 4bc35e6a5cc0b201a9316ae8b50c97e1f5ce0710 2\tfs/ext4/ioctl.c\n100644 ac9f678ac4aed33fb2c634da435c6e15c7854147 3\tfs/ext4/ioctl.c\n",
+    "after": "100644 9a880fcad5a6ece850fedfaef2309c583e0b3b24 0\tfs/ext4/ioctl.c\n",
+    "reason": "Preserve vendor secure erase flags and trim API; add stable NOLOAD safety and keep vendor PWSALT CONFIG guard. Discard granularity rounding removed by upstream to avoid 32-bit truncation."
+  },
+  {
+    "path": "fs/ext4/namei.c",
+    "stages": "100644 3c3757ee11f09be4f8b49a91a74503b84d481eb0 1\tfs/ext4/namei.c\n100644 1c6275363daa7e9fd8f723c973c00caf41b31ab5 2\tfs/ext4/namei.c\n100644 1ed95357eb52d05b61225c07102addef3b929823 3\tfs/ext4/namei.c\n",
+    "after": "100644 7fe7e21824d4ad21efe509ddfeb4bb6b1f9c192f 0\tfs/ext4/namei.c\n",
+    "reason": "Use correct stable search buffer bounds for inline directory as opposed to whole buffer head."
+  },
+  {
+    "path": "include/linux/fscrypto.h",
+    "stages": "100644 f6dfc2950f764c94e1eb96b71c8d772fe33854fe 1\tinclude/linux/fscrypto.h\n100644 3b1f17dbf92d92b9d47a91eb9e0cff0b89c6aa9f 3\tinclude/linux/fscrypto.h\n",
+    "after": null,
+    "reason": "Vendor split fscrypto obsolete header into fscrypt headers, both stable ioctl APIs already present."
+  },
+  {
+    "path": "mm/gup.c",
+    "stages": "100644 d71da7216c6e184926448e0a1c8b768e70b5189e 1\tmm/gup.c\n100644 170ad31f3833f6911a654d05a677b5c8aaad7664 2\tmm/gup.c\n100644 0b80bf3878dcf5c3e4b35b8177d8b0ca75f6dfed 3\tmm/gup.c\n",
+    "after": "100644 4cdddddc2564e2893acc19e0cce181c984fa4cd3 0\tmm/gup.c\n",
+    "reason": "Preserve vendor CMA replacement path, apply stable try_get_page safeguard to regular FOLL_GET branch."
+  },
+  {
+    "path": "security/selinux/hooks.c",
+    "stages": "100644 8ded80867b922cf704132e10060f1a021f464eb6 1\tsecurity/selinux/hooks.c\n100644 70b8ac1893e44a1fe10e4e6b62554f2a46e8fa22 2\tsecurity/selinux/hooks.c\n100644 ac2381eec27fad50742c480594ec962c9e5501c6 3\tsecurity/selinux/hooks.c\n",
+    "after": "100644 56af794669e0af85d09dcc01ae0956511265b1f7 0\tsecurity/selinux/hooks.c\n",
+    "reason": "Stable explicit labeling restrictions match SECURITY_FS_USE_MAX=7 and available genfs special helper."
+  },
+  {
+    "path": "arch/arm64/include/asm/arch_gicv3.h",
+    "stages": "100644 f8ae6d6e4767e070c26574cd961cac01e2761b71 1\tarch/arm64/include/asm/arch_gicv3.h\n100644 fecf7bf863f012450621a5b7775285ba63c2f04c 2\tarch/arm64/include/asm/arch_gicv3.h\n100644 85a15b38b6d8c88e792a541d703b0b6b750cfbd9 3\tarch/arm64/include/asm/arch_gicv3.h\n",
+    "after": "100644 4732f477fdc40b8312d0f744988e9b0b31be5742 0\tarch/arm64/include/asm/arch_gicv3.h\n",
+    "reason": "Confirmed previously reviewed GIC result equals stable newer read/write_sysreg_s API plus exactly the two vendor PMR/SGI memory barriers, checked against both original stage 2 and 3."
+  },
+  {
+    "path": "drivers/mmc/core/core.c",
+    "stages": "100644 cff5829790c9e4f2b795d8ea712bdce6e1bbb558 1\tdrivers/mmc/core/core.c\n100644 0d1b77a327824a330b2f3a65f74e6ec1981e0a88 2\tdrivers/mmc/core/core.c\n100644 0dbb8f1824aa299ecb5393592bb5e865eccaafed 3\tdrivers/mmc/core/core.c\n",
+    "after": "100644 2e39c1f9b12f95dc05616bc8ede1fe485e2850c8 0\tdrivers/mmc/core/core.c\n",
+    "reason": "Close new stable successful tuning branch before vendor clock-gate cleanup. Vendor flush-cache is already implemented as host bus op in mmc.c with 30s, so no duplicate incompatible card-signature."
+  },
+  {
+    "path": "drivers/mmc/core/mmc.c",
+    "stages": "100644 0c6de9f12ee8903a6fb6544507fcbf32cd522a9b 1\tdrivers/mmc/core/mmc.c\n100644 621a53901d7f394c4e7be6fa5bac793425eee660 2\tdrivers/mmc/core/mmc.c\n100644 e76455024d8b3f4db1e3010e35b669ddc1da9f6d 3\tdrivers/mmc/core/mmc.c\n",
+    "after": "100644 25ee6f4d3667f0159a233ac2ae7576ab6501447c 0\tdrivers/mmc/core/mmc.c\n",
+    "reason": "Keep existing vendor forward declarations, 30s flush and 1600ms cache enable timeout; implement stable removal of broken-HPI cache enable restriction (HPI only applies to cache interruption, not enable)."
+  },
+  {
+    "path": "drivers/mmc/core/mmc_ops.c",
+    "stages": "100644 ad6e9798e9491f32ef6b7b9957c9853d2a251a0f 1\tdrivers/mmc/core/mmc_ops.c\n100644 48e17ac5e9fe422d3b8beb3b8f156be93b2c9a66 2\tdrivers/mmc/core/mmc_ops.c\n100644 3d8907fc2a52047caa2c6cef9874db13dd660d03 3\tdrivers/mmc/core/mmc_ops.c\n",
+    "after": "100644 e3d761b3d59745ef7bc869110c0f93a6421c745b 0\tdrivers/mmc/core/mmc_ops.c\n",
+    "reason": "Apply stable CMD6 generic timeout at command setup; preserve busy-signal/SPI/no-status semantics, adapt to merged MMC_BUSY_CMD6 enum helper and explicitly check final status when requested."
+  },
+  {
+    "path": "drivers/mmc/host/sdhci.c",
+    "stages": "100644 6bf58d27b6fc0d28151496fb813995470971ae25 1\tdrivers/mmc/host/sdhci.c\n100644 987488351489589eb2592ec58d30861d0cf3099a 2\tdrivers/mmc/host/sdhci.c\n100644 f3e2aba53ffad081df1e1243ca72f84bc4f26c46 3\tdrivers/mmc/host/sdhci.c\n",
+    "after": "100644 0866609616168e841868adf0471f8e10d94c76df 0\tdrivers/mmc/host/sdhci.c\n",
+    "reason": "Move vendor paired CMD/DAT reset quirk into stable earlier reset path; preserve Tegra deferred clock-off and spinlock drops; add stable turning_on_clk and supported 3.4V case; retain register dump while lowering message verbosity."
+  },
+  {
+    "path": "drivers/usb/core/hub.c",
+    "stages": "100644 7aee55244b4a9f42ca45a0404b68c13004c08582 1\tdrivers/usb/core/hub.c\n100644 f1b0e1a9a7b54975bfd81b284b2d32a12a8d0deb 2\tdrivers/usb/core/hub.c\n100644 37867df5e901a428b94853433dcfa788d55ecf71 3\tdrivers/usb/core/hub.c\n",
+    "after": "100644 0fa5eb476f7bbe17dd50532278e42a688289de2a 0\tdrivers/usb/core/hub.c\n",
+    "reason": "Stable clears connection change only for existing USB device; vendor deferred enumeration for unknown attached device remains in later status handling."
+  },
+  {
+    "path": "drivers/usb/host/xhci-tegra.c",
+    "stages": "100644 97d57a94776ac455ebbcf7c2e3f99d4333c71fd2 1\tdrivers/usb/host/xhci-tegra.c\n100644 970a984e33c75a00fa03676130eeb23e4012557f 2\tdrivers/usb/host/xhci-tegra.c\n100644 040c43097d558b50b3f2c8ef4581f1293844834d 3\tdrivers/usb/host/xhci-tegra.c\n",
+    "after": "100644 89f3032410cc1c44703de6f6c277c6eddf405281 0\tdrivers/usb/host/xhci-tegra.c\n",
+    "reason": "Stable expands existing T210 LFPS disable delay to all Tegra platforms; preserve exact duration and apply new scope."
+  }
+]

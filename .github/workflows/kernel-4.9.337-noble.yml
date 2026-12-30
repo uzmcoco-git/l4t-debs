@@ -1,0 +1,32 @@
+name: Switch Ubuntu kernel 4.9.337 candidate
+on:
+  push:
+    branches:
+      - candidate/kernel-4.9.337-noble
+    paths:
+      - kernel-4.9.337/**
+      - .github/workflows/kernel-4.9.337-noble.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compile:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reproduce reviewed source tree and fetch pinned overlays
+        run: bash kernel-4.9.337/prepare.sh "$RUNNER_TEMP/swr-kernel"
+      - name: Prepare isolated GCC 7.5 cross compiler
+        run: docker build -t swr-kernel-gcc7 kernel-4.9.337
+      - name: Compile AArch64 kernel, DTBs and modules
+        run: |
+          mkdir -p "$RUNNER_TEMP/swr-artifacts"
+          docker run --rm -v "$PWD/kernel-4.9.337:/recipe:ro" -v "$RUNNER_TEMP/swr-kernel:/source" -v "$RUNNER_TEMP/swr-artifacts:/artifacts" swr-kernel-gcc7 bash /recipe/build.sh /source /artifacts
+      - name: Upload test-only kernel artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: switch-ubuntu-kernel-4.9.337-candidate-not-boot-tested
+          path: ${{ runner.temp }}/swr-artifacts/
+          retention-days: 14
+          if-no-files-found: error

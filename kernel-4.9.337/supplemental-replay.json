@@ -1,0 +1,86 @@
+{
+  "drivers/media/v4l2-core/v4l2-fh.c": {
+    "base_blob": "649560eeebd65238c1f42143d9f169f7274fe94c",
+    "mode": "100644",
+    "reason": "Required clean-stage companion to stable V4L2 per-file subscription mutex.",
+    "result_blob": "1fd96d45c2123cbdc8ce82e19da20f38d953d108"
+  },
+  "include/media/v4l2-fh.h": {
+    "base_blob": "e19e6246e21c85dc78fa545b95e0f62b011026bb",
+    "mode": "100644",
+    "reason": "Required clean-stage companion to stable V4L2 per-file subscription mutex.",
+    "result_blob": "b87017d375903a8c76b271f6c8d293ed63713dcd"
+  },
+  "drivers/android/binder_alloc.c": {
+    "base_blob": "559cec3fd0e3b371d556df297515584bc907b140",
+    "mode": "100644",
+    "result_blob": "6261fc5664c59a1078b85c5dce7c19f80862aba7",
+    "reason": "Adapt stable coredump mm validity guard to split vendor allocator, including shrinker write-locked zap path with balanced unlock and mmput_async; preserve LRU behavior and %pK logging."
+  },
+  "include/linux/security.h": {
+    "base_blob": "0c14be58a1e22109fc2d0e035852f441332903a6",
+    "mode": "100644",
+    "result_blob": "4f09f6372c664ad801186466a40321a635174007",
+    "reason": "Declare credential-based secid retrieval for vendor Binder security context consistent with stable pinned opener creds; no-security stub matches task secid fallback."
+  },
+  "include/linux/lsm_hooks.h": {
+    "base_blob": "921124b43b77c7e73b82ea596fea5e0772510f18",
+    "mode": "100644",
+    "result_blob": "5e71eb2fee0fa0f2dad28a10e9273a70d00d7943",
+    "reason": "Add narrowly scoped LSM credential secid hook in the existing task-getsecid family; avoid reading mutable task credentials."
+  },
+  "security/security.c": {
+    "base_blob": "d12d1455294b2c2c200cc819fbc0ba3c842f505f",
+    "mode": "100644",
+    "result_blob": "40627a9f75f1c76dc6ddc96619f9f337d88f48ff",
+    "reason": "Dispatch pinned credential security ID via initialized LSM hook; no current-task substitution."
+  },
+  "security/smack/smack_lsm.c": {
+    "base_blob": "f01b69ead47ec4c70ec6843ae853997372f78b93",
+    "mode": "100644",
+    "result_blob": "8de16229953402e8ec2a1bec943f465eb6f05fd4",
+    "reason": "Implement credential getsecid directly over Smack credential data as existing task getter does through task creds."
+  },
+  "drivers/irqchip/irq-gic-pm.c": {
+    "base_blob": "80361356850c4a6d582e7f05229360099edb214f",
+    "mode": "100644",
+    "result_blob": "ee41ea92ccb3422aaaaa1e464aab3622c3e257e8",
+    "reason": "Build CI 52565372047: the stable newer resume-and-get helper is absent from vendor 4.9 runtime PM API. Equivalent get_sync and put_noidle on error preserves a single reference on success and no usage-count leak on failure, followed by original PM disable/IRQ disposal."
+  },
+  "drivers/misc/cpuload.c": {
+    "base_blob": "1e38b322c28ce819df088abb5348b93d45354142",
+    "mode": "100644",
+    "result_blob": "d19f4250f80a59c7f0fbf0c0c44d5a94519db90c",
+    "reason": "CI 52570368354: stable cpufreq global sysfs kobject uses standard kobj attribute sysfs ops; adapt vendor cpuload attributes and show/store signatures to kobj_attribute, retaining names, permissions, output, and sysfs ABI."
+  },
+  "drivers/net/wireless/broadcom/brcm80211/brcmfmac/firmware.c": {
+    "base_blob": "6675de16e3b984d7f4ba58915821135bdbc87869",
+    "mode": "100644",
+    "result_blob": "bb90bc91b221ab49d998b6a6a8ea00e4392aca6e",
+    "reason": "CI 52570368354: stable revision bounds check landed in vendor int-returning mapping function. Return negative EINVAL instead of pointer NULL (false success)."
+  },
+  "drivers/soc/tegra/fuse/tegra-apbmisc.c": {
+    "base_blob": "a839b826caa9aae07fecb74ccc359a638f5986b6",
+    "mode": "100644",
+    "result_blob": "bb98ab1e3493b57c5acbe35c717e8c4bda88a5cd",
+    "reason": "CI 52570368354: random API declaration moved to linux/random.h. Vendor simulator-only branch passed no sample yet credited 1000 bits; stable CRNG credits immediately and throttles thread context. Mix chip ID without claiming entropy via add_device_randomness; physical paths unchanged."
+  },
+  "drivers/scsi/sd.h": {
+    "base_blob": "4446ed22c0310da48cfb667f7e8fc722bb60eaaf",
+    "mode": "100644",
+    "result_blob": "c8d986368da9e64ce130d8d49b8c63ae7db85140",
+    "reason": "CI 52570368354: restore exact stable 4.9.337 logical_to_bytes helper needed by sd transfer-size validation and queue optimal I/O; reviewed sd bounds validation remains."
+  },
+  "arch/arm64/Kconfig": {
+    "base_blob": "5de39388492f21f36ee8d9853b312bca2f878a32",
+    "mode": "100644",
+    "result_blob": "6d39b50c29770d99d09230973b8d9d606f811467",
+    "reason": "CI 52581052471: duplicate vendor/stable HARDEN config and BHB dependency allowed BHB assembly/callbacks without actual cpu_errata definitions on non-KVM builds. Retain stable HARDEN help once; selecting BHB must select HARDEN because shared full mitigation implementation is guarded by it. No stubs or mitigation disable."
+  },
+  "arch/arm64/kernel/cpu_errata.c": {
+    "base_blob": "1f848ce47bcd1f6863e1c05464dabf77ef81b7a5",
+    "result_blob": "f1144a7ee6a6d5fca43369439c629ad3fe7f8386",
+    "mode": "100644",
+    "reason": "Stable unified ERRATA_MIDR_ALL_VERSIONS capability table API adaptation to four vendor CPU entries; exact 8 changed lines reviewed."
+  }
+}
