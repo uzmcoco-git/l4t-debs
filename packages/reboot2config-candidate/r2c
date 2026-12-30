@@ -1,0 +1,476 @@
+#!/usr/bin/python3 -I
+"""Reboot2Config for Switchroot L4T. No persistent UI settings or SD writes."""
+import contextlib
+import dataclasses
+import fcntl
+import hashlib
+import os
+from pathlib import Path
+import pwd
+import re
+import stat
+import struct
+import subprocess
+import sys
+import tempfile
+import unicodedata
+
+TITLE = {'en': 'Reboot 2 Config', 'tr': 'Yeniden Başlat'}
+WORDS = {
+    'en': {
+        'choose': 'Choose where to restart.',
+        'entry': 'Target', 'source': 'Source', 'launch': 'Launch',
+        'more': 'More Configs', 'system': 'System', 'ums': 'USB storage mode (UMS)',
+        'hekate': 'Hekate menu', 'normal': 'Normal reboot',
+        'back': 'Back', 'exit': 'Exit', 'next': 'Continue', 'cancel': 'Cancel',
+        'confirm': 'Reboot', 'confirm_text': 'Restart to this target?\n\n{}\n\nSave your open work first.',
+        'ums_text': 'Choose the drive to expose over USB.',
+        'ums_warning': 'The selected storage will be exposed to the USB host. Changes from the host can damage the data. Only continue with a trusted computer.',
+        'error': 'Error', 'failed': 'Could not complete the requested operation safely.',
+        'limited': 'Only the first 15 boot entries per list can be selected safely; use Hekate for the remaining entries.',
+        'sd_problem': 'The boot configuration could not be read safely. Use Hekate to select a boot entry.',
+        'detail': 'Diagnostic detail',
+        'root': 'This utility must be run with administrator permissions.',
+        'version': 'Switchroot L4T 5.0.0 or later is required.',
+        'changed': 'The boot configuration changed. Reopen the menu and select again.',
+        'sd': 'SD card',
+    },
+    'tr': {
+        'choose': 'Yeniden başlatılacak hedefi seçin.',
+        'entry': 'Hedef', 'source': 'Kaynak', 'launch': 'Başlat',
+        'more': 'Diğer Yapılandırmalar', 'system': 'Sistem', 'ums': 'USB depolama modu (UMS)',
+        'hekate': 'Hekate menüsü', 'normal': 'Normal yeniden başlatma',
+        'back': 'Geri', 'exit': 'Çıkış', 'next': 'Devam', 'cancel': 'Vazgeç',
+        'confirm': 'Yeniden başlat', 'confirm_text': 'Bu hedefe yeniden başlatılsın mı?\n\n{}\n\nÖnce açık çalışmalarınızı kaydedin.',
+        'ums_text': 'USB üzerinden erişime açılacak depolamayı seçin.',
+        'ums_warning': 'Seçilen depolama USB üzerinden bilgisayara açılacak. Bilgisayardaki değişiklikler verilere zarar verebilir. Yalnızca güvenilir bir bilgisayarla devam edin.',
+        'error': 'Hata', 'failed': 'İstenen işlem güvenli biçimde tamamlanamadı.',
+        'limited': 'Her listedeki ilk 15 giriş güvenle seçilebilir; kalanlar için Hekate menüsünü kullanın.',
+        'sd_problem': 'Açılış yapılandırması güvenle okunamadı. Açılış girişi seçmek için Hekate menüsünü kullanın.',
+        'detail': 'Tanılama ayrıntısı',
+        'root': 'Bu araç yönetici yetkileriyle çalıştırılmalıdır.',
+        'version': 'Switchroot L4T 5.0.0 veya üstü gereklidir.',
+        'changed': 'Açılış yapılandırması değişti. Menüyü tekrar açıp yeniden seçin.',
+        'sd': 'SD kart',
+    },
+}
+SAFE_ENV = {'PATH': '/usr/sbin:/usr/bin:/sbin:/bin', 'LANG': 'C.UTF-8'}
+FAT_GET_ATTRIBUTES = 0x80047210  # Linux FAT_IOCTL_GET_ATTRIBUTES, uint32.
+MAX_INI = 256 * 1024
+MAX_INDEX = 15  # Mariko RTC autoboot_idx is a 4-bit field.
+
+
+def language(environ, locale_file=Path('/etc/default/locale')):
+    keys = ('LANGUAGE', 'LC_ALL', 'LC_MESSAGES', 'LANG')
+    def pick(values):
+        for key in keys:
+            for value in values.get(key, '').split(':'):
+                val = value.strip().strip('"\'').lower()
+                if val and val not in ('c', 'c.utf-8', 'posix'):
+                    return 'tr' if re.match(r'^tr(?:[_@.\-]|$)', val) else 'en'
+        return None
+    result = pick(environ)
+    if result is not None:
+        return result
+    try:
+        fields = {}
+        for line in locale_file.read_text(encoding='utf-8').splitlines():
+            key, sep, value = line.partition('=')
+            if sep and key in keys:
+                fields[key] = value
+        return pick(fields) or 'en'
+    except OSError:
+        return 'en'
+
+
+@dataclasses.dataclass(frozen=True)
+class Target:
+    label: str
+    action: str
+    param1: int
+    param2: int
+    source: str
+    icon: str = 'system-run'
+
+
+def clean_label(raw):
+    # Data only, never a YAD option or markup. Replace controls including bidi formatting.
+    text = raw.decode('utf-8', errors='replace')
+    return ''.join('�' if unicodedata.category(c) in ('Cc', 'Cf') else c for c in text)
+
+
+def choice_sections(data):
+    # Hekate ini_parse selects lines starting '[' at byte zero, consumes to ']'.
+    # Reject inputs outside the unambiguous subset rather than mis-number entries.
+    if len(data) > MAX_INI or b'\x00' in data:
+        raise ValueError('Unrecognized INI data')
+    for line in data.split(b'\n'):
+        line = line.rstrip(b'\r')
+        if b'\r' in line or len(line) > 510:
+            raise ValueError('Ambiguous INI line')
+        if not line.startswith(b'['):
+            continue
+        end = line.find(b']', 1)
+        if end < 2:
+            raise ValueError('Malformed INI section')
+        yield line[1:end]
+
+
+def parse_config(main, more, words):
+    targets = []
+    limited = False
+    idx, config = 0, False
+    if main is not None:
+        for name in choice_sections(main):
+            if name == b'config' and not config:
+                config = True
+            elif name == b'config':
+                raise ValueError('Duplicate main [config]')
+            elif config:
+                if 1 <= idx <= MAX_INDEX:
+                    targets.append(Target(clean_label(name), 'self', idx, 0, words['launch']))
+                else:
+                    limited = True
+            idx += 1
+        if not config:
+            # Hekate only honors numeric Launch entries after [config].
+            raise ValueError('Missing main [config]')
+    idx = 1
+    for filename, data in more:
+        for name in choice_sections(data):
+            if name == b'config':
+                continue
+            if idx <= MAX_INDEX:
+                targets.append(Target(clean_label(name), 'self', idx, 1, words['more'] + ' · ' + filename))
+            else:
+                limited = True
+            idx += 1
+    return targets, limited
+
+
+def boot_device(cmdline, dev_root=Path('/dev')):
+    found = {}
+    for token in cmdline.split():
+        key, sep, value = token.partition('=')
+        if sep and key in ('boot_m', 'boot_p'):
+            if key in found or not re.fullmatch(r'\d{1,3}', value):
+                raise ValueError('Ambiguous boot device')
+            found[key] = int(value)
+    disk, part = found.get('boot_m', 0), found.get('boot_p', 1)
+    if disk not in (0, 1) or not 1 <= part <= 128:
+        raise ValueError('Invalid boot partition')
+    # Hekate's boot_m follows the boot stack's numbering; the Linux kernel
+    # may enumerate the SD card as mmcblk0 when no second disk exists.
+    # Preserve upstream fallback only if the requested mmcblk1 disk node is
+    # genuinely absent. If it exists but its partition is absent/unusable,
+    # boot_volume fails closed rather than silently switching devices.
+    if disk == 1:
+        try:
+            (dev_root / 'mmcblk1').lstat()
+        except FileNotFoundError:
+            disk = 0
+    return dev_root / f'mmcblk{disk}p{part}'
+
+
+def read_regular(path, fat_attr=False):
+    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK | os.O_CLOEXEC)
+    try:
+        st = os.fstat(fd)
+        if not stat.S_ISREG(st.st_mode) or st.st_size > MAX_INI:
+            raise ValueError('Invalid configuration file')
+        if fat_attr:
+            attrs = struct.unpack('=I', fcntl.ioctl(fd, FAT_GET_ATTRIBUTES, b'\x00'*4))[0]
+            if attrs & 0x02:
+                return None
+        with os.fdopen(fd, 'rb', closefd=False) as stream:
+            data = stream.read(MAX_INI + 1)
+        if len(data) > MAX_INI:
+            raise ValueError('INI too large')
+        return data
+    finally:
+        os.close(fd)
+
+
+def load_configs(root, reader=read_regular):
+    boot = root / 'bootloader'
+    if not stat.S_ISDIR(boot.lstat().st_mode):
+        raise ValueError('Invalid bootloader directory')
+    main = reader(boot/'hekate_ipl.ini')
+    more_dir = boot/'ini'
+    more = []
+    if more_dir.exists() or more_dir.is_symlink():
+        if not stat.S_ISDIR(more_dir.lstat().st_mode):
+            raise ValueError('Invalid ini directory')
+        for child in more_dir.iterdir():
+            if child.name.startswith('.') or child.suffix.lower() != '.ini':
+                continue
+            if (not child.name.isascii() or len(child.name) > 220
+                    or any(ord(c) < 32 or ord(c) == 127 for c in child.name)):
+                raise ValueError('Cannot reproduce FAT filename ordering')
+            if stat.S_ISDIR(child.lstat().st_mode):
+                continue
+            data = reader(child, fat_attr=True)
+            if data is not None:
+                more.append((child.name, data))
+    if len(more) > 64:
+        raise ValueError('More Configs exceeds Hekate file limit')
+    more.sort(key=lambda pair: pair[0].encode('ascii'))
+    # Include contents and filenames in the snapshot, not only labels.
+    h = hashlib.sha256()
+    for name, data in [('hekate_ipl.ini', main), *more]:
+        h.update(name.encode('ascii') + b'\x00' + hashlib.sha256(data).digest())
+    return main, more, h.digest()
+
+
+def mount_record(path, reader=None):
+    # Temporary path contains only /run/r2c-... ASCII, no mountinfo escaping.
+    if reader is None:
+        reader = lambda: Path('/proc/self/mountinfo').read_text()
+    matches = []
+    for line in reader().splitlines():
+        lhs, sep, rhs = line.partition(' - ')
+        if not sep:
+            continue
+        fields, fs = lhs.split(), rhs.split()
+        if len(fields) >= 6 and len(fs) >= 3 and fields[4] == str(path):
+            matches.append((fields[0], fields[2], fields[5].split(','), fs[0]))
+    if len(matches) > 1:
+        raise ValueError('Multiple mounts at temporary path')
+    return matches[0] if matches else None
+
+
+@contextlib.contextmanager
+def boot_volume(device):
+    st = device.lstat()
+    if not stat.S_ISBLK(st.st_mode) or st.st_uid != 0:
+        raise ValueError('Not a trusted block device')
+    devnum = f'{os.major(st.st_rdev)}:{os.minor(st.st_rdev)}'
+    target = Path(tempfile.mkdtemp(prefix='r2c-boot-', dir='/run'))
+    mounted = None
+    try:
+        if mount_record(target):
+            raise ValueError('Unexpected existing mount')
+        subprocess.run(['/usr/bin/mount', '-t', 'vfat', '-o',
+                        'ro,nosuid,nodev,noexec,uid=0,gid=0,umask=077',
+                        '--', str(device), str(target)], env=SAFE_ENV, check=True)
+        mounted = mount_record(target)
+        if (not mounted or mounted[1] != devnum or mounted[3] != 'vfat'
+                or not {'ro','nosuid','nodev','noexec'}.issubset(mounted[2])):
+            raise ValueError('Unexpected mount properties')
+        yield target
+    finally:
+        # Only unmount the uniquely-created mount; never a pre-existing mount.
+        current = mount_record(target)
+        if current is not None:
+            if mounted is None or current[0] != mounted[0]:
+                raise ValueError('Temporary mount identity changed')
+            subprocess.run(['/usr/bin/umount', '--', str(target)], env=SAFE_ENV, check=True)
+        target.rmdir()
+
+
+class UI:
+    def __init__(self, lang, home):
+        self.t, self.title = WORDS[lang], TITLE[lang]
+        # YAD/GTK write preferences only in disposable private directories.
+        self.env = dict(SAFE_ENV, HOME=str(home), XDG_CONFIG_HOME=str(home),
+                        XDG_CACHE_HOME=str(home), XDG_DATA_HOME=str(home))
+        for key in ('DISPLAY','XAUTHORITY'):
+            if key in os.environ:
+                self.env[key] = os.environ[key]
+        if 'XAUTHORITY' not in self.env:
+            # Under sudo or pkexec, use X11 cookies read-only; don't chown anything.
+            try:
+                uid = int(os.environ.get('PKEXEC_UID', os.environ.get('SUDO_UID','0')))
+                userhome = Path(pwd.getpwuid(uid).pw_dir)
+                cookie = userhome/'.Xauthority'
+                if cookie.is_file():
+                    self.env['XAUTHORITY'] = str(cookie)
+            except (ValueError, KeyError, OSError):
+                pass
+
+    def run(self, options, data=None):
+        return subprocess.run(
+            ['/usr/bin/yad','--class=Reboot-To-Config','--name=Reboot-2-Config',
+             '--center','--on-top','--borders=18','--no-markup','--title='+self.title,
+             '--window-icon=preferences-system-startup', *options],
+            input=data, env=self.env, text=True, encoding='utf-8', capture_output=True)
+
+    def info(self, text):
+        self.run(['--image=dialog-warning','--text='+text,'--button='+self.t['exit']+':0'])
+
+    def select(self, targets, prompt, left):
+        # Feed inert data through stdin; labels may begin with a dash, never options.
+        rows = []
+        for token, item in enumerate(targets):
+            rows.extend([item.icon, item.label, item.source, str(token)])
+        r = self.run(['--list','--width=660','--height=460',
+                      '--text='+prompt,'--column=:IMG','--column='+self.t['entry'],
+                      '--column='+self.t['source'],'--column=ID:HD','--hide-column=4',
+                      '--print-column=4','--separator=','--no-click','--search-column=2',
+                      '--button='+left+':1','--button='+self.t['next']+':0',
+                      '--response=1'], '\n'.join(rows)+'\n')
+        token = r.stdout.strip()
+        if r.returncode != 0 or not re.fullmatch(r'[0-9]{1,3}',token):
+            return None
+        index = int(token)
+        return targets[index] if 0 <= index < len(targets) else None
+
+    def confirm(self, item):
+        msg = self.t['confirm_text'].format(item.label + ' (' + item.source + ')')
+        if item.action == 'ums':
+            msg += '\n\n' + self.t['ums_warning']
+        r = self.run(['--image=dialog-question','--width=480','--text='+msg,
+                      '--button='+self.t['cancel']+':1','--button='+self.t['confirm']+':10',
+                      '--response=1'])
+        return r.returncode == 10
+
+
+def menu_targets(targets, t):
+    return [*targets,
+            Target(t['hekate'],'bootloader',0,0,t['system'],'preferences-system-startup'),
+            Target(t['normal'],'normal',0,0,t['system'],'system-reboot'),
+            Target(t['ums'],'submenu',0,0,t['system'],'drive-removable-media-usb')]
+
+
+def choose(ui, targets, limited=False):
+    t = ui.t
+    prompt = t['choose'] + ('\n'+t['limited'] if limited else '')
+    while True:
+        selected = ui.select(menu_targets(targets,t), prompt, t['exit'])
+        if selected is None:
+            return None
+        if selected.action == 'submenu':
+            names = [t['sd'], 'eMMC BOOT0', 'eMMC BOOT1', 'eMMC GPP',
+                     'emuMMC BOOT0', 'emuMMC BOOT1', 'emuMMC GPP']
+            options = [Target(name,'ums',i,0,t['ums'],'media-flash-sd-mmc' if i == 0 else 'drive-harddisk' if i <= 3 else 'drive-removable-media')
+                       for i, name in enumerate(names)]
+            selected = ui.select(options, t['ums_text'], t['back'])
+            if selected is None:
+                continue
+        if ui.confirm(selected):
+            return selected
+
+
+def validated_action(item):
+    if item.action == 'self' and 1 <= item.param1 <= MAX_INDEX and item.param2 in (0,1):
+        return
+    if item.action == 'ums' and 0 <= item.param1 <= 6 and item.param2 == 0:
+        return
+    if item.action in ('normal','bootloader') and item.param1 == item.param2 == 0:
+        return
+    raise ValueError('Invalid reboot target')
+
+
+def write_r2p(root, key, value):
+    fd = os.open(root/key, os.O_WRONLY | os.O_NOFOLLOW | os.O_CLOEXEC | os.O_TRUNC)
+    try:
+        st = os.fstat(fd)
+        if st.st_uid != 0 or not stat.S_ISREG(st.st_mode):
+            raise ValueError('Invalid r2p attribute')
+        data = str(value).encode('ascii') + b'\n'
+        if os.write(fd, data) != len(data):
+            raise OSError('Short write')
+    finally:
+        os.close(fd)
+
+
+def execute_target(item, root=Path('/sys/devices/r2p'), write=write_r2p, run=subprocess.run):
+    validated_action(item)
+    # Clear an old action and entry ID before committing the selected numeric target.
+    # On a failed command, return to normal reboot instead of leaving a stale target.
+    for key in ('action','param1','param2'):
+        st = (root/key).lstat()
+        if st.st_uid != 0 or not stat.S_ISREG(st.st_mode):
+            raise ValueError('Invalid r2p sysfs attributes')
+    try:
+        write(root, 'action', 'normal')
+        if (root/'entry_id').exists():
+            write(root, 'entry_id', '')
+        write(root, 'param1', item.param1)
+        write(root, 'param2', item.param2)
+        write(root, 'action', item.action)
+        run(['/usr/sbin/reboot'], env=SAFE_ENV, check=True)
+    except Exception:
+        try:
+            write(root, 'action', 'normal')
+        except Exception as reset_error:
+            print(f'r2c: failed to reset reboot action: {reset_error}', file=sys.stderr)
+        raise
+
+
+@contextlib.contextmanager
+def exclusive():
+    fd = os.open('/run/r2c.lock', os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW | os.O_CLOEXEC, 0o600)
+    try:
+        st = os.fstat(fd)
+        if st.st_uid != 0 or st.st_nlink != 1 or not stat.S_ISREG(st.st_mode) or st.st_mode & 0o077:
+            raise ValueError('Untrusted lock')
+        fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        yield
+    finally:
+        os.close(fd)
+
+
+def diagnostic(exc):
+    if isinstance(exc, subprocess.CalledProcessError):
+        return f'Mount/cleanup exit status: {exc.returncode}'
+    if isinstance(exc, OSError):
+        return f'{type(exc).__name__} (errno {exc.errno})' if exc.errno is not None else type(exc).__name__
+    if isinstance(exc, ValueError):
+        # ValueError messages created by this utility consist of fixed text.
+        return str(exc)[:120]
+    return type(exc).__name__
+
+
+def start(ui, volume=boot_volume, load=load_configs, dispatch=execute_target,
+          get_device=lambda: boot_device(Path('/proc/cmdline').read_text()),
+          version_file=Path('/etc/switchroot_version.conf')):
+    try:
+        ver = re.match(r'^(\d+)\.(\d+)\.(\d+)', version_file.read_text().strip())
+        if not ver or tuple(map(int,ver.groups())) < (5,0,0):
+            ui.info(ui.t['version'])
+            return 1
+    except OSError:
+        ui.info(ui.t['version'])
+        return 1
+    # Hold a verified private mount while reading the list and re-check after selection.
+    try:
+        dev = get_device()
+        with volume(dev) as root:
+            main, more, snap = load(root)
+            targets, limited = parse_config(main, more, ui.t)
+            selected = choose(ui, targets, limited)
+            if selected is not None and selected.action == 'self':
+                if load(root)[2] != snap:
+                    ui.info(ui.t['changed'])
+                    return 1
+    except (OSError, ValueError, subprocess.SubprocessError) as exc:
+        print(f'r2c: {exc}',file=sys.stderr)
+        ui.info(ui.t['sd_problem'] + '\n\n' + ui.t['detail'] + ': ' + diagnostic(exc))
+        return 1
+    # Context has unmounted before any sysfs write or reboot request.
+    if selected is not None:
+        dispatch(selected)
+    return 0
+
+
+def main():
+    lang = language(os.environ)
+    if os.geteuid() != 0:
+        print(WORDS[lang]['root'], file=sys.stderr)
+        return 1
+    if len(sys.argv) != 1:
+        print(TITLE[lang],file=sys.stderr)
+        return 2
+    with tempfile.TemporaryDirectory(prefix='r2c-ui-',dir='/run') as home:
+        ui = UI(lang,Path(home))
+        try:
+            with exclusive():
+                return start(ui)
+        except (OSError, ValueError, subprocess.SubprocessError) as exc:
+            print(f'r2c: {exc}', file=sys.stderr)
+            ui.info(ui.t['failed'])
+            return 1
+
+if __name__ == '__main__':
+    raise SystemExit(main())
