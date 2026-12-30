@@ -1,0 +1,3 @@
+# KDE Frameworks 6.24.1 native Noble ARM64 stage 4 (candidate only)
+
+Exact independently verified stage3 SDK artifact 18284434939, 14,852 regular payload files / 366 AArch64 ELFs, preserved unchanged. Builds Breeze Icons, Kirigami, KSyntaxHighlighting, KCompletion, KContacts, KPty, KUnitConversion, Syndication, KBookmarks and KDocTools. Source archives and detached signatures independently authenticated with GnuPG 2.4.7, CI checks immutable SHA256 pins. Native icon, widget, QML and consumer smoke, private prefixes; KUnitConversion optional Python bindings deferred pending coherent native bindings. No main release or Switch deployment.

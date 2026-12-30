@@ -1,0 +1,112 @@
+{
+  "version": "6.24.1",
+  "signer_primary": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+  "sources": [
+    {
+      "name": "breeze-icons",
+      "file": "breeze-icons-6.24.1.tar.xz",
+      "sha256": "769ed4dad7e17abf41b72dd0aa0236cfa122a9177c00749a6de5f015250150f7",
+      "sig_sha256": "677cc02d9dffbc9396a49f38dbd63376cf1a2e6ecd9da5c474c991af9f1e79f5",
+      "primary": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "signing_key": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "size": 2141304,
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/breeze-icons-6.24.1.tar.xz"
+    },
+    {
+      "name": "kirigami",
+      "file": "kirigami-6.24.1.tar.xz",
+      "sha256": "567852d66b91f24e342b9dd40b25d9117dc7fbbabb250168873f8b70f961fb30",
+      "sig_sha256": "dbe9c7d8191a6e4f0200e942d7722c336764ca492f30b9a0db2f0a7ec6847f1e",
+      "primary": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "signing_key": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "size": 636796,
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kirigami-6.24.1.tar.xz"
+    },
+    {
+      "name": "syntax-highlighting",
+      "file": "syntax-highlighting-6.24.1.tar.xz",
+      "sha256": "e48bf0f997de590f4656c92985891914255efc3e9ed463c41cad0d527195a19d",
+      "sig_sha256": "fa5f48ec20c5b265670cfcaf6265cb0042d78068e93e87c15742369331197b1a",
+      "primary": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "signing_key": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "size": 3872116,
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/syntax-highlighting-6.24.1.tar.xz"
+    },
+    {
+      "name": "kcompletion",
+      "file": "kcompletion-6.24.1.tar.xz",
+      "sha256": "dfca5880b2fc576bcac8e91f9cbb24accab3ec29391e3317a8f93d6bd17f6652",
+      "sig_sha256": "e50fe91f3234213de47a04c6b323ae3cfca350fb1475a9c0ce502d53f159c5a5",
+      "primary": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "signing_key": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "size": 2264728,
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kcompletion-6.24.1.tar.xz"
+    },
+    {
+      "name": "kcontacts",
+      "file": "kcontacts-6.24.1.tar.xz",
+      "sha256": "36625e36ca9667527693333dccd63afea04f5434c7be973c9cda5b1a083abd78",
+      "sig_sha256": "d64ef9571003147aebc55ef7d432211c9fe6a00d4d3e1769194bc7875c9af133",
+      "primary": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "signing_key": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "size": 214360,
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kcontacts-6.24.1.tar.xz"
+    },
+    {
+      "name": "kpty",
+      "file": "kpty-6.24.1.tar.xz",
+      "sha256": "035d46bf16e635db24ad41f946ca2d763e1dda663248ddf69aabecbd35cd00e1",
+      "sig_sha256": "5d298e9949a1a3e444e7d4f69bdf5e7c02779a587b363a83b855c5b50d498681",
+      "primary": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "signing_key": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "size": 2348688,
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kpty-6.24.1.tar.xz"
+    },
+    {
+      "name": "kunitconversion",
+      "file": "kunitconversion-6.24.1.tar.xz",
+      "sha256": "d9e3665209974e3580dc90305b1ad10f67ba492ffead2b7cb74b04c8d338e922",
+      "sig_sha256": "4983253de729947312c2c1bfea861023841f25c229beb9b4ef5f411e161d34a8",
+      "primary": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "signing_key": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "size": 985132,
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kunitconversion-6.24.1.tar.xz"
+    },
+    {
+      "name": "syndication",
+      "file": "syndication-6.24.1.tar.xz",
+      "sha256": "6d0b9ad6e9450cb7b8895f29e2889c27022fb4f984b6d5705239bf8563dc973e",
+      "sig_sha256": "9006d8b4b79d6b450c0563bed3ebd522f6ed134206bfd2e7a5ae32d4be20e6bd",
+      "primary": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "signing_key": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "size": 570732,
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/syndication-6.24.1.tar.xz"
+    },
+    {
+      "name": "kbookmarks",
+      "file": "kbookmarks-6.24.1.tar.xz",
+      "sha256": "cb19e3cb86c3269b91c03079bfb69d84fd2eed0145e2a3e98deb43701c83d7f2",
+      "sig_sha256": "1bf4dabc20917fb849bf72f0990e0a5acf2c9344408082282a880edcd216a8ee",
+      "primary": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "signing_key": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "size": 1095796,
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kbookmarks-6.24.1.tar.xz"
+    },
+    {
+      "name": "kdoctools",
+      "file": "kdoctools-6.24.1.tar.xz",
+      "sha256": "17c1f68530f720f16c08e2618d56eda435639122bd8124a1903f1a1b8a6e4da7",
+      "sig_sha256": "2b2e6ce5c81301710e019fc5bc6d0dd691b92165759d819a26cdcade83a1c8aa",
+      "primary": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "signing_key": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "size": 465892,
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kdoctools-6.24.1.tar.xz"
+    }
+  ],
+  "independent_authentication": {
+    "status": "All ten detached signatures independently verified against exact pinned primary key in authenticated 72/72 source review; all archive and signature bytes matched SHA256 pins.",
+    "tool": "GnuPG 2.4.7",
+    "verified_at": "2026-12-30",
+    "method": "Isolated dearmored public keyring, exact VALIDSIG fingerprint, no ambient keyring. CI Noble GnuPG/gpgv cannot resolve the historical DSA key; CI verifies immutable archive and signature SHA256 instead."
+  }
+}
