@@ -1,0 +1,102 @@
+{
+  "version": "6.24.1",
+  "signer_primary": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+  "sources": [
+    {
+      "name": "kglobalaccel",
+      "file": "kglobalaccel-6.24.1.tar.xz",
+      "sha256": "5b49723a291ad57c087f7bbb607651b0b8b3db77ec36f0744c1cdf4c449b5731",
+      "sig_sha256": "d51cfab667a37dac1c39b1e8b09e7fe4e71d3ecd1dfbe04e8958a0dcfe49200e",
+      "primary": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "signing_key": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "size": 2236036,
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kglobalaccel-6.24.1.tar.xz"
+    },
+    {
+      "name": "ki18n",
+      "file": "ki18n-6.24.1.tar.xz",
+      "sha256": "a28dec52ece68f9b05c813801cdfa9d5c4fb74d5904b79f2a67e988ee8e54781",
+      "sig_sha256": "c8d93603cfb446ac86e8d117d58b28fd0e0788ebf59233136541d1a208fe6cc3",
+      "primary": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "signing_key": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "size": 3066476,
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/ki18n-6.24.1.tar.xz"
+    },
+    {
+      "name": "kholidays",
+      "file": "kholidays-6.24.1.tar.xz",
+      "sha256": "583aee42fbc18ae4f778c23c5363e84e8d2cfb852805693c7cf31bb1c142dae6",
+      "sig_sha256": "7e455a71605a6e057389af6740802b2b11d8be1692282892f7e6e056e9366284",
+      "primary": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "signing_key": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "size": 241096,
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kholidays-6.24.1.tar.xz"
+    },
+    {
+      "name": "kquickcharts",
+      "file": "kquickcharts-6.24.1.tar.xz",
+      "sha256": "ad58b47ad4e1b3027618537c2e3291e7c7311bf17778051abe2218f02dc4bca5",
+      "sig_sha256": "99b93c2b4808c818df7ad538394a549d5c32394983908bfe51450c911e246f1d",
+      "primary": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "signing_key": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "size": 112728,
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kquickcharts-6.24.1.tar.xz"
+    },
+    {
+      "name": "sonnet",
+      "file": "sonnet-6.24.1.tar.xz",
+      "sha256": "da4b321cbfae4a2bf3cda6c29ba61b2e82867da827fe37464c643c10f03997ff",
+      "sig_sha256": "270df25fe530ea76c38eb8c74695d9925b4533a58c0f5b3baf066d3acb01e1aa",
+      "primary": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "signing_key": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "size": 2423136,
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/sonnet-6.24.1.tar.xz"
+    },
+    {
+      "name": "ktexttemplate",
+      "file": "ktexttemplate-6.24.1.tar.xz",
+      "sha256": "ef84ccfc34a31afa9555616818989bb7393ba6482e6476cfbe76142bd7778fcc",
+      "sig_sha256": "c9e2c2cc6f3c8775a1f1c2fb036f65b7ecb6b8be9ec220db0a3543b8b198cb5c",
+      "primary": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "signing_key": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "size": 849852,
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/ktexttemplate-6.24.1.tar.xz"
+    },
+    {
+      "name": "modemmanager-qt",
+      "file": "modemmanager-qt-6.24.1.tar.xz",
+      "sha256": "69a281cd079f3782c689c31942d547359d36005b1d6dd69fc8fc1ccf1feadf12",
+      "sig_sha256": "35b30f2a3f34b0306d1d3fa5e7f86edbd91c801635cc4a7222e036146fac1abf",
+      "primary": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "signing_key": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "size": 120436,
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/modemmanager-qt-6.24.1.tar.xz"
+    },
+    {
+      "name": "networkmanager-qt",
+      "file": "networkmanager-qt-6.24.1.tar.xz",
+      "sha256": "4ca66793ceb935c374d5d188502aeea690425fa5f44cd4b308f4a3363db1949e",
+      "sig_sha256": "fde169c024e295ccc9e64a5c995eacb2bbe7cdc0e5c9d88e6d44eb2c2b236ef8",
+      "primary": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "signing_key": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "size": 190068,
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/networkmanager-qt-6.24.1.tar.xz"
+    },
+    {
+      "name": "solid",
+      "file": "solid-6.24.1.tar.xz",
+      "sha256": "18abcb39af0b1cbb2e97066ff2f88720ab717b19669e0c5c56fa7227f90fad15",
+      "sig_sha256": "bc1f2bc471f3446e0d2b153ebaca6f207a5d8a3c9da51cbb9900afd0567b6eb2",
+      "primary": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "signing_key": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "size": 306208,
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/solid-6.24.1.tar.xz"
+    }
+  ],
+  "independent_authentication": {
+    "status": "All nine detached signatures independently verified against exact pinned primary key in authenticated 72/72 source review; all archive and signature bytes matched SHA256 pins.",
+    "tool": "GnuPG 2.4.7",
+    "verified_at": "2026-12-30",
+    "method": "Isolated dearmored public keyring, exact VALIDSIG fingerprint, no ambient keyring. CI Noble GnuPG/gpgv cannot resolve the historical DSA key; CI verifies immutable archive and signature SHA256 instead."
+  }
+}

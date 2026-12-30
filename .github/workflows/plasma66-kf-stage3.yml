@@ -1,0 +1,73 @@
+name: Native Noble ARM64 KDE Frameworks 6.24.1 stage 3
+on:
+  push:
+    branches: [candidate/plasma66-noble]
+    paths:
+      - 'packages/plasma66-candidate/kf-stage3/**'
+      - '.github/workflows/plasma66-kf-stage3.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  kf-stage3:
+    if: github.repository == 'uzmcoco-git/l4t-debs' && github.ref == 'refs/heads/candidate/plasma66-noble'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Download and verify accepted Qt/KF SDK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18283913913/zip" > "$RUNNER_TEMP/kf-stage2.zip"
+          python3 packages/plasma66-candidate/kf-stage3/recipes/verify-kf-stage2.py "$RUNNER_TEMP/kf-stage2.zip" "$RUNNER_TEMP/kf-stage2-verified"
+      - name: Install native Noble dependencies
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          mapfile -t deps < packages/plasma66-candidate/recipes/noble-qtbase-build-deps.txt
+          more=(libvulkan-dev libmd4c-html0-dev libwayland-dev libwayland-bin wayland-protocols libffi-dev libexpat1-dev libxml2-dev libtiff-dev libwebp-dev libmng-dev libasound2-dev libpulse-dev libpipewire-0.3-dev libavcodec-dev libavformat-dev libavutil-dev libswresample-dev libswscale-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev libgstreamer-plugins-bad1.0-dev libva-dev libbluetooth-dev libpcsclite-dev libspeechd-dev flite1-dev libhunspell-dev zlib1g-dev libbz2-dev liblzma-dev libssl-dev libzstd-dev libudev-dev shared-mime-info gettext libical-dev libavahi-client-dev libavahi-common-dev dbus-x11 iso-codes flex bison libaspell-dev aspell-en libvoikko-dev modemmanager-dev libmm-glib-dev libnm-dev libmount-dev libimobiledevice-dev libplist-dev media-player-info)
+          sudo apt-get -s install --no-install-recommends "${deps[@]}" "${more[@]}"
+          sudo apt-get install -y --no-install-recommends "${deps[@]}" "${more[@]}"
+          cmake --version
+          df -h
+      - name: Verify exact independently authenticated KDE archive and signature bytes
+        run: python3 packages/plasma66-candidate/kf-stage3/recipes/prepare-kf-stage3.py "$RUNNER_TEMP/kf-stage3-sources"
+      - name: Build and smoke-test stage 3
+        run: bash packages/plasma66-candidate/kf-stage3/recipes/build-kf-stage3.sh "$RUNNER_TEMP/kf-stage2-verified" "$RUNNER_TEMP/kf-stage3-sources" "$RUNNER_TEMP/kf-stage3-out"
+      - name: Prepare review manifest
+        run: |
+          set -euo pipefail
+          src=packages/plasma66-candidate/kf-stage3
+          out="$RUNNER_TEMP/kf-stage3-out"
+          cp "$src"/reference/* "$src"/recipes/*.py "$src"/recipes/*.sh "$out/"
+          cd "$out"
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          find corresponding-source -type f -print0 | sort -z | xargs -0 sha256sum >> SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: success()
+        with:
+          name: kf-stage3-6.24.1-noble-arm64-review
+          path: |
+            ${{ runner.temp }}/kf-stage3-out/*.tar.gz
+            ${{ runner.temp }}/kf-stage3-out/*.log
+            ${{ runner.temp }}/kf-stage3-out/*.sha256
+            ${{ runner.temp }}/kf-stage3-out/*.json
+            ${{ runner.temp }}/kf-stage3-out/*.py
+            ${{ runner.temp }}/kf-stage3-out/*.sh
+            ${{ runner.temp }}/kf-stage3-out/*.asc
+            ${{ runner.temp }}/kf-stage3-out/SHA256SUMS
+            ${{ runner.temp }}/kf-stage3-out/corresponding-source/
+          retention-days: 14
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: failure()
+        with:
+          name: kf-stage3-failure-logs
+          path: ${{ runner.temp }}/kf-stage3-out/*.log
+          retention-days: 7
+          if-no-files-found: warn

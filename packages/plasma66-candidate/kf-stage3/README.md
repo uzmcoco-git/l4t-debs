@@ -1,0 +1,3 @@
+# KDE Frameworks 6.24.1 native Noble ARM64 stage 3 (candidate only)
+
+Exact independently verified stage2 artifact 18283913913, 13,914 files / 335 AArch64 ELFs, preserved unchanged. Build KGlobalAccel, KI18n, KHolidays, KQuickCharts, Sonnet, KTextTemplate, ModemManagerQt, NetworkManagerQt, Solid with real Noble dependencies, private coherent Qt/KF/Wayland prefixes. All nine source and detached signature hashes independently authenticated using GnuPG 2.4.7; CI pins archive and signature bytes; no runner key policy changed. The native consumer/QML smoke runs in a private offscreen D-Bus session. No Switch deployment, main publication, or DEB completion claim.
