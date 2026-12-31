@@ -109,7 +109,7 @@ cat > "$out/smoke/CMakeLists.txt" <<'CMAKE'
 cmake_minimum_required(VERSION 3.27)
 project(GearSupportSmoke LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 23)
-find_package(Qt6 6.10.3 EXACT CONFIG REQUIRED COMPONENTS Core Gui Widgets Network DBus)
+find_package(Qt6 6.10.3 EXACT CONFIG REQUIRED COMPONENTS Core Gui Widgets Network DBus Svg)
 find_package(kColorPicker-Qt6 CONFIG REQUIRED)
 find_package(kImageAnnotator-Qt6 CONFIG REQUIRED)
 find_package(KDSoap-qt6 CONFIG REQUIRED)
@@ -127,6 +127,7 @@ cat > "$out/smoke/smoke.cpp" <<'CPP'
 #include <kImageAnnotator/KImageAnnotator.h>
 #include <KDSoapWSDiscoveryClient/WSDiscoveryClient>
 #include <QDebug>
+#include <QLibrary>
 int main(int argc,char **argv) {
  QApplication app(argc,argv);
  if (QString::fromLatin1(qVersion())!="6.10.3") return 1;
@@ -139,7 +140,11 @@ int main(int argc,char **argv) {
  auto result=annotator.image();
  if(result.isNull() || result.size()!=canvas.size())return 3;
  WSDiscoveryClient client; // no network discovery request
- qInfo()<<"Native Qt6 color picker and annotation canvas, KDSoap WSDiscovery client created";
+ QLibrary packagekit("/opt/switch-plasma6/gear-support-qt6/lib/libpackagekitqt6.so");
+ QLibrary phonon("/opt/switch-plasma6/gear-support-qt6/lib/libphonon4qt6.so");
+ QLibrary backend("/opt/switch-plasma6/gear-support-qt6/lib/qt6/plugins/phonon4qt6_backend/phonon_vlc_qt6.so");
+ for (auto *library : {&packagekit,&phonon,&backend}) if (!library->load()) {qCritical()<<library->errorString();return 4;}
+ qInfo()<<"Native Qt6 color picker and annotation canvas, KDSoap WSDiscovery client created, PackageKit and Phonon VLC backend loaded";
  return 0;
 }
 CPP
