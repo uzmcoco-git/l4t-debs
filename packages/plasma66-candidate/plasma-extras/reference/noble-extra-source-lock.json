@@ -1,0 +1,4 @@
+{
+  "qcoro":{"version":"0.10.0-1.1build3","original":"qcoro_0.10.0.orig.tar.gz","sha256":"b7c8f00273ad27d85814bf4ec93eb6922c75656800a61d11854d36355a4a1aec","reference":"https://packages.ubuntu.com/tr/source/noble/qcoro"},
+  "libqaccessibilityclient":{"version":"0.6.0-1build2","original":"libqaccessibilityclient_0.6.0.orig.tar.xz","sha256":"4c50c448622dc9c5041ed10da7d87b3e4e71ccb49d4831a849211d423c5f5d33","reference":"https://packages.ubuntu.com/en/source/noble/libqaccessibilityclient"}
+}
