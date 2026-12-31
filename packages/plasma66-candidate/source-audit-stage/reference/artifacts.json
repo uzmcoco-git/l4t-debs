@@ -148,5 +148,10 @@
     "stage": "plasma-spectacle",
     "id": 18345645376,
     "sha256": "5f3b453de228d3e4b6b7b6fc6339c942b2b81db1762e0c6f7d3ab4b1e37947cf"
+  },
+  {
+    "stage": "plasma-discover",
+    "id": 18348402559,
+    "sha256": "708a2bd6d83b20cf7c928485909cbccaaa897c763f80b66a3ff824e615a904f6"
   }
 ]

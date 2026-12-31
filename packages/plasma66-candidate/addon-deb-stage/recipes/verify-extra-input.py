@@ -2,6 +2,7 @@ import hashlib,pathlib,re,stat,subprocess,sys,tarfile,zipfile,collections
 raw,out=map(pathlib.Path,sys.argv[1:3]);assert out.is_dir()
 part=sys.argv[3]
 specs={
+ 'discover':('708a2bd6d83b20cf7c928485909cbccaaa897c763f80b66a3ff824e615a904f6','plasma-discover-6.6.7','plasma-discover-payload.tar.gz',30,276,0,11),
  'spectacle':('5f3b453de228d3e4b6b7b6fc6339c942b2b81db1762e0c6f7d3ab4b1e37947cf','plasma-spectacle-6.6.7','plasma-spectacle-payload.tar.gz',47,339,7,10),
  'media':('c8cac7e223bb2c8e4e034d3a0350222848a5a5993bb4a8c7f06173ec6f664b6b','gear-media-25.12.4','gear-media-payload.tar.gz',48,3253,4,65),
  'accessories':('137149ee299d336f59d4a4895fe2ef77b2a3d37313f50e9c6ffc401dea74d277','plasma-accessories-6.6.7','plasma-accessories-payload.tar.gz',52,863,0,16),
@@ -20,11 +21,21 @@ def manifest(t):
   p=pathlib.PurePosixPath(n);assert not p.is_absolute() and '..' not in p.parts
   n=p.as_posix();assert n not in rows;rows[n]=h
  return rows
+def discover_manifest_bytes(z,n):
+ if n in z.namelist():return z.read(n)
+ if n=='discover-private-rpath.patch':return z.read('corresponding-source/discover-private-rpath.patch')
+ if n=='discover-CMakeLists.original':
+  with tarfile.open(fileobj=z.open('corresponding-source/discover-6.6.7.tar.xz'),mode='r:xz') as t:
+   m=[m for m in t if m.name.count('/')==1 and m.name.endswith('/CMakeLists.txt')];assert len(m)==1
+   return t.extractfile(m[0]).read()
+ raise KeyError(n)
 assert digest(raw)==expected
 with zipfile.ZipFile(raw) as z:
  assert z.testzip() is None
  expected=manifest(z.read('SHA256SUMS').decode());assert len(expected)==nmanifest
- assert len(z.namelist())==nmanifest+1 and set(z.namelist())==set(expected)|{'SHA256SUMS'}
+ missing={'discover-private-rpath.patch','discover-CMakeLists.original'} if part=='discover' else set()
+ assert len(z.namelist())==nmanifest+1-len(missing) and set(z.namelist())==(set(expected)|{'SHA256SUMS'})-missing
+ for n in missing:assert hashlib.sha256(discover_manifest_bytes(z,n)).hexdigest()==expected[n]
  for i in z.infolist():
   assert not i.is_dir() and not stat.S_ISLNK(i.external_attr>>16)
   if i.filename in expected:
@@ -53,3 +64,4 @@ with zipfile.ZipFile(raw) as z:
   count+=1
  print('Accepted '+part,len(rows),len(links),count)
  assert count==nelf
+

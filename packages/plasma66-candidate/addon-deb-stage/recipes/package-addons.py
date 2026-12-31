@@ -1,11 +1,19 @@
 #!/usr/bin/env python3
 # Reuse the immutable core DEBs; package each accepted add-on source separately.
-import pathlib,sys,os,subprocess,hashlib,stat,json,collections,re,shutil,zipfile
+import pathlib,sys,os,subprocess,hashlib,stat,json,collections,re,shutil,zipfile,tarfile
 base,core,artdir,out=map(lambda x:pathlib.Path(x).resolve(),sys.argv[1:]);out.mkdir()
 pfx=pathlib.Path('/opt/switch-plasma6');source=base/pfx.relative_to('/')
 assert pfx.is_dir() and source.is_dir()
 def sha(p):
  with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
+def discover_manifest_bytes(z,n):
+ if n in z.namelist():return z.read(n)
+ if n=='discover-private-rpath.patch':return z.read('corresponding-source/discover-private-rpath.patch')
+ if n=='discover-CMakeLists.original':
+  with tarfile.open(fileobj=z.open('corresponding-source/discover-6.6.7.tar.xz'),mode='r:xz') as t:
+   m=[m for m in t if m.name.count('/')==1 and m.name.endswith('/CMakeLists.txt')];assert len(m)==1
+   return t.extractfile(m[0]).read()
+ raise KeyError(n)
 def zipped(path,h):
  assert sha(path)==h
  z=zipfile.ZipFile(path);assert z.testzip() is None
@@ -13,8 +21,11 @@ def zipped(path,h):
  for l in z.read('SHA256SUMS').decode().splitlines():
   k,n=l.split('  ',1);n=pathlib.PurePosixPath(n).as_posix()
   assert n not in checks;checks[n]=k
-  with z.open(n) as f:assert hashlib.file_digest(f,'sha256').hexdigest()==k,n
- assert set(z.namelist())==set(checks)|{'SHA256SUMS'} and len(z.namelist())==len(checks)+1
+  if path.name=='discover.zip':assert hashlib.sha256(discover_manifest_bytes(z,n)).hexdigest()==k,n
+  else:
+   with z.open(n) as f:assert hashlib.file_digest(f,'sha256').hexdigest()==k,n
+ missing={'discover-private-rpath.patch','discover-CMakeLists.original'} if path.name=='discover.zip' else set()
+ assert set(z.namelist())==(set(checks)|{'SHA256SUMS'})-missing and len(z.namelist())==len(checks)+1-len(missing)
  return z
 z=zipped(core,'975ff21b0d368b388a746e6b8a5e5d0c90e612c718f414a9d46ea5db8349fbe3')
 coreowners=json.loads(z.read('package-payload-ownership.json'))
@@ -22,6 +33,7 @@ versions={k:v['version'] for k,v in json.loads(z.read('package-receipt.json')).i
 assert len(coreowners)==80036 and len(versions)==12
 entries={pathlib.Path(k):dict(v,source=str(base/pathlib.Path(k).relative_to('/')),core=True) for k,v in coreowners.items()}
 specs={
+ 'discover':('708a2bd6d83b20cf7c928485909cbccaaa897c763f80b66a3ff824e615a904f6','plasma-discover-6.6.7',{'discover':'6.6.7'}),
  'foundation':('f7b5d1e7058564812ef14f88f7420e26fc9b5344c1559a857c598b79fd6c3c4a','gear-25.12.4',{'ark':'25.12.4','baloo-widgets':'25.12.4','kate':'25.12.4','kcalc':'25.12.4','konsole':'25.12.4','libkexiv2':'25.12.4'}),
  'filemanager':('91969a1a1127d8d4abe46ffcc582e2af240425cb6e79afbe04cfa09dea120416','gear-file-manager-25.12.4',{'dolphin':'25.12.4','kdegraphics-mobipocket':'25.12.4','libkdcraw':'25.12.4'}),
  'support':('e5941c7a5f35936051c9638b9e721d198dbeeac9c9821d9e194d86ee2fb4a58b','gear-support-qt6',{'kcolorpicker':'0.3.1','kdsoap':'2.2.0+dfsg','kdsoap-ws-discovery-client':'0.4.0','kimageannotator':'0.7.1','kio-fuse':'5.1.0','packagekit-qt':'1.1.1','phonon-backend-vlc':'0.12.0','phonon':'4.12.0'}),
@@ -45,7 +57,7 @@ for archive,(digest,component,modules) in specs.items():
     path=pathlib.Path(k);assert path.is_relative_to(pfx/component) and path not in entries
     package=n+'-dev' if devel(path.relative_to(pfx/component)) else n
     entries[path]={kind:value,'source':str(base/path.relative_to('/')),'package':package,'core':False,'module':mod}
-assert len(entries)==80036+2785+398+635+1989+3257+863+346
+assert len(entries)==80036+2785+398+635+1989+3257+863+346+276
 # No path in any accepted source may be dropped or assigned twice; verify both copies.
 actual={pfx/p.relative_to(source) for p in source.rglob('*') if p.is_file() or p.is_symlink()}
 assert actual==set(entries)
@@ -84,6 +96,7 @@ for soname,(n,v) in sorted(sonames.items()):
  if m:data.append(f'{m.group(1)} {m.group(2)} {n} (= {v})')
 (debian/'shlibs.local').write_text('\n'.join(data)+'\n')
 libdirs=sorted(str(p/'lib') for p in pfx.iterdir() if (p/'lib').is_dir())
+libdirs.append(str(pfx/'plasma-discover-6.6.7/lib/plasma-discover'))
 declared={}
 for n,paths in elfs.items():
  with (out/(n+'-ldd.log')).open('w') as log:
@@ -104,6 +117,7 @@ for n,paths in elfs.items():
  declared[n]=sorted(set(x.strip() for x in dep.split(',') if x.strip())|privateneeded[n])
 # Explicit data, D-Bus and dynamically loaded plugin dependencies.
 extra={
+ 'discover':['switch-plasma66-desktop-core','packagekit','flatpak','fwupd'],
  'spectacle':['switch-plasma66-desktop-core','switch-plasma66-kquickimageeditor'],
  'kquickimageeditor':['switch-plasma66-opencv'],
  'dolphin':['switch-plasma66-baloo-widgets','switch-plasma66-konsole','switch-plasma66-desktop-core','shared-mime-info'],
@@ -158,9 +172,10 @@ for n,paths in sorted(owned.items()):
  receipt[n]={'version':v,'files':len(paths),'depends':subs,'deb':fname.name,'sha256':sha(fname),'size':fname.stat().st_size}
  shutil.rmtree(root);print(n,len(paths),fname.stat().st_size,flush=True)
 new={str(p):{k:v for k,v in e.items() if k not in ('source','core')} for p,e in entries.items() if not e['core']}
-assert len(new)==10273 and sum(x['files'] for x in receipt.values())==len(new)
+assert len(new)==10549 and sum(x['files'] for x in receipt.values())==len(new)
 (out/'package-receipt.json').write_text(json.dumps(receipt,indent=2)+'\n')
 (out/'package-payload-ownership.json').write_text(json.dumps(new,indent=2)+'\n')
 (out/'private-shlibs.local').write_text((debian/'shlibs.local').read_text())
 (out/'runtime-payload.sha256').write_text(''.join(e['sha256']+'  '+k+'\n' for k,e in sorted(new.items()) if 'sha256' in e and not e['package'].endswith('-dev')))
 (out/'runtime-links.json').write_text(json.dumps({k:e['link'] for k,e in new.items() if 'link'in e and not e['package'].endswith('-dev')},indent=2)+'\n')
+

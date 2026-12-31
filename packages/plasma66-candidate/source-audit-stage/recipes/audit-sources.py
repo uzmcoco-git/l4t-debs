@@ -4,7 +4,7 @@ import pathlib,hashlib,zipfile,tarfile,subprocess,sys,json,re,collections,shutil
 lock,checkout,out=map(lambda x:pathlib.Path(x).resolve(),sys.argv[1:]);out.mkdir()
 sources=out/'sources';sources.mkdir();metadata=out/'metadata';metadata.mkdir();notices=out/'notices';notices.mkdir()
 scratch=out.parent/'current-audit-artifact.zip';assert not scratch.exists()
-stages=json.loads(lock.read_text());assert len(stages)==30 and len(set(x['id'] for x in stages))==30 and len(set(x['stage'] for x in stages))==30
+stages=json.loads(lock.read_text());assert len(stages)==31 and len(set(x['id'] for x in stages))==31 and len(set(x['stage'] for x in stages))==31
 catalog=[];source_by_sha={};summary=[]
 def sha(p):
  with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
@@ -113,3 +113,4 @@ for st in summary:
 (out/'source-catalog.json').write_text(json.dumps({'stages':summary,'sources':list(source_by_sha.values()),'unresolved_structured_sources':list(all_missing.values()),'notice_review_required':[v['file'] for v in source_by_sha.values() if v['archive'] and (not v['notices'] or v['notice_error'])]},indent=2)+'\n')
 (out/'README.audit').write_text('Internal corresponding-source inventory from exact accepted build artifacts. This is NOT a legal compliance certification or public release. Raw source archives and upstream license/copyright/notice texts are copied byte-for-byte when present. Missing lock-referenced originals and any unstructured source receipts require separate review/download and exact source-to-DEB copyright mapping before release. Build recipes are from the immutable candidate commit used here; artifact metadata records original build commit.\n')
 print('Sources found:',len(source_by_sha),'unique; structured source digests unresolved:',len(all_missing),flush=True)
+

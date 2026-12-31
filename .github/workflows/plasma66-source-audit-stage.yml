@@ -26,6 +26,14 @@ jobs:
           cd "$RUNNER_TEMP/source-audit"
           find . -type f ! -name SHA256SUMS -print0 |sort -z |xargs -0 sha256sum > SHA256SUMS
           sha256sum -c SHA256SUMS > "$RUNNER_TEMP/source-audit-checksums.log"
+          python3 - "$RUNNER_TEMP/source-audit/sources" "$RUNNER_TEMP/source-parts" <<'PY'
+          import pathlib,sys,os
+          src,dest=map(pathlib.Path,sys.argv[1:]);sizes=[0]*4
+          for p in sorted((p for p in src.rglob("*") if p.is_file()),key=lambda p:p.stat().st_size,reverse=True):
+           i=min(range(4),key=lambda i:sizes[i]);q=dest/str(i+1)/p.relative_to(src);q.parent.mkdir(parents=True,exist_ok=True);os.link(p,q);sizes[i]+=p.stat().st_size
+          assert all(0<n<230_000_000 for n in sizes),sizes
+          print("Source-part byte totals:",sizes)
+          PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: success()
         with:
@@ -43,9 +51,37 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: success()
         with:
-          name: plasma66-corresponding-source-candidate
-          path: ${{ runner.temp }}/source-audit/sources/
+          name: plasma66-corresponding-source-part-1
+          path: ${{ runner.temp }}/source-parts/1/
           compression-level: 0
           retention-days: 14
           include-hidden-files: true
           if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: success()
+        with:
+          name: plasma66-corresponding-source-part-2
+          path: ${{ runner.temp }}/source-parts/2/
+          compression-level: 0
+          retention-days: 14
+          include-hidden-files: true
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: success()
+        with:
+          name: plasma66-corresponding-source-part-3
+          path: ${{ runner.temp }}/source-parts/3/
+          compression-level: 0
+          retention-days: 14
+          include-hidden-files: true
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: success()
+        with:
+          name: plasma66-corresponding-source-part-4
+          path: ${{ runner.temp }}/source-parts/4/
+          compression-level: 0
+          retention-days: 14
+          include-hidden-files: true
+          if-no-files-found: error
+

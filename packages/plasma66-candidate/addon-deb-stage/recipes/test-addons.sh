@@ -2,13 +2,13 @@
 set -euo pipefail
 out=$(realpath -m "$1");mkdir "$out"
 pfx=/opt/switch-plasma6;qt=$pfx/qt-6.10.3;wl=$pfx/wayland-1.26.0;kf=$pfx/kf6-6.24.1;p=$pfx/plasma-6.6.7;h=$pfx/plasma-helpers-6.6.7;e=$pfx/plasma-extras-6.6.7
-d=$pfx/plasma-device-6.6.7;g=$pfx/gear-25.12.4;f=$pfx/gear-file-manager-25.12.4;s=$pfx/gear-support-qt6;m=$pfx/gear-media-25.12.4;c=$pfx/plasma-accessories-6.6.7; sp=$pfx/plasma-spectacle-6.6.7
+d=$pfx/plasma-device-6.6.7;g=$pfx/gear-25.12.4;f=$pfx/gear-file-manager-25.12.4;s=$pfx/gear-support-qt6;m=$pfx/gear-media-25.12.4;c=$pfx/plasma-accessories-6.6.7; sp=$pfx/plasma-spectacle-6.6.7; di=$pfx/plasma-discover-6.6.7
 unset LD_LIBRARY_PATH QT_PLUGIN_PATH QML2_IMPORT_PATH QML_IMPORT_PATH LD_PRELOAD
-export PATH="$sp/bin:$c/bin:$m/bin:$d/bin:$g/bin:$f/bin:$s/bin:$e/bin:$p/bin:$h/bin:$kf/bin:$qt/bin:$qt/libexec:$wl/bin:$PATH"
-export QT_PLUGIN_PATH="$sp/lib/qt6/plugins:$c/lib/qt6/plugins:$m/lib/qt6/plugins:$d/lib/qt6/plugins:$g/lib/qt6/plugins:$f/lib/qt6/plugins:$s/lib/qt6/plugins:$p/lib/qt6/plugins:$e/lib/qt6/plugins:$h/lib/qt6/plugins:$kf/lib/qt6/plugins:$qt/plugins"
-export QML2_IMPORT_PATH="$sp/lib/qt6/qml:$c/lib/qt6/qml:$m/lib/qt6/qml:$d/lib/qt6/qml:$g/lib/qt6/qml:$f/lib/qt6/qml:$s/lib/qt6/qml:$p/lib/qt6/qml:$e/lib/qt6/qml:$h/lib/qt6/qml:$kf/lib/qt6/qml:$qt/qml"
+export PATH="$di/bin:$sp/bin:$c/bin:$m/bin:$d/bin:$g/bin:$f/bin:$s/bin:$e/bin:$p/bin:$h/bin:$kf/bin:$qt/bin:$qt/libexec:$wl/bin:$PATH"
+export QT_PLUGIN_PATH="$di/lib/qt6/plugins:$sp/lib/qt6/plugins:$c/lib/qt6/plugins:$m/lib/qt6/plugins:$d/lib/qt6/plugins:$g/lib/qt6/plugins:$f/lib/qt6/plugins:$s/lib/qt6/plugins:$p/lib/qt6/plugins:$e/lib/qt6/plugins:$h/lib/qt6/plugins:$kf/lib/qt6/plugins:$qt/plugins"
+export QML2_IMPORT_PATH="$di/lib/qt6/qml:$sp/lib/qt6/qml:$c/lib/qt6/qml:$m/lib/qt6/qml:$d/lib/qt6/qml:$g/lib/qt6/qml:$f/lib/qt6/qml:$s/lib/qt6/qml:$p/lib/qt6/qml:$e/lib/qt6/qml:$h/lib/qt6/qml:$kf/lib/qt6/qml:$qt/qml"
 export QML_IMPORT_PATH="$QML2_IMPORT_PATH"
-export XDG_DATA_DIRS="$sp/share:$c/share:$m/share:$d/share:$g/share:$f/share:$s/share:$p/share:$e/share:$h/share:$kf/share:/usr/share"
+export XDG_DATA_DIRS="$di/share:$sp/share:$c/share:$m/share:$d/share:$g/share:$f/share:$s/share:$p/share:$e/share:$h/share:$kf/share:/usr/share"
 mkdir -m700 "$out/smoke-home" "$out/smoke-runtime";mkdir "$out/fixture" "$out/extracted"
 printf 'native fixture\n' > "$out/fixture/SwitchGearFixture.txt"
 python3 - "$out" <<'PY'
@@ -32,6 +32,44 @@ start=len(data);data+=b'xref\n0 6\n0000000000 65535 f \n'+b''.join(f'{o:010} 000
 (p/'SwitchOkularFixture.pdf').write_bytes(data)
 PY
 
+cat > "$out/discover-smoke.sh" <<'DISCOVER_SMOKE'
+#!/usr/bin/env bash
+set -euo pipefail
+device=$1;out=$2
+"$device/bin/plasma-discover" --version |tee "$out/discover-version.log";grep -F '6.6.7' "$out/discover-version.log"
+"$device/bin/plasma-discover" --listbackends 2>&1 |tee "$out/discover-backends.log"
+for backend in packagekit flatpak fwupd kns;do grep -i -F "$backend" "$out/discover-backends.log";done
+# Start only the requested Ubuntu package backend in a disposable guest, never
+# a Discover update/install operation.
+"$device/bin/plasma-discover" --backends packagekit-backend > "$out/discover-runtime.log" 2>&1 & app=$!
+trap 'kill "$app" 2>/dev/null || :;wait "$app" 2>/dev/null || :' EXIT
+# Qt may use org.kde.discover or discover rather than the executable name
+# in WM_CLASS. Verify a real, mapped application window owned by this PID.
+: > "$out/discover-window.log"
+for i in $(seq 1 120);do
+ kill -0 "$app"
+ while read -r wid;do
+  [[ -n "$wid" ]] || continue
+  props=$(xprop -id "$wid" WM_CLASS _NET_WM_NAME _NET_WM_PID 2>/dev/null || :)
+  geom=$(xwininfo -id "$wid" 2>/dev/null || :)
+  if grep -iq 'discover' <<<"$props" && grep -Eq "_NET_WM_PID.*= $app$" <<<"$props" &&
+     grep -q 'Map State: IsViewable' <<<"$geom" &&
+     awk '/Width:/{w=$2}/Height:/{h=$2}END{exit !(w>=320 && h>=240)}' <<<"$geom";then
+   printf '%s\n%s\n%s\n' "$wid" "$props" "$geom" > "$out/discover-window.log"
+   break
+  fi
+ done < <(xdotool search --onlyvisible --pid "$app" 2>/dev/null || :)
+ [[ ! -s "$out/discover-window.log" ]] || break
+ sleep .3
+done
+if [[ ! -s "$out/discover-window.log" ]];then
+ xwininfo -root -tree > "$out/discover-window-tree.log" || :
+ cat "$out/discover-runtime.log" >&2
+ exit 1
+fi
+cat "$out/discover-window.log";kill -0 "$app"
+echo 'Native Discover Ubuntu PackageKit backend and real visible window; compiled Flatpak, fwupd, KNS also listed' |tee "$out/runtime-smoke.log"
+DISCOVER_SMOKE
 cat > "$out/runtime.sh" <<'SMOKE'
 #!/usr/bin/env bash
 set -euo pipefail
@@ -100,6 +138,7 @@ im=Image.open(sys.argv[1]);assert im.size==(1280,720) and len(im.getcolors(1280*
 print('Installed native Spectacle captured real X11 desktop at 1280x720')
 PY
 echo 'Installed Spectacle native screenshot passed' | tee "$out/spectacle-capture.log"
+bash "$out/discover-smoke.sh" /opt/switch-plasma6/plasma-discover-6.6.7 "$out"
 mkdir -p "$HOME/.themes";ln -s "$c/share/themes/Breeze" "$HOME/.themes/Breeze"
 GTK_THEME=Breeze "$c/lib/libexec/gtk3_preview" > "$out/gtk-preview.log" 2>&1 & gtkpid=$!;pids+=($gtkpid)
 for i in $(seq 1 70);do
@@ -114,4 +153,5 @@ test -f "$c/lib/qt6/qml/org/kde/plasma/private/bluetooth/qmldir"
 test -f "$d/lib/qt6/qml/org/kde/plasma/private/volume/qmldir"
 echo 'Installed private DEBs: X11 desktop/panel, KScreen, private portal settings, live KCalc/Kate/Dolphin/Gwenview/Okular windows, GTK preview, Konsole command, Ark archive extraction' | tee "$out/runtime-smoke.log"
 SMOKE
-HOME="$out/smoke-home" XDG_CONFIG_HOME="$out/smoke-home/.config" XDG_CACHE_HOME="$out/smoke-home/.cache" XDG_RUNTIME_DIR="$out/smoke-runtime" XDG_CONFIG_DIRS="$sp/etc/xdg:$c/etc/xdg:$m/etc/xdg:$d/etc/xdg:$p/etc/xdg:$kf/etc/xdg:/etc/xdg" XDG_MENU_PREFIX=plasma- XDG_CURRENT_DESKTOP=KDE XDG_SESSION_TYPE=x11 xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +extension RANDR +extension COMPOSITE' env QT_QPA_PLATFORM=xcb QT_QPA_PLATFORMTHEME=kde LIBGL_ALWAYS_SOFTWARE=1 dbus-run-session -- bash "$out/runtime.sh" "$p" "$kf" "$d" "$g" "$f" "$out" "$m" "$c"
+HOME="$out/smoke-home" XDG_CONFIG_HOME="$out/smoke-home/.config" XDG_CACHE_HOME="$out/smoke-home/.cache" XDG_RUNTIME_DIR="$out/smoke-runtime" XDG_CONFIG_DIRS="$di/etc/xdg:$sp/etc/xdg:$c/etc/xdg:$m/etc/xdg:$d/etc/xdg:$p/etc/xdg:$kf/etc/xdg:/etc/xdg" XDG_MENU_PREFIX=plasma- XDG_CURRENT_DESKTOP=KDE XDG_SESSION_TYPE=x11 xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +extension RANDR +extension COMPOSITE' env QT_QPA_PLATFORM=xcb QT_QPA_PLATFORMTHEME=kde LIBGL_ALWAYS_SOFTWARE=1 dbus-run-session -- bash "$out/runtime.sh" "$p" "$kf" "$d" "$g" "$f" "$out" "$m" "$c"
+
