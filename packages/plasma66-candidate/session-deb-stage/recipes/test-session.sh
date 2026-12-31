@@ -1,0 +1,83 @@
+#!/usr/bin/env bash
+set -euo pipefail
+out=$(realpath -m "$1");mkdir "$out"
+export HOME="$out/home" XDG_RUNTIME_DIR="$out/runtime"
+mkdir -m700 "$HOME" "$XDG_RUNTIME_DIR";mkdir -p "$HOME/.config" "$HOME/.local/share"
+printf 'original Plasma 5 config sentinel\n' > "$HOME/.config/kdeglobals"
+printf 'original panel sentinel\n' > "$HOME/.config/plasma-org.kde.plasma.desktop-appletsrc"
+printf 'existing data sentinel\n' > "$HOME/.local/share/unchanged.txt"
+sha256sum "$HOME/.config/kdeglobals" "$HOME/.config/plasma-org.kde.plasma.desktop-appletsrc" "$HOME/.local/share/unchanged.txt" > "$out/legacy-before.log"
+cat > "$out/session-test.sh" <<'SMOKE'
+#!/usr/bin/env bash
+set -euo pipefail
+out=$1
+pfx=/opt/switch-plasma6;p=$pfx/plasma-6.6.7
+export LIBGL_ALWAYS_SOFTWARE=1 QT_LOGGING_RULES='org.kde.startup.debug=true'
+/usr/bin/switch-plasma66-x11 > "$out/startplasma.log" 2>&1 & launcher=$!
+trap 'kill "$launcher" 2>/dev/null || :; wait "$launcher" 2>/dev/null || :' EXIT
+for i in $(seq 1 180);do
+ kill -0 "$launcher"
+ {
+  for w in $(xprop -root _NET_CLIENT_LIST | grep -oE '0x[0-9a-f]+' || :);do xprop -id "$w" _NET_WM_WINDOW_TYPE WM_CLASS WM_NAME _NET_WM_PID;done
+ } > "$out/desktop-windows.log"
+ if grep -q '_NET_WM_WINDOW_TYPE_DESKTOP' "$out/desktop-windows.log" && grep -q '_NET_WM_WINDOW_TYPE_DOCK' "$out/desktop-windows.log";then break;fi
+ sleep 1
+done
+grep -F '_NET_WM_WINDOW_TYPE_DESKTOP' "$out/desktop-windows.log";grep -F '_NET_WM_WINDOW_TYPE_DOCK' "$out/desktop-windows.log"
+# Determine the real owning process of the native shell and use its fresh bus.
+pid=''
+for w in $(xdotool search --onlyvisible --class plasmashell);do
+ candidate=$(xdotool getwindowpid "$w" 2>/dev/null || :)
+ if [[ "$candidate" =~ ^[0-9]+$ && $(readlink -f "/proc/$candidate/exe") == "$p/bin/plasmashell" ]];then pid=$candidate;break;fi
+done
+[[ "$pid" =~ ^[0-9]+$ && $(readlink -f "/proc/$pid/exe") == "$p/bin/plasmashell" ]]
+python3 - "$pid" "$out" <<'PY'
+import os,pathlib,sys
+pid,out=sys.argv[1:];e=dict(x.split(b'=',1) for x in pathlib.Path('/proc/'+pid+'/environ').read_bytes().split(b'\0') if b'=' in x)
+home=os.environ['HOME'].encode()
+assert e[b'XDG_CONFIG_HOME']==home+b'/.config/switch-plasma66'
+assert e[b'XDG_DATA_HOME']==home+b'/.local/share/switch-plasma66'
+assert e[b'KDE_SESSION_VERSION']==b'6'
+assert e[b'XDG_SESSION_TYPE']==b'x11'
+(pathlib.Path(out)/'session-bus.private').write_bytes(e[b'DBUS_SESSION_BUS_ADDRESS'])
+(pathlib.Path(out)/'private-profile.log').write_text('KDE_SESSION_VERSION=6, isolated candidate config/data, X11, private session bus\n')
+PY
+export DBUS_SESSION_BUS_ADDRESS=$(cat "$out/session-bus.private")
+rm "$out/session-bus.private"
+gdbus wait --session --timeout 15 org.kde.KWin
+gdbus wait --session --timeout 15 org.kde.ksmserver
+gdbus wait --session --timeout 15 org.kde.kded6
+gdbus wait --session --timeout 15 org.kde.plasmashell
+gdbus call --session --dest org.freedesktop.DBus --object-path /org/freedesktop/DBus --method org.freedesktop.DBus.ListNames > "$out/session-bus-names.log"
+grep -F 'Using classic boot' "$out/startplasma.log"
+# Start a real app with the same private profile and Qt6 paths, preserving existing profile.
+python3 - "$pid" "$out" <<'PY'
+import subprocess,os,pathlib,sys
+pid,out=sys.argv[1:];e=dict(x.split('=',1) for x in pathlib.Path('/proc/'+pid+'/environ').read_bytes().decode().split('\0') if '=' in x)
+with open(pathlib.Path(out)/'systemsettings.log','w') as f:
+ p=subprocess.Popen(['/opt/switch-plasma6/plasma-6.6.7/bin/systemsettings'],env=e,stdout=f,stderr=subprocess.STDOUT)
+ pathlib.Path(out,'settings-pid.private').write_text(str(p.pid))
+PY
+for i in $(seq 1 75);do
+ if xdotool search --onlyvisible --class systemsettings > "$out/settings-window.log" 2>/dev/null;then break;fi
+ sleep .4
+done
+test -s "$out/settings-window.log";w=$(head -1 "$out/settings-window.log");spid=$(xdotool getwindowpid "$w")
+[[ $(readlink -f "/proc/$spid/exe") == "$p/bin/systemsettings" ]]
+xprop -id "$w" WM_CLASS WM_NAME _NET_WM_PID > "$out/settings-live-window.log"
+kill "$spid" 2>/dev/null || :
+rm -f "$out/settings-pid.private"
+# Request only ordinary logout in this isolated CI session, never shutdown/reboot.
+timeout 50 gdbus call --session --dest org.kde.Shutdown --object-path /Shutdown --method org.kde.Shutdown.logout > "$out/logout.log"
+for i in $(seq 1 60);do
+ if ! kill -0 "$launcher" 2>/dev/null;then break;fi
+ sleep 1
+done
+if kill -0 "$launcher" 2>/dev/null;then echo 'Native logout did not terminate private session' >&2;exit 1;fi
+wait "$launcher"
+sha256sum -c "$out/legacy-before.log" | tee "$out/legacy-preserved.log"
+test -f "$HOME/.config/switch-plasma66/startkderc"
+grep -F 'systemdBoot=false' "$HOME/.config/switch-plasma66/startkderc"
+echo 'Actual upstream startplasma-x11 classic startup, private Plasma6 profile, desktop and panel, System Settings and normal logout passed; legacy profile unchanged' | tee "$out/session-smoke.log"
+SMOKE
+xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +extension RANDR +extension COMPOSITE' bash "$out/session-test.sh" "$out"

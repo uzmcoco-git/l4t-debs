@@ -1,0 +1,92 @@
+name: Native Noble ARM64 opt-in Plasma 6.6 X11 session package
+on:
+  push:
+    branches: [candidate/plasma66-noble]
+    paths:
+      - 'packages/plasma66-candidate/session-deb-stage/recipes/test-session.sh'
+      - '.github/workflows/plasma66-session-deb-stage.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  session-test:
+    if: github.repository == 'uzmcoco-git/l4t-debs' && github.ref == 'refs/heads/candidate/plasma66-noble'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify exact accepted native runtime DEB archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ $(uname -m) == aarch64 && $(dpkg --print-architecture) == arm64 ]]
+          . /etc/os-release
+          [[ "$ID:$VERSION_CODENAME" == ubuntu:noble ]]
+          test ! -e /opt/switch-plasma6
+          test ! -e /usr/share/xsessions/switch-plasma66-x11.desktop
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18333929278/zip" > "$RUNNER_TEMP/core.zip"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18341560344/zip" > "$RUNNER_TEMP/addons.zip"
+          echo "975ff21b0d368b388a746e6b8a5e5d0c90e612c718f414a9d46ea5db8349fbe3  $RUNNER_TEMP/core.zip" |sha256sum -c -
+          echo "b0cd45c374ff4a27a28078215d67c0cdaa261771ccc360e630842baba64d1f2d  $RUNNER_TEMP/addons.zip" |sha256sum -c -
+          for part in core addons;do
+            mkdir "$RUNNER_TEMP/$part";unzip -q "$RUNNER_TEMP/$part.zip" -d "$RUNNER_TEMP/$part"
+            (cd "$RUNNER_TEMP/$part";sha256sum -c SHA256SUMS)
+          done
+      - name: Build the separate opt-in session package
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/session-root"
+          mkdir -p "$root/DEBIAN" "$root/usr/bin" "$root/usr/share/xsessions" "$root/usr/share/doc/switch-plasma66-session" "$RUNNER_TEMP/session-debs"
+          src=packages/plasma66-candidate/session-deb-stage
+          install -m0755 "$src/recipes/switch-plasma66-x11" "$root/usr/bin/switch-plasma66-x11"
+          install -m0644 "$src/reference/switch-plasma66-x11.desktop" "$root/usr/share/xsessions/switch-plasma66-x11.desktop"
+          cp "$src/README.md" "$root/usr/share/doc/switch-plasma66-session/README.Switch-candidate"
+          python3 - "$root" "$RUNNER_TEMP/core/package-receipt.json" "$RUNNER_TEMP/addons/package-receipt.json" <<'PY'
+          import pathlib,json,sys
+          root=pathlib.Path(sys.argv[1]);deps=[]
+          for f in sys.argv[2:]:
+           deps.extend(f'{k} (= {v["version"]})' for k,v in json.load(open(f)).items() if not k.endswith('-dev'))
+          assert len(deps)==35
+          deps.extend(['util-linux','dbus-x11','xdg-utils','x11-xserver-utils'])
+          (root/'DEBIAN/control').write_text('Package: switch-plasma66-session\nVersion: 6.6.7-1+24.04\nArchitecture: arm64\nMaintainer: Switch L4T Packaging <packages@localhost>\nPriority: optional\nSection: kde\nDepends: '+', '.join(deps)+'\nDescription: Opt-in private Switch Plasma 6.6 X11 session\n Separate candidate login option; does not set the default session.\n')
+          PY
+          dpkg-deb --root-owner-group -Zxz --build "$root" "$RUNNER_TEMP/session-debs/switch-plasma66-session_6.6.7-1+24.04_arm64.deb"
+          cd "$RUNNER_TEMP/session-debs";sha256sum *.deb > SHA256SUMS;dpkg-deb --info *.deb
+      - name: Install runtime-only DEBs and exercise actual isolated upstream X11 login/logout
+        run: |
+          set -euo pipefail
+          mapfile -t pkgs < <(find "$RUNNER_TEMP/core" "$RUNNER_TEMP/addons" "$RUNNER_TEMP/session-debs" -maxdepth 1 -name '*.deb' ! -name '*-dev_*' |sort)
+          test "${#pkgs[@]}" -eq 36
+          sudo apt-get update
+          sudo apt-get -s install --no-install-recommends "${pkgs[@]}"
+          sudo apt-get install -y --no-install-recommends "${pkgs[@]}"
+          sudo apt-get install -y --no-install-recommends xvfb xauth xdotool x11-utils mesa-utils
+          dpkg --audit
+          for part in core addons;do
+            (cd "$RUNNER_TEMP/$part";sha256sum --quiet -c runtime-payload.sha256
+            python3 - <<'PY'
+          import pathlib,json,subprocess
+          for p,v in json.load(open('runtime-links.json')).items():assert pathlib.Path(p).is_symlink() and str(pathlib.Path(p).readlink())==v
+          for n,v in json.load(open('package-receipt.json')).items():
+           r=subprocess.run(['dpkg-query','-W','-f=${db:Status-Status} ${Version}',n],capture_output=True,text=True)
+           if n.endswith('-dev'):assert r.returncode!=0 or not r.stdout.startswith('installed '),(n,r.stdout)
+           else:assert r.stdout=='installed '+v['version'],(n,r.stdout)
+          PY
+            )
+          done
+          cmp /usr/bin/switch-plasma66-x11 packages/plasma66-candidate/session-deb-stage/recipes/switch-plasma66-x11
+          cmp /usr/share/xsessions/switch-plasma66-x11.desktop packages/plasma66-candidate/session-deb-stage/reference/switch-plasma66-x11.desktop
+          bash packages/plasma66-candidate/session-deb-stage/recipes/test-session.sh "$RUNNER_TEMP/session-review"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: plasma66-session-native-arm64-review
+          path: |
+            ${{ runner.temp }}/session-debs/*.deb
+            ${{ runner.temp }}/session-debs/SHA256SUMS
+            ${{ runner.temp }}/session-review/*.log
+          retention-days: 14
+          if-no-files-found: error
