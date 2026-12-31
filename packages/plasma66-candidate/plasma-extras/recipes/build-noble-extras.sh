@@ -62,7 +62,7 @@ for m in qcoro libqaccessibilityclient;do
  if [[ "$m" == qcoro ]];then
    # Plasma Core/DBus/Network and existing Qt Quick/QML supported. Private Qt
    # WebSockets has not yet been built; revisit this optional module if needed.
-   extra=(-DUSE_QT_VERSION=6 -DQCORO_WITH_QTDBUS=ON -DQCORO_WITH_QTNETWORK=ON -DQCORO_WITH_QTWEBSOCKETS=OFF -DQCORO_WITH_QTQUICK=ON -DQCORO_WITH_QML=ON -DQCORO_WITH_QTTEST=ON -DQCORO_BUILD_EXAMPLES=OFF)
+   extra=(-DBUILD_SHARED_LIBS=ON -DUSE_QT_VERSION=6 -DQCORO_WITH_QTDBUS=ON -DQCORO_WITH_QTNETWORK=ON -DQCORO_WITH_QTWEBSOCKETS=OFF -DQCORO_WITH_QTQUICK=ON -DQCORO_WITH_QML=ON -DQCORO_WITH_QTTEST=ON -DQCORO_BUILD_EXAMPLES=OFF)
  fi
  cmake -S "$source/$m" -B "$b" -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$extras" \
   -DCMAKE_PREFIX_PATH="$extras;$plasma;$helpers;$kf;$qt;$wl" -DCMAKE_INSTALL_RPATH="$extras/lib;$plasma/lib;$helpers/lib;$kf/lib;$qt/lib;$wl/lib" \
@@ -162,7 +162,10 @@ with (out/'payload.sha256').open('w') as f,(out/'new-elf-ldd.log').open('w') as 
   for name,link in re.findall(r'(libQt6\S+|libQCoro6\S+|libqaccessibilityclient\S+)\s+=>\s+(\S+)',r):
    expect=pfx+('/qt-6.10.3/lib/' if name.startswith('libQt6') else '/plasma-extras-6.6.7/lib/')
    assert link.startswith(expect),(p,name,link)
-assert elf>=5
+assert elf>=6, f'Expected five QCoro shared libraries and QAccessibilityClient, got {elf}'
+for component in ('Core','DBus','Network','Quick','Qml'):
+ assert (extras/'lib'/f'libQCoro6{component}.so').is_symlink(), component
+assert (extras/'lib'/'libqaccessibilityclient-qt6.so').is_symlink()
 print('Unchanged native base',len(oldfiles),len(oldlinks),'new ELF files',elf)
 (out/'base-receipt.log').write_text(f'Input stage2 exact ZIP SHA256 8e3ce7f898b1589a3bf63b73243bdea1d43dec4471c607859d153af88f2510c3; unchanged {len(oldfiles)} files and {len(oldlinks)} symlinks. No system Qt linked. New native ELFs {elf}.\n')
 PYVERIFY
