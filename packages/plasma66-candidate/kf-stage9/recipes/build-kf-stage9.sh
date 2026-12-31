@@ -49,10 +49,36 @@ for p in stage.rglob('*'):
 PY
 }
 # Purpose requires the installed org.kde.prison QML module at configure time.
+# Rebuild Noble's authenticated, patched Poppler against the private Qt ABI.
+# The distro Qt6 wrapper brought in /lib/aarch64-linux-gnu/libQt6Gui.so.6.
+poppler=$(realpath "$4")
+b="$out/build-poppler";d="$out/stage-poppler";mkdir "$d"
+cmake -S "$poppler/source" -B "$b" -G Ninja \
+  -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$kf" -DCMAKE_INSTALL_LIBDIR=lib \
+  -DCMAKE_PREFIX_PATH="$kf;$qt;$wl" -DQt6_DIR="$qt/lib/cmake/Qt6" \
+  -DCMAKE_INSTALL_RPATH="$kf/lib;$qt/lib;$wl/lib" -DCMAKE_INSTALL_RPATH_USE_LINK_PATH=OFF \
+  -DENABLE_QT5=OFF -DENABLE_QT6=ON -DENABLE_CPP=OFF -DENABLE_GLIB=OFF -DENABLE_UTILS=OFF \
+  -DBUILD_GTK_TESTS=OFF -DBUILD_QT5_TESTS=OFF -DBUILD_QT6_TESTS=OFF -DBUILD_CPP_TESTS=OFF \
+  -DENABLE_UNSTABLE_API_ABI_HEADERS=ON -DBUILD_TESTING=OFF \
+  2>&1 | tee "$out/poppler-configure.log"
+cmake --build "$b" --parallel 2 2>&1 | tee "$out/poppler-build.log"
+DESTDIR="$d" cmake --install "$b" 2>&1 | tee "$out/poppler-install.log"
+verify_stage "$d";merge_stage "$d$kf"
+test -e "$kf/lib/libpoppler-qt6.so"
+test -e "$kf/lib/libpoppler.so"
+for module in poppler poppler-qt6;do
+  pkg-config --variable=pcfiledir "$module" | grep -Fx "$kf/lib/pkgconfig"
+done
+ldd "$kf/lib/libpoppler-qt6.so" | tee "$out/poppler-qt6-ldd.log"
+! grep -q 'not found' "$out/poppler-qt6-ldd.log"
+awk -v q="$qt/lib/" -v k="$kf/lib/" '/libQt6.* =>/ {if(index($3,q)!=1)bad=1} /libpoppler\.so.* =>/ {if(index($3,k)!=1)bad=1;else found=1} END{exit bad||!found}' "$out/poppler-qt6-ldd.log"
+mkdir -p "$out/corresponding-source/poppler-noble"
+find "$poppler" -maxdepth 1 -type f -exec cp -a {} "$out/corresponding-source/poppler-noble/" \;
+rm -rf "$b" "$d"
 for m in kfilemetadata baloo prison purpose kuserfeedback;do
   b="$out/build-$m";d="$out/stage-$m";mkdir "$d";extra=()
   case "$m" in
-    kfilemetadata) extra=(-DENABLE_MOBIPOCKET_TEXT_EXTRACTION=OFF);;
+    kfilemetadata) extra=(-DENABLE_MOBIPOCKET_TEXT_EXTRACTION=OFF -DPoppler_Core_LIBRARY="$kf/lib/libpoppler.so" -DPoppler_Qt6_LIBRARY="$kf/lib/libpoppler-qt6.so");;
     baloo) extra=(-DBUILD_INDEXER_SERVICE=ON -DBUILD_EXPERIMENTAL=OFF);;
     purpose) extra=(-DUSE_DBUS=ON);;
     prison) extra=(-DWITH_DMTX=ON -DWITH_ZXING=ON -DWITH_QUICK=ON -DWITH_MULTIMEDIA=ON);;
@@ -136,7 +162,9 @@ with (out/'new-elf-ldd.log').open('w') as f:
   for line in r.stdout.splitlines():
    m=re.search(r'(libQt6\S+|libKF6\S+)\s+=>\s+(\S+)',line)
    if m:assert m[2].startswith(q if m[1].startswith('libQt6') else k),(p,line)
-  if 'libpoppler-qt6' in r.stdout:pdf=True
+  if 'libpoppler-qt6' in r.stdout and 'kfilemetadata_popplerextractor' in p.name:
+   assert re.search(r'libpoppler-qt6\S+\s+=>\s+'+re.escape(k),r.stdout),(p,r.stdout)
+   pdf=True
 assert pdf,'No PDF extractor dependency found'
 PY
 mkdir -m700 "$out/smoke-home" "$out/smoke-runtime"

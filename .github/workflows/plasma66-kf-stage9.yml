@@ -35,10 +35,42 @@ jobs:
           test -e /usr/lib/aarch64-linux-gnu/libgpgme.so
           cmake --version
           df -h
+      - name: Fetch authenticated Noble Poppler source and build dependencies
+        run: |
+          set -euo pipefail
+          printf '%s\n' 'deb-src [signed-by=/usr/share/keyrings/ubuntu-archive-keyring.gpg] http://ports.ubuntu.com/ubuntu-ports noble main universe' 'deb-src [signed-by=/usr/share/keyrings/ubuntu-archive-keyring.gpg] http://ports.ubuntu.com/ubuntu-ports noble-updates main universe' 'deb-src [signed-by=/usr/share/keyrings/ubuntu-archive-keyring.gpg] http://ports.ubuntu.com/ubuntu-ports noble-security main universe' | sudo tee /etc/apt/sources.list.d/poppler-native-source.list
+          sudo apt-get update
+          version=$(dpkg-query -W -f='${Version}' libpoppler-qt6-dev)
+          sudo apt-get build-dep -y --no-install-recommends --only-source "poppler=$version"
+          mkdir "$RUNNER_TEMP/poppler-native-source"
+          cd "$RUNNER_TEMP/poppler-native-source"
+          apt-cache showsrc poppler > index.txt
+          apt-get source --download-only --only-source "poppler=$version"
+          python3 - "$version" <<'PY'
+          import pathlib,hashlib,sys,re
+          version=sys.argv[1]
+          for paragraph in pathlib.Path('index.txt').read_text().split('\n\n'):
+              if re.search(r'^Version: '+re.escape(version)+r'$',paragraph,re.M) and re.search(r'^Package: poppler$',paragraph,re.M):
+                  section=re.search(r'^Checksums-Sha256:\n((?: [^\n]+\n?)+)',paragraph,re.M)
+                  if not section:continue
+                  entries=[line.split() for line in section.group(1).splitlines()]
+                  if not all(pathlib.Path(name).is_file() for sha,size,name in entries):continue
+                  for sha,size,name in entries:
+                      p=pathlib.Path(name)
+                      assert p.name==name and p.stat().st_size==int(size),name
+                      assert hashlib.sha256(p.read_bytes()).hexdigest()==sha,name
+                  pathlib.Path('authenticated-source.txt').write_text(paragraph+'\n')
+                  break
+          else:raise ValueError('Source files do not match authenticated Noble index')
+          PY
+          rm index.txt
+          mapfile -t dsc < <(find . -maxdepth 1 -name '*.dsc')
+          test "${#dsc[@]}" -eq 1
+          dpkg-source -x "${dsc[0]}" source
       - name: Verify independently authenticated KDE archives and signatures
         run: python3 packages/plasma66-candidate/kf-stage9/recipes/prepare-kf-stage9.py "$RUNNER_TEMP/kf-stage9-sources"
       - name: Build and smoke-test stage 9
-        run: bash packages/plasma66-candidate/kf-stage9/recipes/build-kf-stage9.sh "$RUNNER_TEMP/kf-stage8-verified" "$RUNNER_TEMP/kf-stage9-sources" "$RUNNER_TEMP/kf-stage9-out"
+        run: bash packages/plasma66-candidate/kf-stage9/recipes/build-kf-stage9.sh "$RUNNER_TEMP/kf-stage8-verified" "$RUNNER_TEMP/kf-stage9-sources" "$RUNNER_TEMP/kf-stage9-out" "$RUNNER_TEMP/poppler-native-source"
       - name: Prepare review manifest
         run: |
           set -euo pipefail
