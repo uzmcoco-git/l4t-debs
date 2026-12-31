@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
+# Start an explicitly selected private Plasma 6.6 X11 session. Never set default.
+set -euo pipefail
+umask 077
+[[ $(id -u) != 0 ]] || { echo "Run as the desktop user, not root." >&2; exit 1; }
+[[ -n ${DISPLAY:-} && -n ${XDG_RUNTIME_DIR:-} ]] || { echo "An X11 display and user runtime directory are required." >&2; exit 1; }
+[[ -d "$XDG_RUNTIME_DIR" && $(stat -c %u "$XDG_RUNTIME_DIR") == "$(id -u)" ]] || { echo "Invalid user runtime directory." >&2; exit 1; }
+prefix=/opt/switch-plasma6
+qt=$prefix/qt-6.10.3;wl=$prefix/wayland-1.26.0;kf=$prefix/kf6-6.24.1;p=$prefix/plasma-6.6.7;h=$prefix/plasma-helpers-6.6.7;e=$prefix/plasma-extras-6.6.7
+d=$prefix/plasma-device-6.6.7;g=$prefix/gear-25.12.4;f=$prefix/gear-file-manager-25.12.4;s=$prefix/gear-support-qt6;m=$prefix/gear-media-25.12.4;c=$prefix/plasma-accessories-6.6.7
+for x in "$qt" "$wl" "$kf" "$p" "$h" "$e" "$d" "$g" "$f" "$s" "$m" "$c";do
+ [[ -d "$x" ]] || { echo "Missing candidate component: $x" >&2; exit 1; }
+done
+[[ -x "$p/bin/startplasma-x11" && -x "$p/bin/kwin_x11" ]] || exit 1
+# Keep the existing Plasma 5 config, data, cache and autostart completely separate.
+export XDG_CONFIG_HOME="$HOME/.config/switch-plasma66"
+export XDG_DATA_HOME="$HOME/.local/share/switch-plasma66"
+export XDG_CACHE_HOME="$HOME/.cache/switch-plasma66"
+export XDG_STATE_HOME="$HOME/.local/state/switch-plasma66"
+for x in "$XDG_CONFIG_HOME" "$XDG_DATA_HOME" "$XDG_CACHE_HOME" "$XDG_STATE_HOME";do
+ [[ ! -L "$x" ]] || { echo "Refusing a symlinked candidate profile: $x" >&2; exit 1; }
+ mkdir -p -m 700 "$x"
+ [[ $(stat -c %u "$x") == "$(id -u)" ]] || exit 1
+done
+# Classic upstream startup prevents a Plasma 5 systemd-user target from winning.
+# This modifies only the private Plasma 6 user profile, never ~/.config/startkderc.
+# Isolated candidate run lock: no second candidate session under the same account.
+lock="$XDG_RUNTIME_DIR/switch-plasma66-session.lock"
+# Do not import arbitrary injected plugin/library paths from the old session.
+unset LD_LIBRARY_PATH LD_PRELOAD QT_PLUGIN_PATH QML_IMPORT_PATH QML2_IMPORT_PATH QT_QPA_PLATFORMTHEME QT_STYLE_OVERRIDE KDEWM KDE_FULL_SESSION KDE_SESSION_VERSION KDE_SESSION_UID WAYLAND_DISPLAY
+export PATH="$c/bin:$m/bin:$d/bin:$g/bin:$f/bin:$s/bin:$e/bin:$p/bin:$p/lib/libexec:$h/bin:$h/lib/libexec:$kf/bin:$kf/lib/libexec:$qt/bin:$qt/libexec:$wl/bin:/usr/local/bin:/usr/bin:/bin"
+export QT_PLUGIN_PATH="$c/lib/qt6/plugins:$m/lib/qt6/plugins:$d/lib/qt6/plugins:$g/lib/qt6/plugins:$f/lib/qt6/plugins:$s/lib/qt6/plugins:$p/lib/qt6/plugins:$e/lib/qt6/plugins:$h/lib/qt6/plugins:$kf/lib/qt6/plugins:$qt/plugins"
+export QML2_IMPORT_PATH="$c/lib/qt6/qml:$m/lib/qt6/qml:$d/lib/qt6/qml:$g/lib/qt6/qml:$f/lib/qt6/qml:$s/lib/qt6/qml:$p/lib/qt6/qml:$e/lib/qt6/qml:$h/lib/qt6/qml:$kf/lib/qt6/qml:$qt/qml"
+export QML_IMPORT_PATH="$QML2_IMPORT_PATH"
+export XDG_DATA_DIRS="$c/share:$m/share:$d/share:$g/share:$f/share:$s/share:$p/share:$e/share:$h/share:$kf/share:/usr/local/share:/usr/share"
+# Do not import the installed Plasma 5 /etc/xdg/autostart programs.
+export XDG_CONFIG_DIRS="$c/etc/xdg:$m/etc/xdg:$d/etc/xdg:$g/etc/xdg:$f/etc/xdg:$s/etc/xdg:$p/etc/xdg:$e/etc/xdg:$h/etc/xdg:$kf/etc/xdg"
+export QT_QPA_PLATFORM=xcb QT_QPA_PLATFORMTHEME=kde XDG_CURRENT_DESKTOP=KDE XDG_SESSION_TYPE=x11 XDG_SESSION_DESKTOP=KDE XDG_MENU_PREFIX=plasma-
+"$kf/bin/kwriteconfig6" --file "$XDG_CONFIG_HOME/startkderc" --group General --key systemdBoot false
+# A fresh session bus avoids activating the installed Plasma 5 session services.
+# Hardware system bus/audio sockets remain untouched.
+unset DBUS_SESSION_BUS_ADDRESS DBUS_SESSION_BUS_PID DBUS_SESSION_BUS_WINDOWID
+exec flock -n -o "$lock" dbus-run-session -- "$p/bin/startplasma-x11"

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Switch Plasma 6.6 (X11)
+Name[tr]=Switch Plasma 6.6 (X11)
+Comment=Opt-in private Plasma 6.6 candidate
+Comment[tr]=İsteğe bağlı ayrı Plasma 6.6 aday oturumu
+Exec=/usr/bin/switch-plasma66-x11
+TryExec=/usr/bin/switch-plasma66-x11
+DesktopNames=KDE
+X-KDE-PluginInfo-Version=6.6.7
