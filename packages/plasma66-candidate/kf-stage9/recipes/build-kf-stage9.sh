@@ -52,12 +52,19 @@ PY
 # Rebuild Noble's authenticated, patched Poppler against the private Qt ABI.
 # The distro Qt6 wrapper brought in /lib/aarch64-linux-gnu/libQt6Gui.so.6.
 poppler=$(realpath "$4")
+# Match Noble's available PDF signature backend. Preserve NSS3; only omit
+# GPGME when the authenticated distribution binary itself has no such backend.
+readelf -d /usr/lib/aarch64-linux-gnu/libpoppler.so | tee "$out/poppler-noble-backends.log"
+grep -q 'libnss3.so' "$out/poppler-noble-backends.log"
+! grep -Ei '\(NEEDED\).*libgpgme' "$out/poppler-noble-backends.log"
+grep -inE 'ENABLE_GPGME|ENABLE_NSS3' "$poppler/source/debian/rules" | tee "$out/poppler-noble-rules.log" || true
 b="$out/build-poppler";d="$out/stage-poppler";mkdir "$d"
 cmake -S "$poppler/source" -B "$b" -G Ninja \
   -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$kf" -DCMAKE_INSTALL_LIBDIR=lib \
   -DCMAKE_PREFIX_PATH="$kf;$qt;$wl" -DQt6_DIR="$qt/lib/cmake/Qt6" \
   -DCMAKE_INSTALL_RPATH="$kf/lib;$qt/lib;$wl/lib" -DCMAKE_INSTALL_RPATH_USE_LINK_PATH=OFF \
   -DENABLE_QT5=OFF -DENABLE_QT6=ON -DENABLE_CPP=OFF -DENABLE_GLIB=OFF -DENABLE_UTILS=OFF \
+  -DENABLE_GPGME=OFF -DENABLE_NSS3=ON \
   -DBUILD_GTK_TESTS=OFF -DBUILD_QT5_TESTS=OFF -DBUILD_QT6_TESTS=OFF -DBUILD_CPP_TESTS=OFF \
   -DENABLE_UNSTABLE_API_ABI_HEADERS=ON -DBUILD_TESTING=OFF \
   2>&1 | tee "$out/poppler-configure.log"
@@ -66,6 +73,8 @@ DESTDIR="$d" cmake --install "$b" 2>&1 | tee "$out/poppler-install.log"
 verify_stage "$d";merge_stage "$d$kf"
 test -e "$kf/lib/libpoppler-qt6.so"
 test -e "$kf/lib/libpoppler.so"
+readelf -d "$kf/lib/libpoppler.so" | tee "$out/poppler-private-backends.log"
+grep -q 'libnss3.so' "$out/poppler-private-backends.log"
 for module in poppler poppler-qt6;do
   pkg-config --variable=pcfiledir "$module" | grep -Fx "$kf/lib/pkgconfig"
 done
