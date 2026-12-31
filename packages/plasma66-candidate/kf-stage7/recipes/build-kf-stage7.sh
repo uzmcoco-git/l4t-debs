@@ -54,6 +54,22 @@ cmake --build "$out/build-polkit" --parallel 2 2>&1 | tee "$out/polkit-qt-build.
 DESTDIR="$d" cmake --install "$out/build-polkit" 2>&1 | tee "$out/polkit-qt-install.log"
 verify_stage "$d";merge_stage "$d$kf";rm -rf "$d" "$out/build-polkit"
 pkg-config --modversion polkit-qt6-1 | grep -Fx 0.201.1
+# Build QCA with the exact private Qt ABI rather than the Noble Qt 6.4-linked library.
+d="$out/stage-qca";mkdir "$d"
+cmake -S "$source/qca-2.3.12" -B "$out/build-qca" -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$kf" -DCMAKE_PREFIX_PATH="$kf;$qt;$wl" -DBUILD_WITH_QT6=ON -DQCA_INSTALL_IN_QT_PREFIX=OFF -DBUILD_TESTS=OFF -DBUILD_TOOLS=ON -DBUILD_PLUGINS=auto -DWITH_ossl_PLUGIN=yes -DWITH_cyrus-sasl_PLUGIN=yes -DWITH_gcrypt_PLUGIN=yes -DQCA_PLUGINS_INSTALL_DIR="$kf/lib/qt6/plugins" -DCMAKE_INSTALL_RPATH="$kf/lib;$qt/lib;$wl/lib" -DCMAKE_INSTALL_RPATH_USE_LINK_PATH=OFF 2>&1 | tee "$out/qca-configure.log"
+cmake --build "$out/build-qca" --parallel 2 2>&1 | tee "$out/qca-build.log"
+DESTDIR="$d" cmake --install "$out/build-qca" 2>&1 | tee "$out/qca-install.log"
+verify_stage "$d";merge_stage "$d$kf";rm -rf "$d" "$out/build-qca"
+pkg-config --modversion qca2-qt6 | grep -Fx 2.3.12
+pkg-config --variable=pcfiledir qca2-qt6 | grep -Fx "$kf/lib/pkgconfig"
+test -f "$kf/lib/cmake/Qca-qt6/Qca-qt6Config.cmake"
+test -f "$kf/lib/qt6/plugins/crypto/libqca-ossl.so"
+ldd "$kf/lib/libqca-qt6.so" | tee "$out/qca-core-ldd.log"
+ldd "$kf/lib/qt6/plugins/crypto/libqca-ossl.so" | tee "$out/qca-ossl-ldd.log"
+for log in "$out/qca-core-ldd.log" "$out/qca-ossl-ldd.log"; do
+  ! grep -F 'not found' "$log"
+  awk -v prefix="$qt/lib/" '/libQt6.* =>/ {if (index($3,prefix)!=1) {print "Unexpected Qt library: "$0;bad=1}} END{exit bad}' "$log"
+done
 for m in kauth kconfigwidgets kiconthemes kjobwidgets kded kxmlgui qqc2-desktop-style kwallet knewstuff ksvg;do
   b="$out/build-$m";d="$out/stage-$m";mkdir "$d";extra=()
   case "$m" in
@@ -63,7 +79,7 @@ for m in kauth kconfigwidgets kiconthemes kjobwidgets kded kxmlgui qqc2-desktop-
     kjobwidgets) extra=(-DUSE_DBUS=ON -DWITH_X11=ON -DBUILD_PYTHON_BINDINGS=OFF);;
     kxmlgui) extra=(-DUSE_DBUS=ON -DFORCE_DISABLE_KGLOBALACCEL=OFF -DBUILD_PYTHON_BINDINGS=OFF);;
     qqc2-desktop-style) extra=(-DUSE_DBUS=ON);;
-    kwallet) extra=(-DBUILD_KSECRETD=ON -DBUILD_KWALLETD=ON -DBUILD_KWALLET_QUERY=ON -DWITH_X11=ON);;
+    kwallet) extra=(-DBUILD_KSECRETD=ON -DBUILD_KWALLETD=ON -DBUILD_KWALLET_QUERY=ON -DWITH_X11=ON -DQca-qt6_DIR="$kf/lib/cmake/Qca-qt6");;
     ksvg) extra=(-DBUILD_TOOLS=ON);;
   esac
   cmake -S "$source/$m-6.24.1" -B "$b" -G Ninja \
@@ -97,7 +113,7 @@ find_package(KF6KDED 6.24.1 EXACT CONFIG REQUIRED)
 find_package(KF6XmlGui 6.24.1 EXACT CONFIG REQUIRED)
 find_package(KF6QQC2DesktopStyle 6.24.1 EXACT CONFIG REQUIRED)
 find_package(KF6Wallet 6.24.1 EXACT CONFIG REQUIRED)
-find_package(Qca-qt6 2.3.1 REQUIRED)
+find_package(Qca-qt6 2.3.12 EXACT REQUIRED CONFIG)
 find_package(KF6NewStuffCore 6.24.1 EXACT CONFIG REQUIRED)
 find_package(KF6Svg 6.24.1 EXACT CONFIG REQUIRED)
 add_executable(smoke smoke.cpp)
@@ -148,6 +164,7 @@ cmake --build "$out/smoke-build" --parallel 2
 export QT_PLUGIN_PATH="$kf/lib/qt6/plugins:$qt/plugins" QML2_IMPORT_PATH="$kf/lib/qt6/qml:$qt/qml" XDG_DATA_DIRS="$kf/share:/usr/share"
 ldd "$out/smoke-build/smoke" | tee "$out/runtime-ldd.log"
 ! grep -q 'not found' "$out/runtime-ldd.log"
+grep -E "libqca-qt6.so.* => $kf/lib/" "$out/runtime-ldd.log"
 # QCA is a signed native Noble dependency; every Qt 6 runtime library must resolve to our private SDK.
 awk -v prefix="$qt/lib/" '/libQt6.* =>/ {if (index($3,prefix)!=1) {print "Unexpected Qt library: "$0;bad=1}} END{exit bad}' "$out/runtime-ldd.log"
 mkdir -m700 "$out/smoke-home" "$out/smoke-runtime"
@@ -179,3 +196,4 @@ tar -C / -czf "$out/kf-stage7-combined-payload.tar.gz" opt/switch-plasma6/qt-6.1
 cp "$source/VERIFIED-KF-STAGE7-SOURCES.json" "$out/"
 cp -a "$source/corresponding-source" "$out/"
 cp "$source/VERIFIED-POLKIT-SOURCE.json" "$out/"
+cp "$source/VERIFIED-QCA-SOURCE.json" "$out/"

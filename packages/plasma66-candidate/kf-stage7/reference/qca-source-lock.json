@@ -1,0 +1,24 @@
+{
+  "version": "2.3.12",
+  "primary": "CB9387521E1EE0127DA804843FDBB55084CC5D84",
+  "signing": "994BCE565F5319CEA385EE9FB92A5F04EC949121",
+  "archive": {
+    "filename": "qca-2.3.12.tar.xz",
+    "size": 767372,
+    "sha256": "d4a2b3aa0272d73ea0c4cd2140960177fa34ddc2030e59a48ecfb80c757572c3",
+    "url": "https://download.kde.org/stable/qca/2.3.12/qca-2.3.12.tar.xz"
+  },
+  "signature": {
+    "filename": "qca-2.3.12.tar.xz.sig",
+    "size": 833,
+    "sha256": "580a07f9110dc2ad14630538c5d16cf1271fa9834d5ac0ba32adce85c1be1ef8",
+    "url": "https://download.kde.org/stable/qca/2.3.12/qca-2.3.12.tar.xz.sig"
+  },
+  "public_key": {
+    "filename": "debian-key.asc",
+    "size": 5458,
+    "sha256": "a31b015f04c60c997733357694845ec830f0b178af31806c9626c220ff5f9f40",
+    "url": "https://sources.debian.org/data/main/q/qca2/2.3.12-1/debian/upstream/signing-key.asc"
+  },
+  "verification": "Verified exact VALIDSIG RSA/SHA512 using independently published Debian upstream key and separately downloaded keyserver copy; SHA matches upstream KDE mirrorlist. Source-only private Qt6 build."
+}

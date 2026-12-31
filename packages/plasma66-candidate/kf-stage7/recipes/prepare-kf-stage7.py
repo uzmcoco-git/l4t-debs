@@ -50,3 +50,20 @@ with tarfile.open(src/polkit['archive']['filename']) as t:
     assert all(pathlib.PurePosixPath(m.name).parts[0]=='polkit-qt-1-0.201.1' for m in t.getmembers())
     t.extractall(out,filter='data')
 (out/'VERIFIED-POLKIT-SOURCE.json').write_text(json.dumps(polkit,indent=2)+'\n')
+
+qca=json.loads((root/'reference/qca-source-lock.json').read_text())
+assert qca['primary']=='CB9387521E1EE0127DA804843FDBB55084CC5D84' and qca['signing']=='994BCE565F5319CEA385EE9FB92A5F04EC949121' and qca['version']=='2.3.12'
+for k in ('archive','signature','public_key'):
+    a=qca[k];p=root/'reference'/a['filename'] if k=='public_key' else src/a['filename']
+    if k!='public_key':fetch(a['url'],p)
+    assert p.stat().st_size==a['size'] and sha(p)==a['sha256']
+gpg3=out/'gpg-qca';gpg3.mkdir(mode=0o700)
+gargs=['gpg','--batch','--no-auto-key-retrieve','--homedir',str(gpg3)]
+subprocess.run(gargs+['--import',str(root/'reference'/qca['public_key']['filename'])],check=True)
+status=subprocess.check_output(gargs+['--status-fd','1','--verify',str(src/qca['signature']['filename']),str(src/qca['archive']['filename'])],text=True)
+valid=[x.split() for x in status.splitlines() if x.startswith('[GNUPG:] VALIDSIG ')]
+assert len(valid)==1 and valid[0][2]==qca['signing'] and valid[0][-1]==qca['primary']
+with tarfile.open(src/qca['archive']['filename']) as t:
+    assert all(pathlib.PurePosixPath(m.name).parts[0]=='qca-2.3.12' for m in t.getmembers())
+    t.extractall(out,filter='data')
+(out/'VERIFIED-QCA-SOURCE.json').write_text(json.dumps(qca,indent=2)+'\n')
