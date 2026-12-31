@@ -8,8 +8,8 @@ umask 077
 [[ -d "$XDG_RUNTIME_DIR" && $(stat -c %u "$XDG_RUNTIME_DIR") == "$(id -u)" ]] || { echo "Invalid user runtime directory." >&2; exit 1; }
 prefix=/opt/switch-plasma6
 qt=$prefix/qt-6.10.3;wl=$prefix/wayland-1.26.0;kf=$prefix/kf6-6.24.1;p=$prefix/plasma-6.6.7;h=$prefix/plasma-helpers-6.6.7;e=$prefix/plasma-extras-6.6.7
-d=$prefix/plasma-device-6.6.7;g=$prefix/gear-25.12.4;f=$prefix/gear-file-manager-25.12.4;s=$prefix/gear-support-qt6;m=$prefix/gear-media-25.12.4;c=$prefix/plasma-accessories-6.6.7
-for x in "$qt" "$wl" "$kf" "$p" "$h" "$e" "$d" "$g" "$f" "$s" "$m" "$c";do
+d=$prefix/plasma-device-6.6.7;g=$prefix/gear-25.12.4;f=$prefix/gear-file-manager-25.12.4;s=$prefix/gear-support-qt6;m=$prefix/gear-media-25.12.4;c=$prefix/plasma-accessories-6.6.7;sp=$prefix/plasma-spectacle-6.6.7
+for x in "$qt" "$wl" "$kf" "$p" "$h" "$e" "$d" "$g" "$f" "$s" "$m" "$c" "$sp";do
  [[ -d "$x" ]] || { echo "Missing candidate component: $x" >&2; exit 1; }
 done
 [[ -x "$p/bin/startplasma-x11" && -x "$p/bin/kwin_x11" ]] || exit 1
@@ -29,13 +29,13 @@ done
 lock="$XDG_RUNTIME_DIR/switch-plasma66-session.lock"
 # Do not import arbitrary injected plugin/library paths from the old session.
 unset LD_LIBRARY_PATH LD_PRELOAD QT_PLUGIN_PATH QML_IMPORT_PATH QML2_IMPORT_PATH QT_QPA_PLATFORMTHEME QT_STYLE_OVERRIDE KDEWM KDE_FULL_SESSION KDE_SESSION_VERSION KDE_SESSION_UID WAYLAND_DISPLAY
-export PATH="$c/bin:$m/bin:$d/bin:$g/bin:$f/bin:$s/bin:$e/bin:$p/bin:$p/lib/libexec:$h/bin:$h/lib/libexec:$kf/bin:$kf/lib/libexec:$qt/bin:$qt/libexec:$wl/bin:/usr/local/bin:/usr/bin:/bin"
-export QT_PLUGIN_PATH="$c/lib/qt6/plugins:$m/lib/qt6/plugins:$d/lib/qt6/plugins:$g/lib/qt6/plugins:$f/lib/qt6/plugins:$s/lib/qt6/plugins:$p/lib/qt6/plugins:$e/lib/qt6/plugins:$h/lib/qt6/plugins:$kf/lib/qt6/plugins:$qt/plugins"
-export QML2_IMPORT_PATH="$c/lib/qt6/qml:$m/lib/qt6/qml:$d/lib/qt6/qml:$g/lib/qt6/qml:$f/lib/qt6/qml:$s/lib/qt6/qml:$p/lib/qt6/qml:$e/lib/qt6/qml:$h/lib/qt6/qml:$kf/lib/qt6/qml:$qt/qml"
+export PATH="$sp/bin:$c/bin:$m/bin:$d/bin:$g/bin:$f/bin:$s/bin:$e/bin:$p/bin:$p/lib/libexec:$h/bin:$h/lib/libexec:$kf/bin:$kf/lib/libexec:$qt/bin:$qt/libexec:$wl/bin:/usr/local/bin:/usr/bin:/bin"
+export QT_PLUGIN_PATH="$sp/lib/qt6/plugins:$c/lib/qt6/plugins:$m/lib/qt6/plugins:$d/lib/qt6/plugins:$g/lib/qt6/plugins:$f/lib/qt6/plugins:$s/lib/qt6/plugins:$p/lib/qt6/plugins:$e/lib/qt6/plugins:$h/lib/qt6/plugins:$kf/lib/qt6/plugins:$qt/plugins"
+export QML2_IMPORT_PATH="$sp/lib/qt6/qml:$c/lib/qt6/qml:$m/lib/qt6/qml:$d/lib/qt6/qml:$g/lib/qt6/qml:$f/lib/qt6/qml:$s/lib/qt6/qml:$p/lib/qt6/qml:$e/lib/qt6/qml:$h/lib/qt6/qml:$kf/lib/qt6/qml:$qt/qml"
 export QML_IMPORT_PATH="$QML2_IMPORT_PATH"
-export XDG_DATA_DIRS="$prefix/session-support/share:$c/share:$m/share:$d/share:$g/share:$f/share:$s/share:$p/share:$e/share:$h/share:$kf/share:/usr/local/share:/usr/share"
+export XDG_DATA_DIRS="$prefix/session-support/share:$sp/share:$c/share:$m/share:$d/share:$g/share:$f/share:$s/share:$p/share:$e/share:$h/share:$kf/share:/usr/local/share:/usr/share"
 # Do not import the installed Plasma 5 /etc/xdg/autostart programs.
-export XDG_CONFIG_DIRS="$c/etc/xdg:$m/etc/xdg:$d/etc/xdg:$g/etc/xdg:$f/etc/xdg:$s/etc/xdg:$p/etc/xdg:$e/etc/xdg:$h/etc/xdg:$kf/etc/xdg"
+export XDG_CONFIG_DIRS="$sp/etc/xdg:$c/etc/xdg:$m/etc/xdg:$d/etc/xdg:$g/etc/xdg:$f/etc/xdg:$s/etc/xdg:$p/etc/xdg:$e/etc/xdg:$h/etc/xdg:$kf/etc/xdg"
 export XDG_DESKTOP_PORTAL_DIR="$prefix/session-support/share/portal-definitions"
 [[ -f "$XDG_DESKTOP_PORTAL_DIR/kde.portal" && -f "$XDG_DESKTOP_PORTAL_DIR/portals.conf" ]] || { echo "Missing private portal definitions." >&2; exit 1; }
 export QT_QPA_PLATFORM=xcb QT_QPA_PLATFORMTHEME=kde XDG_CURRENT_DESKTOP=KDE XDG_SESSION_TYPE=x11 XDG_SESSION_DESKTOP=KDE XDG_MENU_PREFIX=plasma-

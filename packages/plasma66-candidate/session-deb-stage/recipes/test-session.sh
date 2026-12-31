@@ -84,6 +84,19 @@ test -s "$out/settings-window.log";w=$(head -1 "$out/settings-window.log");spid=
 xprop -id "$w" WM_CLASS WM_NAME _NET_WM_PID > "$out/settings-live-window.log"
 kill "$spid" 2>/dev/null || :
 rm -f "$out/settings-pid.private"
+# Invoke the actual installed Spectacle in the real candidate session environment.
+python3 - "$pid" "$out" <<'PY'
+import os,pathlib,subprocess,sys
+from PIL import Image
+pid,out=sys.argv[1:]
+e=dict(x.split('=',1) for x in pathlib.Path('/proc/'+pid+'/environ').read_bytes().decode().split('\0') if '=' in x)
+assert '/opt/switch-plasma6/plasma-spectacle-6.6.7/bin' in e['PATH'].split(':')
+capture=pathlib.Path(out)/'session-spectacle.png'
+with open(pathlib.Path(out)/'spectacle-runtime.log','w') as f:
+ subprocess.run(['/opt/switch-plasma6/plasma-spectacle-6.6.7/bin/spectacle','-b','-f','-n','-o',str(capture)],env=e,stdout=f,stderr=subprocess.STDOUT,timeout=30,check=True)
+im=Image.open(capture);assert im.size==(1280,720) and len(im.getcolors(1280*720))>2
+pathlib.Path(out,'spectacle-capture.log').write_text('Actual Spectacle screenshot in private Plasma X11 session 1280x720 passed\n')
+PY
 # Request only ordinary logout in this isolated CI session, never shutdown/reboot.
 timeout 50 gdbus call --session --dest org.kde.Shutdown --object-path /Shutdown --method org.kde.Shutdown.logout > "$out/logout.log"
 for i in $(seq 1 60);do
