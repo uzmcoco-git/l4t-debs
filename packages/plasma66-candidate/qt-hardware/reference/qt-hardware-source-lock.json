@@ -1,0 +1,37 @@
+{
+  "version": "6.10.3",
+  "sources": [
+    {
+      "name": "qtlocation",
+      "filename": "qtlocation-everywhere-src-6.10.3.tar.xz",
+      "size": 3151672,
+      "sha256": "1d0abed99f2834a7c684d23c495c5f752611fee14726f286396cf7147376799e",
+      "url": "https://download.qt.io/archive/qt/6.10/6.10.3/submodules/qtlocation-everywhere-src-6.10.3.tar.xz",
+      "metadata": "https://download.qt.io/archive/qt/6.10/6.10.3/submodules/qtlocation-everywhere-src-6.10.3.tar.xz.sha256"
+    },
+    {
+      "name": "qtpositioning",
+      "filename": "qtpositioning-everywhere-src-6.10.3.tar.xz",
+      "size": 650180,
+      "sha256": "64cf6c5d1137378ec6a276d3f6e5be7b9d299436d66cea36ebd31035314287a2",
+      "url": "https://download.qt.io/archive/qt/6.10/6.10.3/submodules/qtpositioning-everywhere-src-6.10.3.tar.xz",
+      "metadata": "https://download.qt.io/archive/qt/6.10/6.10.3/submodules/qtpositioning-everywhere-src-6.10.3.tar.xz.sha256"
+    },
+    {
+      "name": "qtsensors",
+      "filename": "qtsensors-everywhere-src-6.10.3.tar.xz",
+      "size": 1485504,
+      "sha256": "c821ca985040f2326923d1ca05f2e91f7a45a1bf8bb8c072b712dfe1f7cb8d6e",
+      "url": "https://download.qt.io/archive/qt/6.10/6.10.3/submodules/qtsensors-everywhere-src-6.10.3.tar.xz",
+      "metadata": "https://download.qt.io/archive/qt/6.10/6.10.3/submodules/qtsensors-everywhere-src-6.10.3.tar.xz.sha256"
+    },
+    {
+      "name": "qtserialport",
+      "filename": "qtserialport-everywhere-src-6.10.3.tar.xz",
+      "size": 263932,
+      "sha256": "3fb30bec133316b6f65b6e03a38087a59c7d337cd9b021486a814a9bc10a31ef",
+      "url": "https://download.qt.io/archive/qt/6.10/6.10.3/submodules/qtserialport-everywhere-src-6.10.3.tar.xz",
+      "metadata": "https://download.qt.io/archive/qt/6.10/6.10.3/submodules/qtserialport-everywhere-src-6.10.3.tar.xz.sha256"
+    }
+  ]
+}
