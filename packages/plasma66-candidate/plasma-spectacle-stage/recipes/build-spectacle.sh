@@ -112,6 +112,8 @@ project(SpectacleNativeSmoke LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 23)
 find_package(Qt6 6.10.3 EXACT CONFIG REQUIRED COMPONENTS Core Gui Widgets Quick Qml)
 find_package(OpenCV 4.10.0 EXACT CONFIG REQUIRED COMPONENTS core imgproc)
+# The exported KQuickImageEditor target publicly links both KF6 Config targets.
+find_package(KF6Config 6.24.1 EXACT CONFIG REQUIRED)
 find_package(KQuickImageEditor CONFIG REQUIRED)
 add_executable(smoke smoke.cpp)
 target_include_directories(smoke PRIVATE ${OpenCV_INCLUDE_DIRS})

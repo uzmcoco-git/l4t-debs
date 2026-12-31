@@ -38,6 +38,7 @@ jobs:
             ${{ runner.temp }}/source-audit/notices/
             ${{ runner.temp }}/source-audit/build-recipes/
           retention-days: 14
+          include-hidden-files: true
           if-no-files-found: error
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: success()
@@ -46,4 +47,5 @@ jobs:
           path: ${{ runner.temp }}/source-audit/sources/
           compression-level: 0
           retention-days: 14
+          include-hidden-files: true
           if-no-files-found: error

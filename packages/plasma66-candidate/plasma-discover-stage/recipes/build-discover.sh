@@ -54,6 +54,12 @@ mkdir -m700 "$out/smoke-home" "$out/smoke-runtime"
 # Gear support also has PackageKitQt6 1.1.1 (ABI 1), do not use that older SDK here.
 grep -F 'PACKAGE_VERSION "1.0.6"' "$kf/lib/cmake/AppStreamQt/AppStreamQtConfigVersion.cmake"
 test -f "$kf/lib/cmake/packagekitqt6/packagekitqt6-config.cmake"
+# ECMFindQmlModule 6.24.1 searches find_file(qmldir) in CMAKE_INCLUDE_PATH
+# as well as the install destination. The actual required module already
+# exists in the accepted private KF6 SDK; do not copy or fabricate qmldir.
+kitemmodels_qml="$kf/lib/qt6/qml/org/kde/kitemmodels"
+test -f "$kitemmodels_qml/qmldir"
+grep -Fx "module org.kde.kitemmodels" "$kitemmodels_qml/qmldir"
 cat > "$out/discover-scope.json" <<'JSON'
 {"required":"Ubuntu PackageKit/APT, Flatpak, fwupd, KDE NewStuff (KNS); native Qt6 AppStream 1.0.6, PackageKitQt6 1.1.4","optional":"Snap Qt6 >=1.65 not available in Noble native dependency set; APK, rpm-ostree, SteamOS and sysupdate not Ubuntu L4T; optional QtWebView awaits coherent Qt SDK","test":"read-only backend list and native Discover UI in isolated Noble ARM64 guest; no package install or update transaction in Discover"}
 JSON
@@ -63,7 +69,7 @@ for m in discover;do
   -DCMAKE_PREFIX_PATH="$device;$previous;$plasma;$extras;$helpers;$kf;$qt;$wl;$support" -DCMAKE_INSTALL_RPATH="$device/lib;$previous/lib;$plasma/lib;$extras/lib;$helpers/lib;$kf/lib;$qt/lib;$wl/lib;$support/lib" -DCMAKE_INSTALL_RPATH_USE_LINK_PATH=OFF -DCMAKE_INSTALL_LIBDIR=lib \
   -DQT_MAJOR_VERSION=6 -DBUILD_TESTING=OFF -DBUILD_QCH=OFF -DKDE_INSTALL_USE_QT_SYS_PATHS=OFF -DKDE_INSTALL_LIBDIR=lib -DKDE_INSTALL_QTPLUGINDIR=lib/qt6/plugins -DKDE_INSTALL_QMLDIR=lib/qt6/qml \
   -DKDE_INSTALL_SYSCONFDIR=etc -DKDE_INSTALL_AUTOSTARTDIR=etc/xdg/autostart -DKDE_INSTALL_DBUSDIR=share/dbus-1 -DKDE_INSTALL_DBUSSYSTEMSERVICEDIR=share/dbus-1/system-services -DKDE_INSTALL_SYSTEMDUSERUNITDIR=lib/systemd/user -DKDE_INSTALL_DBUSSERVICEDIR=share/dbus-1/services \
-  -Dpackagekitqt6_DIR="$kf/lib/cmake/packagekitqt6" -DAppStreamQt_DIR="$kf/lib/cmake/AppStreamQt" -DKF6KirigamiAddons_DIR="$helpers/lib/cmake/KF6KirigamiAddons" \
+  -DCMAKE_INCLUDE_PATH="$kitemmodels_qml" -Dpackagekitqt6_DIR="$kf/lib/cmake/packagekitqt6" -DAppStreamQt_DIR="$kf/lib/cmake/AppStreamQt" -DKF6KirigamiAddons_DIR="$helpers/lib/cmake/KF6KirigamiAddons" \
   -DBUILD_PackageKitBackend=ON -DBUILD_FlatpakBackend=ON -DBUILD_FwupdBackend=ON -DWITH_KCM=ON -DWITH_NOTIFIER=ON \
   -DBUILD_SnapBackend=OFF -DBUILD_AlpineApkBackend=OFF -DBUILD_RpmOstreeBackend=OFF -DBUILD_SteamOSBackend=OFF -DBUILD_SystemdSysupdateBackend=OFF -DBUILD_DummyBackend=OFF 2>&1 | tee "$out/$m-configure.log"
  grep -E "Qt6(Core)?_DIR:PATH=/opt/switch-plasma6/qt-6.10.3/" "$b/CMakeCache.txt"
