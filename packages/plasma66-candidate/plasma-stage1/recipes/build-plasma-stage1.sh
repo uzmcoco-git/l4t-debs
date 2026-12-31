@@ -81,6 +81,8 @@ mkdir "$out/smoke"
 cat > "$out/smoke/CMakeLists.txt" <<'CMAKE'
 cmake_minimum_required(VERSION 3.27)
 project(PlasmaStage1Smoke LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 23)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
 find_package(Qt6 6.10.3 EXACT CONFIG REQUIRED COMPONENTS Core Gui)
 find_package(KDecoration3 6.6.7 EXACT CONFIG REQUIRED)
 find_package(PlasmaActivities 6.6.7 EXACT CONFIG REQUIRED)
