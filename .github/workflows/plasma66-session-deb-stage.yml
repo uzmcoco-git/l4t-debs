@@ -39,10 +39,14 @@ jobs:
         run: |
           set -euo pipefail
           root="$RUNNER_TEMP/session-root"
-          mkdir -p "$root/DEBIAN" "$root/usr/bin" "$root/usr/share/xsessions" "$root/usr/share/doc/switch-plasma66-session" "$RUNNER_TEMP/session-debs"
+          mkdir -p "$root/DEBIAN" "$root/usr/bin" "$root/usr/share/xsessions" "$root/usr/share/doc/switch-plasma66-session" "$RUNNER_TEMP/session-debs" "$root/opt/switch-plasma6/session-support/share/dbus-1/services" "$root/opt/switch-plasma6/session-support/share/portal-definitions"
           src=packages/plasma66-candidate/session-deb-stage
           install -m0755 "$src/recipes/switch-plasma66-x11" "$root/usr/bin/switch-plasma66-x11"
           install -m0644 "$src/reference/switch-plasma66-x11.desktop" "$root/usr/share/xsessions/switch-plasma66-x11.desktop"
+          install -m0644 "$src/reference/org.kde.kglobalaccel.service" "$root/opt/switch-plasma6/session-support/share/dbus-1/services/"
+          install -m0644 "$src/reference/portals.conf" "$root/opt/switch-plasma6/session-support/share/portal-definitions/"
+          ln -s /opt/switch-plasma6/plasma-accessories-6.6.7/share/xdg-desktop-portal/portals/kde.portal "$root/opt/switch-plasma6/session-support/share/portal-definitions/kde.portal"
+          ln -s /usr/share/xdg-desktop-portal/portals/gtk.portal "$root/opt/switch-plasma6/session-support/share/portal-definitions/gtk.portal"
           cp "$src/README.md" "$root/usr/share/doc/switch-plasma66-session/README.Switch-candidate"
           python3 - "$root" "$RUNNER_TEMP/core/package-receipt.json" "$RUNNER_TEMP/addons/package-receipt.json" <<'PY'
           import pathlib,json,sys
@@ -50,10 +54,10 @@ jobs:
           for f in sys.argv[2:]:
            deps.extend(f'{k} (= {v["version"]})' for k,v in json.load(open(f)).items() if not k.endswith('-dev'))
           assert len(deps)==35
-          deps.extend(['util-linux','dbus-x11','xdg-utils','x11-xserver-utils'])
-          (root/'DEBIAN/control').write_text('Package: switch-plasma66-session\nVersion: 6.6.7-1+24.04\nArchitecture: arm64\nMaintainer: Switch L4T Packaging <packages@localhost>\nPriority: optional\nSection: kde\nDepends: '+', '.join(deps)+'\nDescription: Opt-in private Switch Plasma 6.6 X11 session\n Separate candidate login option; does not set the default session.\n')
+          deps.extend(['util-linux','dbus-x11','xdg-utils','x11-xserver-utils','xdg-desktop-portal-gtk','pipewire'])
+          (root/'DEBIAN/control').write_text('Package: switch-plasma66-session\nVersion: 6.6.7-2+24.04\nArchitecture: arm64\nMaintainer: Switch L4T Packaging <packages@localhost>\nPriority: optional\nSection: kde\nDepends: '+', '.join(deps)+'\nDescription: Opt-in private Switch Plasma 6.6 X11 session\n Separate candidate login option; does not set the default session.\n')
           PY
-          dpkg-deb --root-owner-group -Zxz --build "$root" "$RUNNER_TEMP/session-debs/switch-plasma66-session_6.6.7-1+24.04_arm64.deb"
+          dpkg-deb --root-owner-group -Zxz --build "$root" "$RUNNER_TEMP/session-debs/switch-plasma66-session_6.6.7-2+24.04_arm64.deb"
           cd "$RUNNER_TEMP/session-debs";sha256sum *.deb > SHA256SUMS;dpkg-deb --info *.deb
       - name: Install runtime-only DEBs and exercise actual isolated upstream X11 login/logout
         run: |

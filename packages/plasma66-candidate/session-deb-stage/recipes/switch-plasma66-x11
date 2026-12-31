@@ -33,9 +33,11 @@ export PATH="$c/bin:$m/bin:$d/bin:$g/bin:$f/bin:$s/bin:$e/bin:$p/bin:$p/lib/libe
 export QT_PLUGIN_PATH="$c/lib/qt6/plugins:$m/lib/qt6/plugins:$d/lib/qt6/plugins:$g/lib/qt6/plugins:$f/lib/qt6/plugins:$s/lib/qt6/plugins:$p/lib/qt6/plugins:$e/lib/qt6/plugins:$h/lib/qt6/plugins:$kf/lib/qt6/plugins:$qt/plugins"
 export QML2_IMPORT_PATH="$c/lib/qt6/qml:$m/lib/qt6/qml:$d/lib/qt6/qml:$g/lib/qt6/qml:$f/lib/qt6/qml:$s/lib/qt6/qml:$p/lib/qt6/qml:$e/lib/qt6/qml:$h/lib/qt6/qml:$kf/lib/qt6/qml:$qt/qml"
 export QML_IMPORT_PATH="$QML2_IMPORT_PATH"
-export XDG_DATA_DIRS="$c/share:$m/share:$d/share:$g/share:$f/share:$s/share:$p/share:$e/share:$h/share:$kf/share:/usr/local/share:/usr/share"
+export XDG_DATA_DIRS="$prefix/session-support/share:$c/share:$m/share:$d/share:$g/share:$f/share:$s/share:$p/share:$e/share:$h/share:$kf/share:/usr/local/share:/usr/share"
 # Do not import the installed Plasma 5 /etc/xdg/autostart programs.
 export XDG_CONFIG_DIRS="$c/etc/xdg:$m/etc/xdg:$d/etc/xdg:$g/etc/xdg:$f/etc/xdg:$s/etc/xdg:$p/etc/xdg:$e/etc/xdg:$h/etc/xdg:$kf/etc/xdg"
+export XDG_DESKTOP_PORTAL_DIR="$prefix/session-support/share/portal-definitions"
+[[ -f "$XDG_DESKTOP_PORTAL_DIR/kde.portal" && -f "$XDG_DESKTOP_PORTAL_DIR/portals.conf" ]] || { echo "Missing private portal definitions." >&2; exit 1; }
 export QT_QPA_PLATFORM=xcb QT_QPA_PLATFORMTHEME=kde XDG_CURRENT_DESKTOP=KDE XDG_SESSION_TYPE=x11 XDG_SESSION_DESKTOP=KDE XDG_MENU_PREFIX=plasma-
 "$kf/bin/kwriteconfig6" --file "$XDG_CONFIG_HOME/startkderc" --group General --key systemdBoot false
 # A fresh session bus avoids activating the installed Plasma 5 session services.

@@ -12,9 +12,15 @@ cat > "$out/session-test.sh" <<'SMOKE'
 set -euo pipefail
 out=$1
 pfx=/opt/switch-plasma6;p=$pfx/plasma-6.6.7
+pipewire > "$out/pipewire.log" 2>&1 & pw=$!
+for i in $(seq 1 40);do
+ if pw-cli info 0 > "$out/pipewire-info.log" 2>/dev/null;then break;fi
+ kill -0 "$pw";sleep .2
+done
+test -s "$out/pipewire-info.log"
 export LIBGL_ALWAYS_SOFTWARE=1 QT_LOGGING_RULES='org.kde.startup.debug=true'
 /usr/bin/switch-plasma66-x11 > "$out/startplasma.log" 2>&1 & launcher=$!
-trap 'kill "$launcher" 2>/dev/null || :; wait "$launcher" 2>/dev/null || :' EXIT
+trap 'kill "$launcher" "$pw" 2>/dev/null || :; wait "$launcher" "$pw" 2>/dev/null || :' EXIT
 for i in $(seq 1 180);do
  kill -0 "$launcher"
  {
@@ -48,6 +54,17 @@ gdbus wait --session --timeout 15 org.kde.KWin
 gdbus wait --session --timeout 15 org.kde.ksmserver
 gdbus wait --session --timeout 15 org.kde.kded6
 gdbus wait --session --timeout 15 org.kde.plasmashell
+gdbus wait --session --timeout 20 org.kde.kglobalaccel
+gdbus wait --session --timeout 20 org.freedesktop.portal.Desktop
+gdbus call --session --dest org.freedesktop.portal.Desktop --object-path /org/freedesktop/portal/desktop --method org.freedesktop.portal.Settings.Read org.freedesktop.appearance color-scheme | tee "$out/portal-frontend-setting.log"
+grep -F uint32 "$out/portal-frontend-setting.log"
+gdbus wait --session --timeout 15 org.freedesktop.impl.portal.desktop.kde
+gdbus call --session --dest org.freedesktop.DBus --object-path /org/freedesktop/DBus --method org.freedesktop.DBus.GetConnectionUnixProcessID org.kde.kglobalaccel | tee "$out/globalaccel-owner.log"
+accelpid=$(grep -oE "[0-9]+" "$out/globalaccel-owner.log" |tail -1)
+accel_exe=$(readlink -f "/proc/$accelpid/exe")
+[[ "$accel_exe" == "$p/lib/libexec/kglobalacceld" || "$accel_exe" == "$p/bin/kwin_x11" ]]
+gdbus introspect --session --dest org.kde.kglobalaccel --object-path /kglobalaccel > "$out/globalaccel-interface.log"
+grep -F org.kde.KGlobalAccel "$out/globalaccel-interface.log" || grep -i -F org.kde.kglobalaccel "$out/globalaccel-interface.log"
 gdbus call --session --dest org.freedesktop.DBus --object-path /org/freedesktop/DBus --method org.freedesktop.DBus.ListNames > "$out/session-bus-names.log"
 grep -F 'Using classic boot' "$out/startplasma.log"
 # Start a real app with the same private profile and Qt6 paths, preserving existing profile.
@@ -78,6 +95,6 @@ wait "$launcher"
 sha256sum -c "$out/legacy-before.log" | tee "$out/legacy-preserved.log"
 test -f "$HOME/.config/switch-plasma66/startkderc"
 grep -F 'systemdBoot=false' "$HOME/.config/switch-plasma66/startkderc"
-echo 'Actual upstream startplasma-x11 classic startup, private Plasma6 profile, desktop and panel, System Settings and normal logout passed; legacy profile unchanged' | tee "$out/session-smoke.log"
+echo 'Actual upstream startplasma-x11 classic startup, private Plasma6 profile, desktop and panel, System Settings and normal logout passed; legacy profile unchanged; private portal frontend, native global shortcuts service and PipeWire server passed' | tee "$out/session-smoke.log"
 SMOKE
 xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +extension RANDR +extension COMPOSITE' bash "$out/session-test.sh" "$out"
