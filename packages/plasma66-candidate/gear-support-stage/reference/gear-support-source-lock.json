@@ -1,0 +1,250 @@
+{
+  "sources": [
+    {
+      "name": "kcolorpicker",
+      "version": "0.3.1-1",
+      "files": [
+        {
+          "filename": "kcolorpicker_0.3.1-1.dsc",
+          "size": 2218,
+          "sha256": "d4b8b0ea059f9cbcf9aead3bf887528bd2d3cda291d8ccf5bfc57ac3a5668510",
+          "url": "https://deb.debian.org/debian/pool/main/k/kcolorpicker/kcolorpicker_0.3.1-1.dsc"
+        },
+        {
+          "filename": "kcolorpicker_0.3.1.orig.tar.gz",
+          "size": 12861,
+          "sha256": "e78c785ec4a8a22a48a91835c97601f5704b5076b154415353b0d2697dc0b4f7",
+          "url": "https://deb.debian.org/debian/pool/main/k/kcolorpicker/kcolorpicker_0.3.1.orig.tar.gz"
+        },
+        {
+          "filename": "kcolorpicker_0.3.1-1.debian.tar.xz",
+          "size": 3412,
+          "sha256": "72ec687f4f1fd3bec091fc0dca6bf5642c77d9ee5e0397904b0e8749fbe8eb92",
+          "url": "https://deb.debian.org/debian/pool/main/k/kcolorpicker/kcolorpicker_0.3.1-1.debian.tar.xz"
+        }
+      ],
+      "dist": "trixie",
+      "skip_debian_patches": false
+    },
+    {
+      "name": "kimageannotator",
+      "version": "0.7.1-1",
+      "files": [
+        {
+          "filename": "kimageannotator_0.7.1-1.dsc",
+          "size": 2520,
+          "sha256": "2e582d0407e0e51a6869312adee40faed4cdc4f740804c680fe39bb3443e0b2d",
+          "url": "https://deb.debian.org/debian/pool/main/k/kimageannotator/kimageannotator_0.7.1-1.dsc"
+        },
+        {
+          "filename": "kimageannotator_0.7.1.orig.tar.gz",
+          "size": 266861,
+          "sha256": "2335c5be15a5dde34c3333c10a6339da114e2232e4c4642dea1793e491e09677",
+          "url": "https://deb.debian.org/debian/pool/main/k/kimageannotator/kimageannotator_0.7.1.orig.tar.gz"
+        },
+        {
+          "filename": "kimageannotator_0.7.1-1.debian.tar.xz",
+          "size": 3656,
+          "sha256": "aba38c5e795155837eeb02b2d3471d458b78f9f4663ea33a758cf3e6a5b3af9f",
+          "url": "https://deb.debian.org/debian/pool/main/k/kimageannotator/kimageannotator_0.7.1-1.debian.tar.xz"
+        }
+      ],
+      "dist": "trixie",
+      "skip_debian_patches": false
+    },
+    {
+      "name": "kdsoap",
+      "version": "2.2.0+dfsg-3",
+      "files": [
+        {
+          "filename": "kdsoap_2.2.0+dfsg-3.dsc",
+          "size": 2429,
+          "sha256": "e7538aa73bb7fbf339db450007b75dd0bc405c00d2c64f39649b74b1f9b2bed9",
+          "url": "https://deb.debian.org/debian/pool/main/k/kdsoap/kdsoap_2.2.0+dfsg-3.dsc"
+        },
+        {
+          "filename": "kdsoap_2.2.0+dfsg.orig.tar.xz",
+          "size": 692232,
+          "sha256": "d012a22424c9523d93d012f3ef0ac6745395cc34a595188e48fb5e7656c984b1",
+          "url": "https://deb.debian.org/debian/pool/main/k/kdsoap/kdsoap_2.2.0+dfsg.orig.tar.xz"
+        },
+        {
+          "filename": "kdsoap_2.2.0+dfsg-3.debian.tar.xz",
+          "size": 10392,
+          "sha256": "57f985548e30ad8554662c759a76caff6a1692770b113a8966987cf13866d041",
+          "url": "https://deb.debian.org/debian/pool/main/k/kdsoap/kdsoap_2.2.0+dfsg-3.debian.tar.xz"
+        }
+      ],
+      "dist": "trixie",
+      "skip_debian_patches": false
+    },
+    {
+      "name": "kdsoap-ws-discovery-client",
+      "version": "0.4.0-2",
+      "files": [
+        {
+          "filename": "kdsoap-ws-discovery-client_0.4.0-2.dsc",
+          "size": 2687,
+          "sha256": "b27958e2cd63052579fc841be1ac10d76eb4b976de2511181af15c99801f3fa1",
+          "url": "https://deb.debian.org/debian/pool/main/k/kdsoap-ws-discovery-client/kdsoap-ws-discovery-client_0.4.0-2.dsc"
+        },
+        {
+          "filename": "kdsoap-ws-discovery-client_0.4.0.orig.tar.xz",
+          "size": 30692,
+          "sha256": "2cd247c013e75f410659bac372aff93d22d71c5a54c059e137b9444af8b3427a",
+          "url": "https://deb.debian.org/debian/pool/main/k/kdsoap-ws-discovery-client/kdsoap-ws-discovery-client_0.4.0.orig.tar.xz"
+        },
+        {
+          "filename": "kdsoap-ws-discovery-client_0.4.0.orig.tar.xz.asc",
+          "size": 833,
+          "sha256": "d3767703c6d8be71d5e6af1fcf8c206bb513a844e06ef33d71835956cab168c5",
+          "url": "https://deb.debian.org/debian/pool/main/k/kdsoap-ws-discovery-client/kdsoap-ws-discovery-client_0.4.0.orig.tar.xz.asc"
+        },
+        {
+          "filename": "kdsoap-ws-discovery-client_0.4.0-2.debian.tar.xz",
+          "size": 10268,
+          "sha256": "69fe4c0959a0bbcf2468e24ac6e0a06470925817224d493dd52c5c55976f3788",
+          "url": "https://deb.debian.org/debian/pool/main/k/kdsoap-ws-discovery-client/kdsoap-ws-discovery-client_0.4.0-2.debian.tar.xz"
+        }
+      ],
+      "dist": "trixie",
+      "skip_debian_patches": false
+    },
+    {
+      "name": "packagekit-qt",
+      "version": "1.1.1-1build3",
+      "files": [
+        {
+          "filename": "packagekit-qt_1.1.1-1build3.dsc",
+          "size": 2463,
+          "sha256": "ee6a4d31832699e4aac9ba30db3a7e0b69502f09f9a2897c44602917dd077b06",
+          "url": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/p/packagekit-qt/packagekit-qt_1.1.1-1build3.dsc"
+        },
+        {
+          "filename": "packagekit-qt_1.1.1.orig.tar.xz",
+          "size": 46856,
+          "sha256": "8ad57523dbfd5a4b2086fa420b8ded63024e12efb8ca0ac42db767842e506212",
+          "url": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/p/packagekit-qt/packagekit-qt_1.1.1.orig.tar.xz"
+        },
+        {
+          "filename": "packagekit-qt_1.1.1.orig.tar.xz.asc",
+          "size": 833,
+          "sha256": "50511ba16106c1c43fc9d026aa7509634e5a12c2b23cd8f88fbf6535347af348",
+          "url": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/p/packagekit-qt/packagekit-qt_1.1.1.orig.tar.xz.asc"
+        },
+        {
+          "filename": "packagekit-qt_1.1.1-1build3.debian.tar.xz",
+          "size": 3060,
+          "sha256": "1cddbb564fa247e28a7a9ee779ec858f7aaf0b7f5012e006566508fcacc2a65e",
+          "url": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/p/packagekit-qt/packagekit-qt_1.1.1-1build3.debian.tar.xz"
+        }
+      ],
+      "dist": "noble",
+      "skip_debian_patches": false
+    },
+    {
+      "name": "phonon",
+      "version": "4:4.12.0-3.1build3",
+      "files": [
+        {
+          "filename": "phonon_4.12.0-3.1build3.dsc",
+          "size": 3612,
+          "sha256": "501df692e75b52969bbfbdf71ece7f64b81306882dbc00c8d081895632e470ed",
+          "url": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/p/phonon/phonon_4.12.0-3.1build3.dsc"
+        },
+        {
+          "filename": "phonon_4.12.0.orig.tar.xz",
+          "size": 408996,
+          "sha256": "3287ffe0fbcc2d4aa1363f9e15747302d0b080090fe76e5f211d809ecb43f39a",
+          "url": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/p/phonon/phonon_4.12.0.orig.tar.xz"
+        },
+        {
+          "filename": "phonon_4.12.0.orig.tar.xz.asc",
+          "size": 833,
+          "sha256": "dd8ef55bfb52459885512d192d35bd8bfe6fd2a085ed4f43634f38f4d1e09348",
+          "url": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/p/phonon/phonon_4.12.0.orig.tar.xz.asc"
+        },
+        {
+          "filename": "phonon_4.12.0-3.1build3.debian.tar.xz",
+          "size": 38688,
+          "sha256": "c68b6ef5f25ee6d8a17f473b3aa2b370cecc939806407510c648444f33c68148",
+          "url": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/p/phonon/phonon_4.12.0-3.1build3.debian.tar.xz"
+        }
+      ],
+      "dist": "noble",
+      "skip_debian_patches": true,
+      "patch_note": "Only Debian patch settings-qt5.diff forces Qt5 settings; isolated Qt6-only build needs unmodified upstream Qt6 settings."
+    },
+    {
+      "name": "phonon-backend-vlc",
+      "version": "0.12.0-3build3",
+      "files": [
+        {
+          "filename": "phonon-backend-vlc_0.12.0-3build3.dsc",
+          "size": 3040,
+          "sha256": "89eac6baa218ec87298160891f5ea95130a10189bfa425accadf7de805759587",
+          "url": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/p/phonon-backend-vlc/phonon-backend-vlc_0.12.0-3build3.dsc"
+        },
+        {
+          "filename": "phonon-backend-vlc_0.12.0.orig.tar.xz",
+          "size": 71664,
+          "sha256": "338479dc451e4b94b3ca5b578def741dcf82f5c626a2807d36235be2dce7c9a5",
+          "url": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/p/phonon-backend-vlc/phonon-backend-vlc_0.12.0.orig.tar.xz"
+        },
+        {
+          "filename": "phonon-backend-vlc_0.12.0.orig.tar.xz.asc",
+          "size": 833,
+          "sha256": "0a8f778d6ea8e471169b15c76b4b66c792630cd8fffae1702c48398e802fdd24",
+          "url": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/p/phonon-backend-vlc/phonon-backend-vlc_0.12.0.orig.tar.xz.asc"
+        },
+        {
+          "filename": "phonon-backend-vlc_0.12.0-3build3.debian.tar.xz",
+          "size": 13388,
+          "sha256": "ac20a839e61cb2430c2a589d5a1677b70a17b134e4f2319209780f30e748a793",
+          "url": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/p/phonon-backend-vlc/phonon-backend-vlc_0.12.0-3build3.debian.tar.xz"
+        }
+      ],
+      "dist": "noble",
+      "skip_debian_patches": false
+    },
+    {
+      "name": "kio-fuse",
+      "version": "5.1.0-0ubuntu4",
+      "files": [
+        {
+          "filename": "kio-fuse_5.1.0-0ubuntu4.dsc",
+          "size": 2290,
+          "sha256": "ae8ba16c6018511474dfee4722559d2781605781254c5af99a5fb8dd847726d3",
+          "url": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kio-fuse/kio-fuse_5.1.0-0ubuntu4.dsc"
+        },
+        {
+          "filename": "kio-fuse_5.1.0.orig.tar.xz",
+          "size": 48820,
+          "sha256": "7d104581227d5a19b424b33f4168d181556b1015d6df2218e01a88d64449e94b",
+          "url": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kio-fuse/kio-fuse_5.1.0.orig.tar.xz"
+        },
+        {
+          "filename": "kio-fuse_5.1.0-0ubuntu4.debian.tar.xz",
+          "size": 8116,
+          "sha256": "49bcf1ca2c9e00449880ac499e27756f76d2a36140565c447e26b748aa71ca02",
+          "url": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kio-fuse/kio-fuse_5.1.0-0ubuntu4.debian.tar.xz"
+        }
+      ],
+      "dist": "noble",
+      "skip_debian_patches": false
+    }
+  ],
+  "metadata": {
+    "noble": {
+      "signer": "F6ECB3762474EDA9D21B7022871920D1991BC93C",
+      "release_sha256": "cdb2f31d809f589719a53c6ad15f255b27569c4059542ada282aaa21b8e164b0",
+      "source_index_sha256": "796c4253df46fe9d0b468c5b18259f8d5172bf6c8b3b17451ba98ffc1781f682"
+    },
+    "trixie": {
+      "signer": "41587F7DB8C774BCCF131416762F67A0B2C39DE4",
+      "release_sha256": "bfacad4ca61899ce20d4a0d439f29339f66541561b67506364efb88e27dee870",
+      "source_index_sha256": "b449439c113900c8607c1005f7a1ec0704d0f3b7376ba312b2150c79e4e4e06c"
+    }
+  },
+  "security": "Only source packages; all binaries built on native Ubuntu noble arm64, no Debian runtime imported."
+}
