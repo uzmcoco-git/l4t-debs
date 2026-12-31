@@ -136,7 +136,24 @@ grep -q appstream "$out/frameworkintegration-handlers.log"
 # Build its wheel offline using the authenticated Noble build dependencies.
 d="$out/stage-kapidox";mkdir "$d" "$out/kapidox-wheel"
 (cd "$source/kapidox-6.24.1"; /usr/bin/python3 -m build --wheel --no-isolation --outdir "$out/kapidox-wheel") 2>&1 | tee "$out/kapidox-build.log"
-/usr/bin/python3 -m installer --destdir "$d" --prefix "$kf" "$out"/kapidox-wheel/*.whl
+# Ubuntu's default posix_local sysconfig scheme places scripts below local/bin.
+# Explicit private scheme keeps the SDK's executable and module paths coherent.
+# https://installer.pypa.io/en/stable/api/destinations/
+ /usr/bin/python3 - "$d" "$kf" "$out"/kapidox-wheel/*.whl <<'PY'
+import sys
+from pathlib import Path
+import installer
+from installer.destinations import SchemeDictionaryDestination
+from installer.sources import WheelFile
+d,prefix,wheel=sys.argv[1:]
+module=str(Path(prefix)/'lib'/'python3.12'/'site-packages')
+scheme={'purelib':module,'platlib':module,'headers':prefix+'/include/kapidox','scripts':prefix+'/bin','data':prefix}
+destination=SchemeDictionaryDestination(scheme_dict=scheme,interpreter='/usr/bin/python3',script_kind='posix',destdir=d)
+with WheelFile.open(wheel) as source:
+ source.validate_record()
+ installer.install(source,destination,additional_metadata={'INSTALLER':b'installer\n'})
+PY
+test -x "$d$kf/bin/kapidox-generate"
 mapfile -t modules < <(find "$d$kf" -type d -name kapidox)
 [[ ${#modules[@]} == 1 ]]
 # The upstream setup.py does not declare the documentation template data.
@@ -144,7 +161,7 @@ cp -a "$source/kapidox-6.24.1/kapidox/data" "${modules[0]}/"
 test -f "${modules[0]}/data/Doxyfile.global"
 # Private-prefix console scripts need their Python module search path.
 python3 - "$d$kf" "${modules[0]}" <<'PY'
-import pathlib,sys
+import pathlib,sys,hashlib,base64,csv,os
 base,module=map(pathlib.Path,sys.argv[1:]);rel=module.parent.relative_to(base).as_posix()
 for p in (base/'bin').iterdir():
  if not p.is_file():continue
@@ -154,6 +171,19 @@ for p in (base/'bin').iterdir():
    p.write_text(s.replace('$bindir/depdiagram-generate','$bindir/kapidox-depdiagram-generate'))
   continue
  p.write_text(s[:pos]+f'import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / {rel!r}))\n'+s[pos:])
+# Refresh installed wheel RECORD for packaged templates and rewritten entry points.
+records=list(module.parent.glob('kapidox-*.dist-info/RECORD'))
+assert len(records)==1,records
+record=records[0]
+with record.open('w',newline='') as f:
+ writer=csv.writer(f)
+ for p in sorted(base.rglob('*')):
+  if not p.is_file():continue
+  relpath=os.path.relpath(p,module.parent)
+  if p==record:writer.writerow((relpath,'',''));continue
+  data=p.read_bytes()
+  sha=base64.urlsafe_b64encode(hashlib.sha256(data).digest()).decode().rstrip('=')
+  writer.writerow((relpath,'sha256='+sha,len(data)))
 PY
 verify_stage "$d";merge_stage "$d$kf"
 "$kf/bin/kapidox-generate" --help > "$out/kapidox-smoke.log"
