@@ -125,7 +125,7 @@ cat > "$out/smoke/smoke.cpp" <<'CPP'
 #include <QColor>
 #include <kColorPicker/KColorPicker.h>
 #include <kImageAnnotator/KImageAnnotator.h>
-#include <KDSoapWSDiscoveryClient/WSDiscoveryClient>
+#include <WSDiscoveryClient>
 #include <QDebug>
 #include <QLibrary>
 int main(int argc,char **argv) {

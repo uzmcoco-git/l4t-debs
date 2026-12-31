@@ -105,8 +105,9 @@ PYINSTALL
  cp -a "$d$device/." "$device/"
  rm -rf "$b" "$d"
 done
+set -x
 test -x "$device/bin/kscreen-console"
-test -x "$device/lib/libexec/powerdevil"
+test -x "$device/lib/libexec/org_kde_powerdevil"
 for h in chargethresholdhelper discretegpuhelper backlighthelper wakeupsourcehelper;do
  test -x "$device/lib/libexec/kf6/kauth/$h"
  test -f "$device/share/polkit-1/actions/org.kde.powerdevil.$h.policy"
@@ -116,6 +117,7 @@ test -f "$device/lib/qt6/qml/org/kde/plasma/private/volume/qmldir"
 test -f "$device/lib/qt6/qml/org/kde/plasma/networkmanagement/qmldir"
 theme=$(find "$device/lib/qt6/plugins/platformthemes" -maxdepth 1 -type f -name '*KDEPlasmaPlatformTheme6*.so')
 test -n "$theme"
+set +x
 mkdir "$out/smoke"
 cat > "$out/smoke/CMakeLists.txt" <<'CMAKE'
 cmake_minimum_required(VERSION 3.27)

@@ -7,8 +7,6 @@ unset LD_LIBRARY_PATH QT_PLUGIN_PATH QML2_IMPORT_PATH QML_IMPORT_PATH LD_PRELOAD
 export PATH="$extras/bin:$plasma/bin:$helpers/bin:$kf/bin:$qt/bin:$qt/libexec:$wl/bin:$PATH"
 export QT_PLUGIN_PATH="$plasma/lib/qt6/plugins:$extras/lib/qt6/plugins:$helpers/lib/qt6/plugins:$kf/lib/qt6/plugins:$qt/plugins" QML2_IMPORT_PATH="$plasma/lib/qt6/qml:$extras/lib/qt6/qml:$helpers/lib/qt6/qml:$kf/lib/qt6/qml:$qt/qml" QML_IMPORT_PATH="$plasma/lib/qt6/qml:$extras/lib/qt6/qml:$helpers/lib/qt6/qml:$kf/lib/qt6/qml:$qt/qml" XDG_DATA_DIRS="$plasma/share:$extras/share:$helpers/share:$kf/share:/usr/share"
 mkdir -m700 "$out/smoke-home" "$out/smoke-runtime"
-"$plasma/bin/kwin_x11" --version | tee "$out/kwin-version.log"
-grep -F '6.6.7' "$out/kwin-version.log"
 cat > "$out/desktop-smoke.sh" <<'SMOKE'
 #!/usr/bin/env bash
 set -euo pipefail
@@ -16,6 +14,8 @@ plasma=$1;kf=$2;out=$3
 pids=()
 cleanup(){ for p in "${pids[@]}";do kill "$p" 2>/dev/null || :;done;for p in "${pids[@]}";do wait "$p" 2>/dev/null || :;done; }
 trap cleanup EXIT
+"$plasma/bin/kwin_x11" --version | tee "$out/kwin-version.log"
+grep -F '6.6.7' "$out/kwin-version.log"
 "$plasma/bin/plasmashell" --version | tee "$out/plasmashell-version.log"
 "$plasma/bin/systemsettings" --version | tee "$out/systemsettings-version.log"
 grep -F 6.6.7 "$out/plasmashell-version.log";grep -F 6.6.7 "$out/systemsettings-version.log"
