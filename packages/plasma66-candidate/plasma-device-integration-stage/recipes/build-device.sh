@@ -209,7 +209,7 @@ cd "$out"
 QT_QPA_PLATFORMTHEME=kde "$out/smoke-build/smoke" "$out/smoke/smoke.qml" "$theme" 2>&1 | tee "$out/runtime-smoke.log"
 test -s "$out/device-integration-smoke.png"
 SMOKE
-HOME="$out/smoke-home" XDG_CONFIG_HOME="$out/smoke-home/.config" XDG_CACHE_HOME="$out/smoke-home/.cache" XDG_RUNTIME_DIR="$out/smoke-runtime" XDG_CONFIG_DIRS="$device/etc/xdg:$plasma/etc/xdg:$kf/etc/xdg:/etc/xdg" XDG_MENU_PREFIX=plasma- XDG_CURRENT_DESKTOP=KDE XDG_SESSION_TYPE=x11 dbus-run-session -- xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +extension RANDR +extension COMPOSITE' env QT_QPA_PLATFORM=xcb LIBGL_ALWAYS_SOFTWARE=1 bash "$out/device-smoke.sh" "$device" "$out" "$theme"
+HOME="$out/smoke-home" XDG_CONFIG_HOME="$out/smoke-home/.config" XDG_CACHE_HOME="$out/smoke-home/.cache" XDG_RUNTIME_DIR="$out/smoke-runtime" XDG_CONFIG_DIRS="$device/etc/xdg:$plasma/etc/xdg:$kf/etc/xdg:/etc/xdg" XDG_MENU_PREFIX=plasma- XDG_CURRENT_DESKTOP=KDE XDG_SESSION_TYPE=x11 xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +extension RANDR +extension COMPOSITE' env QT_QPA_PLATFORM=xcb LIBGL_ALWAYS_SOFTWARE=1 dbus-run-session -- bash "$out/device-smoke.sh" "$device" "$out" "$theme"
 python3 - "$base" "$prefix" "$out" <<'PYVERIFY'
 import pathlib,sys,hashlib,re,subprocess,json,collections
 base,prefix,out=map(pathlib.Path,sys.argv[1:]);base=base/prefix.relative_to('/')
