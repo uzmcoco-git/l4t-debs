@@ -2,13 +2,13 @@
 set -euo pipefail
 out=$(realpath -m "$1");mkdir "$out"
 pfx=/opt/switch-plasma6;qt=$pfx/qt-6.10.3;wl=$pfx/wayland-1.26.0;kf=$pfx/kf6-6.24.1;p=$pfx/plasma-6.6.7;h=$pfx/plasma-helpers-6.6.7;e=$pfx/plasma-extras-6.6.7
-d=$pfx/plasma-device-6.6.7;g=$pfx/gear-25.12.4;f=$pfx/gear-file-manager-25.12.4;s=$pfx/gear-support-qt6
+d=$pfx/plasma-device-6.6.7;g=$pfx/gear-25.12.4;f=$pfx/gear-file-manager-25.12.4;s=$pfx/gear-support-qt6;m=$pfx/gear-media-25.12.4;c=$pfx/plasma-accessories-6.6.7
 unset LD_LIBRARY_PATH QT_PLUGIN_PATH QML2_IMPORT_PATH QML_IMPORT_PATH LD_PRELOAD
-export PATH="$d/bin:$g/bin:$f/bin:$s/bin:$e/bin:$p/bin:$h/bin:$kf/bin:$qt/bin:$qt/libexec:$wl/bin:$PATH"
-export QT_PLUGIN_PATH="$d/lib/qt6/plugins:$g/lib/qt6/plugins:$f/lib/qt6/plugins:$s/lib/qt6/plugins:$p/lib/qt6/plugins:$e/lib/qt6/plugins:$h/lib/qt6/plugins:$kf/lib/qt6/plugins:$qt/plugins"
-export QML2_IMPORT_PATH="$d/lib/qt6/qml:$g/lib/qt6/qml:$f/lib/qt6/qml:$s/lib/qt6/qml:$p/lib/qt6/qml:$e/lib/qt6/qml:$h/lib/qt6/qml:$kf/lib/qt6/qml:$qt/qml"
+export PATH="$c/bin:$m/bin:$d/bin:$g/bin:$f/bin:$s/bin:$e/bin:$p/bin:$h/bin:$kf/bin:$qt/bin:$qt/libexec:$wl/bin:$PATH"
+export QT_PLUGIN_PATH="$c/lib/qt6/plugins:$m/lib/qt6/plugins:$d/lib/qt6/plugins:$g/lib/qt6/plugins:$f/lib/qt6/plugins:$s/lib/qt6/plugins:$p/lib/qt6/plugins:$e/lib/qt6/plugins:$h/lib/qt6/plugins:$kf/lib/qt6/plugins:$qt/plugins"
+export QML2_IMPORT_PATH="$c/lib/qt6/qml:$m/lib/qt6/qml:$d/lib/qt6/qml:$g/lib/qt6/qml:$f/lib/qt6/qml:$s/lib/qt6/qml:$p/lib/qt6/qml:$e/lib/qt6/qml:$h/lib/qt6/qml:$kf/lib/qt6/qml:$qt/qml"
 export QML_IMPORT_PATH="$QML2_IMPORT_PATH"
-export XDG_DATA_DIRS="$d/share:$g/share:$f/share:$s/share:$p/share:$e/share:$h/share:$kf/share:/usr/share"
+export XDG_DATA_DIRS="$c/share:$m/share:$d/share:$g/share:$f/share:$s/share:$p/share:$e/share:$h/share:$kf/share:/usr/share"
 mkdir -m700 "$out/smoke-home" "$out/smoke-runtime";mkdir "$out/fixture" "$out/extracted"
 printf 'native fixture\n' > "$out/fixture/SwitchGearFixture.txt"
 python3 - "$out" <<'PY'
@@ -16,10 +16,26 @@ import zipfile,pathlib,sys
 p=pathlib.Path(sys.argv[1])
 with zipfile.ZipFile(p/'gear-smoke.zip','w') as z:z.write(p/'fixture/SwitchGearFixture.txt','SwitchGearFixture.txt')
 PY
+python3 - "$out" <<'PY'
+import pathlib,sys,zipfile,struct,zlib
+p=pathlib.Path(sys.argv[1])
+with zipfile.ZipFile(p/'archive-fixture.zip','w') as z:z.writestr('fixture.txt','Native archive fixture\n')
+def chunk(tag,data):
+ return struct.pack('>I',len(data))+tag+data+struct.pack('>I',zlib.crc32(tag+data)&0xffffffff)
+w,h=320,200;pix=b''.join(b'\0'+bytes([40,160,210])*w for _ in range(h))
+(p/'SwitchGwenviewFixture.png').write_bytes(b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',struct.pack('>IIBBBBB',w,h,8,2,0,0,0))+chunk(b'IDAT',zlib.compress(pix))+chunk(b'IEND',b''))
+txt=b'BT /F1 24 Tf 60 140 Td (Switch Native PDF) Tj ET'
+objs=[b'<< /Type /Catalog /Pages 2 0 R >>',b'<< /Type /Pages /Kids [3 0 R] /Count 1 >>',b'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 400 200] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>',b'<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>',b'<< /Length '+str(len(txt)).encode()+b' >>\nstream\n'+txt+b'\nendstream']
+data=b'%PDF-1.4\n';offsets=[0]
+for i,obj in enumerate(objs,1):offsets.append(len(data));data+=str(i).encode()+b' 0 obj\n'+obj+b'\nendobj\n'
+start=len(data);data+=b'xref\n0 6\n0000000000 65535 f \n'+b''.join(f'{o:010} 00000 n \n'.encode() for o in offsets[1:])+b'trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+str(start).encode()+b'\n%%EOF\n'
+(p/'SwitchOkularFixture.pdf').write_bytes(data)
+PY
+
 cat > "$out/runtime.sh" <<'SMOKE'
 #!/usr/bin/env bash
 set -euo pipefail
-p=$1;kf=$2;d=$3;g=$4;f=$5;out=$6
+p=$1;kf=$2;d=$3;g=$4;f=$5;out=$6;m=$7;c=$8
 pids=();trap 'for pid in "${pids[@]}";do kill "$pid" 2>/dev/null || :;done' EXIT
 "$kf/bin/kbuildsycoca6" --noincremental > "$out/sycoca.log" 2>&1
 "$p/lib/libexec/kactivitymanagerd" > "$out/activity.log" 2>&1 & pids+=($!)
@@ -28,6 +44,9 @@ gdbus wait --session --timeout 15 org.kde.ActivityManager
 gdbus wait --session --timeout 15 org.kde.kglobalaccel
 "$p/bin/kwin_x11" --replace > "$out/kwin.log" 2>&1 & pids+=($!)
 gdbus wait --session --timeout 15 org.kde.KWin
+"$c/lib/libexec/xdg-desktop-portal-kde" > "$out/private-portal.log" 2>&1 & portal=$!;pids+=($portal)
+gdbus wait --session --timeout 20 org.freedesktop.impl.portal.desktop.kde
+gdbus call --session --dest org.freedesktop.impl.portal.desktop.kde --object-path /org/freedesktop/portal/desktop --method org.freedesktop.impl.portal.Settings.Read org.freedesktop.appearance color-scheme | tee "$out/portal-setting.log"
 "$p/bin/plasmashell" --replace > "$out/plasmashell.log" 2>&1 & shell=$!;pids+=($shell)
 gdbus wait --session --timeout 30 org.kde.plasmashell
 for i in $(seq 1 90);do
@@ -50,14 +69,38 @@ cmp "$out/fixture/SwitchGearFixture.txt" "$out/extracted/SwitchGearFixture.txt"
 "$g/bin/kcalc" > "$out/kcalc-runtime.log" 2>&1 & k=$!;pids+=($k)
 "$g/bin/kate" "$out/fixture/SwitchGearFixture.txt" > "$out/kate-runtime.log" 2>&1 & a=$!;pids+=($a)
 "$f/bin/dolphin" "$out/fixture" > "$out/dolphin-runtime.log" 2>&1 & b=$!;pids+=($b)
-for app in kcalc kate dolphin;do
- for i in $(seq 1 70);do
+"$m/bin/gwenview" "$out/SwitchGwenviewFixture.png" > "$out/gwenview-runtime.log" 2>&1 & pids+=($!)
+"$m/bin/okular" "$out/SwitchOkularFixture.pdf" > "$out/okular-runtime.log" 2>&1 & pids+=($!)
+# Verify the live owning process of each actual visible window; launchers can fork.
+for app in kcalc kate dolphin gwenview okular;do
+ case "$app" in kcalc|kate) expect="$g/bin/$app";; dolphin) expect="$f/bin/$app";; *) expect="$m/bin/$app";; esac
+ for i in $(seq 1 100);do
   if xdotool search --onlyvisible --class "$app" > "$out/$app-window.log" 2>/dev/null;then break;fi
   sleep .3
  done
  test -s "$out/$app-window.log"
+ good=0
+ for win in $(cat "$out/$app-window.log");do
+  pid=$(xdotool getwindowpid "$win" 2>/dev/null || :)
+  if [[ "$pid" =~ ^[0-9]+$ ]] && kill -0 "$pid" && [[ $(readlink -f "/proc/$pid/exe") == "$expect" ]];then
+   xprop -id "$win" WM_CLASS WM_NAME _NET_WM_PID | tee "$out/$app-live-window.log"
+   pids+=("$pid");good=1;break
+  fi
+ done
+ [[ "$good" -eq 1 ]]
 done
-kill -0 "$shell";kill -0 "$k";kill -0 "$a";kill -0 "$b"
-echo 'Installed private DEBs: actual X11 desktop and panel, KScreen connected output, native KCalc/Kate/Dolphin windows, Konsole command, Ark archive extraction' | tee "$out/runtime-smoke.log"
+mkdir -p "$HOME/.themes";ln -s "$c/share/themes/Breeze" "$HOME/.themes/Breeze"
+GTK_THEME=Breeze "$c/lib/libexec/gtk3_preview" > "$out/gtk-preview.log" 2>&1 & gtkpid=$!;pids+=($gtkpid)
+for i in $(seq 1 70);do
+ kill -0 "$gtkpid"
+ if xdotool search --onlyvisible --pid "$gtkpid" > "$out/gtk-window.log" 2>/dev/null;then break;fi
+ sleep .3
+done
+test -s "$out/gtk-window.log";kill -0 "$gtkpid";kill -0 "$shell";kill -0 "$portal"
+# Actual installed Bluetooth and volume QML modules available; their native models
+# were separately tested in the immutable source CI runs, no adapter used here.
+test -f "$c/lib/qt6/qml/org/kde/plasma/private/bluetooth/qmldir"
+test -f "$d/lib/qt6/qml/org/kde/plasma/private/volume/qmldir"
+echo 'Installed private DEBs: X11 desktop/panel, KScreen, private portal settings, live KCalc/Kate/Dolphin/Gwenview/Okular windows, GTK preview, Konsole command, Ark archive extraction' | tee "$out/runtime-smoke.log"
 SMOKE
-HOME="$out/smoke-home" XDG_CONFIG_HOME="$out/smoke-home/.config" XDG_CACHE_HOME="$out/smoke-home/.cache" XDG_RUNTIME_DIR="$out/smoke-runtime" XDG_CONFIG_DIRS="$d/etc/xdg:$p/etc/xdg:$kf/etc/xdg:/etc/xdg" XDG_MENU_PREFIX=plasma- XDG_CURRENT_DESKTOP=KDE XDG_SESSION_TYPE=x11 xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +extension RANDR +extension COMPOSITE' env QT_QPA_PLATFORM=xcb QT_QPA_PLATFORMTHEME=kde LIBGL_ALWAYS_SOFTWARE=1 dbus-run-session -- bash "$out/runtime.sh" "$p" "$kf" "$d" "$g" "$f" "$out"
+HOME="$out/smoke-home" XDG_CONFIG_HOME="$out/smoke-home/.config" XDG_CACHE_HOME="$out/smoke-home/.cache" XDG_RUNTIME_DIR="$out/smoke-runtime" XDG_CONFIG_DIRS="$c/etc/xdg:$m/etc/xdg:$d/etc/xdg:$p/etc/xdg:$kf/etc/xdg:/etc/xdg" XDG_MENU_PREFIX=plasma- XDG_CURRENT_DESKTOP=KDE XDG_SESSION_TYPE=x11 xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +extension RANDR +extension COMPOSITE' env QT_QPA_PLATFORM=xcb QT_QPA_PLATFORMTHEME=kde LIBGL_ALWAYS_SOFTWARE=1 dbus-run-session -- bash "$out/runtime.sh" "$p" "$kf" "$d" "$g" "$f" "$out" "$m" "$c"

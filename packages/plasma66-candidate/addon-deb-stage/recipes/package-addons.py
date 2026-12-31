@@ -26,6 +26,8 @@ specs={
  'filemanager':('91969a1a1127d8d4abe46ffcc582e2af240425cb6e79afbe04cfa09dea120416','gear-file-manager-25.12.4',{'dolphin':'25.12.4','kdegraphics-mobipocket':'25.12.4','libkdcraw':'25.12.4'}),
  'support':('e5941c7a5f35936051c9638b9e721d198dbeeac9c9821d9e194d86ee2fb4a58b','gear-support-qt6',{'kcolorpicker':'0.3.1','kdsoap':'2.2.0+dfsg','kdsoap-ws-discovery-client':'0.4.0','kimageannotator':'0.7.1','kio-fuse':'5.1.0','packagekit-qt':'1.1.1','phonon-backend-vlc':'0.12.0','phonon':'4.12.0'}),
  'device':('796f8d1c6b30b8c79fb7e8d63334bfc034e490ada21e905c530f8ef0423f528d','plasma-device-6.6.7',{'kscreen':'6.6.7','plasma-integration':'6.6.7','plasma-nm':'6.6.7','plasma-pa':'6.6.7','powerdevil':'6.6.7'}),
+ 'media':('c8cac7e223bb2c8e4e034d3a0350222848a5a5993bb4a8c7f06173ec6f664b6b','gear-media-25.12.4',{'kio-extras':'25.12.4','gwenview':'25.12.4','okular':'25.12.4'}),
+ 'accessories':('137149ee299d336f59d4a4895fe2ef77b2a3d37313f50e9c6ffc401dea74d277','plasma-accessories-6.6.7',{'bluedevil':'6.6.7','breeze-gtk':'6.6.7','kde-gtk-config':'6.6.7','xdg-desktop-portal-kde':'6.6.7'}),
 }
 def devel(rel):
  a=rel.parts
@@ -42,7 +44,7 @@ for archive,(digest,component,modules) in specs.items():
     path=pathlib.Path(k);assert path.is_relative_to(pfx/component) and path not in entries
     package=n+'-dev' if devel(path.relative_to(pfx/component)) else n
     entries[path]={kind:value,'source':str(base/path.relative_to('/')),'package':package,'core':False,'module':mod}
-assert len(entries)==80036+2785+398+635+1989
+assert len(entries)==80036+2785+398+635+1989+3257+863
 # No path in any accepted source may be dropped or assigned twice; verify both copies.
 actual={pfx/p.relative_to(source) for p in source.rglob('*') if p.is_file() or p.is_symlink()}
 assert actual==set(entries)
@@ -114,6 +116,13 @@ extra={
  'phonon-backend-vlc':['switch-plasma66-phonon','vlc-plugin-base','vlc-plugin-video-output'],
  'kio-fuse':['fuse3','switch-plasma66-desktop-core'],
  'packagekit-qt':['packagekit'],
+ 'kio-extras':['switch-plasma66-desktop-core','switch-plasma66-kdsoap-ws-discovery-client','switch-plasma66-libkdcraw'],
+ 'gwenview':['switch-plasma66-desktop-core','switch-plasma66-kimageannotator','switch-plasma66-kio-extras'],
+ 'okular':['switch-plasma66-desktop-core','switch-plasma66-phonon','switch-plasma66-phonon-backend-vlc','switch-plasma66-kio-extras','poppler-data'],
+ 'bluedevil':['switch-plasma66-desktop-core','bluez','bluez-obexd'],
+ 'breeze-gtk':['gtk2-engines-pixbuf'],
+ 'kde-gtk-config':['switch-plasma66-desktop-core','switch-plasma66-breeze-gtk','xsettingsd','gsettings-desktop-schemas'],
+ 'xdg-desktop-portal-kde':['switch-plasma66-desktop-core','switch-plasma66-kio-fuse','xdg-desktop-portal'],
 }
 roots=out/'roots';roots.mkdir()
 receipt={}
@@ -146,7 +155,7 @@ for n,paths in sorted(owned.items()):
  receipt[n]={'version':v,'files':len(paths),'depends':subs,'deb':fname.name,'sha256':sha(fname),'size':fname.stat().st_size}
  shutil.rmtree(root);print(n,len(paths),fname.stat().st_size,flush=True)
 new={str(p):{k:v for k,v in e.items() if k not in ('source','core')} for p,e in entries.items() if not e['core']}
-assert len(new)==5807 and sum(x['files'] for x in receipt.values())==len(new)
+assert len(new)==9927 and sum(x['files'] for x in receipt.values())==len(new)
 (out/'package-receipt.json').write_text(json.dumps(receipt,indent=2)+'\n')
 (out/'package-payload-ownership.json').write_text(json.dumps(new,indent=2)+'\n')
 (out/'private-shlibs.local').write_text((debian/'shlibs.local').read_text())
