@@ -1,0 +1,49 @@
+name: Internal Plasma66 corresponding source and license inventory
+on:
+  push:
+    branches: [candidate/plasma66-noble]
+    paths:
+      - 'packages/plasma66-candidate/source-audit-stage/**'
+      - '.github/workflows/plasma66-source-audit-stage.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit-source:
+    if: github.repository == 'uzmcoco-git/l4t-debs' && github.ref == 'refs/heads/candidate/plasma66-noble'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Audit exact accepted source artifacts and extract corresponding-source inventory
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 packages/plasma66-candidate/source-audit-stage/recipes/audit-sources.py packages/plasma66-candidate/source-audit-stage/reference/artifacts.json "$GITHUB_WORKSPACE" "$RUNNER_TEMP/source-audit"
+          cd "$RUNNER_TEMP/source-audit"
+          find . -type f ! -name SHA256SUMS -print0 |sort -z |xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS > "$RUNNER_TEMP/source-audit-checksums.log"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: success()
+        with:
+          name: plasma66-source-audit-catalog
+          path: |
+            ${{ runner.temp }}/source-audit/source-catalog.json
+            ${{ runner.temp }}/source-audit/README.audit
+            ${{ runner.temp }}/source-audit/SHA256SUMS
+            ${{ runner.temp }}/source-audit/metadata/
+            ${{ runner.temp }}/source-audit/notices/
+            ${{ runner.temp }}/source-audit/build-recipes/
+          retention-days: 14
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: success()
+        with:
+          name: plasma66-corresponding-source-candidate
+          path: ${{ runner.temp }}/source-audit/sources/
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error

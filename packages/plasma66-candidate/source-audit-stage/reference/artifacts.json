@@ -1,0 +1,147 @@
+[
+  {
+    "stage": "qt-base",
+    "id": 18261044615,
+    "sha256": "969ae7ddd192558045dc29f3625cdb98b00b698a202f3f7f14cbd1fe375ff397"
+  },
+  {
+    "stage": "qt-qml",
+    "id": 18268246770,
+    "sha256": "b4961f43fc9a107946e878168fa2dd491eb8456d37a816681719d148c5f97762"
+  },
+  {
+    "stage": "qt-tools",
+    "id": 18268504179,
+    "sha256": "bc4f721da22020bea94525a0f2a45fdfe2a303e25ef6bae60d987f38877b6fdc"
+  },
+  {
+    "stage": "qt-extra",
+    "id": 18274910168,
+    "sha256": "29d7d1d5365428c28e3d7fd19d9d2aaadf33d61334ada6bb796fb56725eac7ed"
+  },
+  {
+    "stage": "kf-stage1",
+    "id": 18280249996,
+    "sha256": "05f9ee2f358a2e8377ced84058047a47fc677b87cffe9b9b437a779000f4f6e0"
+  },
+  {
+    "stage": "kf-stage2",
+    "id": 18283913913,
+    "sha256": "31154d2860fbf2ca72b79491893247c157e778c7b00f919e6313be678f2d3b10"
+  },
+  {
+    "stage": "kf-stage3",
+    "id": 18284434939,
+    "sha256": "461fcfcce1db83bd9a26b4e8a7d2c8ea87b78e3966c3b5fc2db8b25bfe108189"
+  },
+  {
+    "stage": "kf-stage4",
+    "id": 18288685371,
+    "sha256": "dd7b28236aa792d40fd0affcc751810e7b28abf1122a583fc6ede97239314207"
+  },
+  {
+    "stage": "kf-stage5",
+    "id": 18289336577,
+    "sha256": "f74ce2e254daef2ac66791a6e1920311fdf6bbbf347599a18cc4ead3ef06ce12"
+  },
+  {
+    "stage": "kf-stage6",
+    "id": 18290029849,
+    "sha256": "3ea2fab61f889fbe4f8a052171e38a94018ab1efd23991a1b27460e21556dbd5"
+  },
+  {
+    "stage": "qt-hardware",
+    "id": 18298594249,
+    "sha256": "cd7de4a51ddf4b2fcddb84981ecf79a96cd96c63263d78236f55aa2d6670f5aa"
+  },
+  {
+    "stage": "kf-stage7",
+    "id": 18301443085,
+    "sha256": "74612b1ea2acc87ca3fc185ad9218e35dd847665df2b84125e1182ffa56b51d9"
+  },
+  {
+    "stage": "kf-stage8",
+    "id": 18303141109,
+    "sha256": "0040a6f5e192311efee40015207cecd1750b19f72537691c34b4a206c9aea80b"
+  },
+  {
+    "stage": "kf-stage9",
+    "id": 18308751074,
+    "sha256": "f4137115025a11975186614e398dad2d3d656c9c8125c240d887c536d52e3775"
+  },
+  {
+    "stage": "kf-stage10",
+    "id": 18312603548,
+    "sha256": "5a23a117d50670edbdd9c5b3d045d52a169aec735f5139ba7bda533eae1f73c9"
+  },
+  {
+    "stage": "plasma-helpers",
+    "id": 18317136377,
+    "sha256": "5249f4465db830ae1e2508822b6db67ac65333ca7aff29c70f7289dbb05efa04"
+  },
+  {
+    "stage": "plasma-stage1",
+    "id": 18317313493,
+    "sha256": "b51f602f4185815de4132805e4347cd4bb2475292f71762831360c978a9b1636"
+  },
+  {
+    "stage": "plasma-stage2",
+    "id": 18320846853,
+    "sha256": "8e3ce7f898b1589a3bf63b73243bdea1d43dec4471c607859d153af88f2510c3"
+  },
+  {
+    "stage": "plasma-stage3",
+    "id": 18322534197,
+    "sha256": "73042ae97ae71d65135d16baeb0c5012cf7a4202e0c8a0afdef2915aff90c672"
+  },
+  {
+    "stage": "plasma-extras",
+    "id": 18323429050,
+    "sha256": "d5433a0a996f50c46cdcc343bd4aafb2fa1377b6526b5efd20aa7eaa3421c88e"
+  },
+  {
+    "stage": "plasma-kwin",
+    "id": 18325972029,
+    "sha256": "2ea8862f8af869115d97e3284b9efe6ec96c60170ee0e4977edbc1fac85b9312"
+  },
+  {
+    "stage": "gear-foundation",
+    "id": 18329209038,
+    "sha256": "f7b5d1e7058564812ef14f88f7420e26fc9b5344c1559a857c598b79fd6c3c4a"
+  },
+  {
+    "stage": "plasma-workspace",
+    "id": 18332055400,
+    "sha256": "46ff1cd7ecdadc01d2c2fae1c80f93299cf086e5f9239b7788cac8fedf30cfed"
+  },
+  {
+    "stage": "gear-file-manager",
+    "id": 18331723264,
+    "sha256": "91969a1a1127d8d4abe46ffcc582e2af240425cb6e79afbe04cfa09dea120416"
+  },
+  {
+    "stage": "plasma-desktop",
+    "id": 18333502609,
+    "sha256": "a0f00a5071c8cb7036975e289481a12daaa90380fe85e19d165dbcd700f98168"
+  },
+  {
+    "stage": "gear-support",
+    "id": 18336027510,
+    "sha256": "e5941c7a5f35936051c9638b9e721d198dbeeac9c9821d9e194d86ee2fb4a58b"
+  },
+  {
+    "stage": "plasma-device",
+    "id": 18337922536,
+    "sha256": "796f8d1c6b30b8c79fb7e8d63334bfc034e490ada21e905c530f8ef0423f528d"
+  },
+  {
+    "stage": "gear-media",
+    "id": 18337829356,
+    "sha256": "c8cac7e223bb2c8e4e034d3a0350222848a5a5993bb4a8c7f06173ec6f664b6b"
+  },
+  {
+    "stage": "plasma-accessories",
+    "id": 18338804530,
+    "sha256": "137149ee299d336f59d4a4895fe2ef77b2a3d37313f50e9c6ffc401dea74d277"
+  }
+]
