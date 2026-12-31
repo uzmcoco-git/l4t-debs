@@ -97,6 +97,33 @@ with open(pathlib.Path(out)/'spectacle-runtime.log','w') as f:
 im=Image.open(capture);assert im.size==(1280,720) and len(im.getcolors(1280*720))>2
 pathlib.Path(out,'spectacle-capture.log').write_text('Actual Spectacle screenshot in private Plasma X11 session 1280x720 passed\n')
 PY
+# Launch only Discover's read-only Home view with the actual plasmashell environment.
+python3 - "$pid" "$out" <<'PYDISC'
+import os,pathlib,subprocess,sys,time,re
+pid,out=sys.argv[1:];out=pathlib.Path(out)
+e=dict(x.split('=',1) for x in pathlib.Path('/proc/'+pid+'/environ').read_bytes().decode().split('\0') if '=' in x)
+app='/opt/switch-plasma6/plasma-discover-6.6.7/bin/plasma-discover'
+assert str(pathlib.Path(app).parent) in e['PATH'].split(':')
+b=subprocess.check_output([app,'--listbackends'],env=e,stderr=subprocess.STDOUT,text=True,timeout=30)
+(out/'discover-backends.log').write_text(b);assert all(x in b for x in ('packagekit-backend','flatpak-backend','fwupd-backend','kns-backend'))
+with (out/'discover-runtime.log').open('w') as f:
+ proc=subprocess.Popen([app,'--backends','packagekit-backend'],env=e,stdout=f,stderr=subprocess.STDOUT)
+ try:
+  for i in range(120):
+   assert proc.poll() is None
+   rows=subprocess.run(['xdotool','search','--onlyvisible','--pid',str(proc.pid)],env=e,capture_output=True,text=True).stdout.split()
+   for w in rows:
+    props=subprocess.run(['xprop','-id',w,'WM_CLASS','_NET_WM_NAME','_NET_WM_PID'],env=e,capture_output=True,text=True).stdout
+    geom=subprocess.run(['xwininfo','-id',w],env=e,capture_output=True,text=True).stdout
+    width=re.search(r'Width:\s*(\d+)',geom);height=re.search(r'Height:\s*(\d+)',geom)
+    if 'discover' in props.lower() and re.search(r'_NET_WM_PID.*= '+str(proc.pid)+r'$',props,re.M) and 'Map State: IsViewable' in geom and width and height and int(width[1])>=320 and int(height[1])>=240:
+     (out/'discover-window.log').write_text(props+geom);break
+   if (out/'discover-window.log').exists():break
+   time.sleep(.3)
+  assert (out/'discover-window.log').exists()
+ finally:
+  proc.terminate();proc.wait(timeout=15)
+PYDISC
 # Request only ordinary logout in this isolated CI session, never shutdown/reboot.
 timeout 50 gdbus call --session --dest org.kde.Shutdown --object-path /Shutdown --method org.kde.Shutdown.logout > "$out/logout.log"
 for i in $(seq 1 60);do
@@ -111,3 +138,4 @@ grep -F 'systemdBoot=false' "$HOME/.config/switch-plasma66/startkderc"
 echo 'Actual upstream startplasma-x11 classic startup, private Plasma6 profile, desktop and panel, System Settings and normal logout passed; legacy profile unchanged; private portal frontend, native global shortcuts service and PipeWire server passed' | tee "$out/session-smoke.log"
 SMOKE
 xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +extension RANDR +extension COMPOSITE' bash "$out/session-test.sh" "$out"
+
