@@ -97,11 +97,13 @@ PYINSTALL
  cp -a "$d$gear/." "$gear/"
  rm -rf "$b" "$d"
 done
-for worker in kio_smb kio_sftp kio_mtp kio_afc kio_nfs kio_archive kio_thumbnail;do
+set -x
+for worker in smb sftp mtp afc nfs archive thumbnail;do
  find "$gear/lib/qt6/plugins/kf6/kio" -maxdepth 1 -name "$worker.so" -type f |grep -F "$worker.so"
 done
 test -x "$gear/bin/gwenview";test -x "$gear/bin/okular"
 test -f "$gear/lib/cmake/KioArchive6/KioArchive6Config.cmake"
+set +x
 mkdir "$out/smoke"
 cat > "$out/smoke/CMakeLists.txt" <<'CMAKE'
 cmake_minimum_required(VERSION 3.27)
