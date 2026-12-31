@@ -1,0 +1,3 @@
+# Native Noble ARM64 KDE Frameworks stage 6
+
+Build eleven upstream 6.24.1 frameworks: KColorScheme, KCrash, KDEDeclarative, KDESu, KPackage, KService, KRunner, KStatusNotifierItem, KTextWidgets, KNotifications and KPeople. Native Noble only, private SDK, preserve stage 5. Both X11 and existing Wayland support are retained. Native XCB/QML consumer smoke uses an isolated session; no privilege escalation in smoke, no device changes. All sources independently authenticated and exact archive and detached-signature hashes pinned for CI. Optional PySide bindings deferred. KAuth deferred until real Qt6 Polkit backend can be built; no fake backend. No main or publication.

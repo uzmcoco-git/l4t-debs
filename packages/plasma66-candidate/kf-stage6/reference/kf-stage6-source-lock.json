@@ -1,0 +1,120 @@
+{
+  "version": "6.24.1",
+  "signer_primary": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+  "sources": [
+    {
+      "name": "kcolorscheme",
+      "file": "kcolorscheme-6.24.1.tar.xz",
+      "sha256": "40c22e9538a7fd0307a0f15967bd945283ab171dd3502d587031e47534e975c5",
+      "sig_sha256": "e6ab957d7d7eff3122f84d880efd4dd134f63a7430403324c157a15cb9286cad",
+      "primary": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "signing_key": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "size": 51780,
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kcolorscheme-6.24.1.tar.xz"
+    },
+    {
+      "name": "kcrash",
+      "file": "kcrash-6.24.1.tar.xz",
+      "sha256": "d841bcf0aab756c54908fb80f4219bb0da080f3312d98e86d6a10a303283b05c",
+      "sig_sha256": "66141c75ab781b74e4d9ade13abc6ee14cdf83bc3a35385183ad094b274f375a",
+      "primary": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "signing_key": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "size": 29772,
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kcrash-6.24.1.tar.xz"
+    },
+    {
+      "name": "kdeclarative",
+      "file": "kdeclarative-6.24.1.tar.xz",
+      "sha256": "b7018cf598aaba2392ec31fb85e94c413bd988a1cd629d44400c999cf8579512",
+      "sig_sha256": "3acaaaaa50d4ca18136fe34c73963b3bf374f45e8e1b9eac27097c9858f8a0cb",
+      "primary": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "signing_key": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "size": 2373456,
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kdeclarative-6.24.1.tar.xz"
+    },
+    {
+      "name": "kdesu",
+      "file": "kdesu-6.24.1.tar.xz",
+      "sha256": "376ea250e0eb04edcd39bcf319dda2fc255785f65f2d3abba1ff5b089b540a01",
+      "sig_sha256": "771cf851241f995cc6585bf929c8bc413e05f6b1397542a3fb6b73bb89d2e019",
+      "primary": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "signing_key": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "size": 57452,
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kdesu-6.24.1.tar.xz"
+    },
+    {
+      "name": "kpackage",
+      "file": "kpackage-6.24.1.tar.xz",
+      "sha256": "e051dc001155d403fc2a3006b822c760a8b9284eb33dd4df7f4f14256f9a8f9f",
+      "sig_sha256": "a18dea526d2269d892f7e384c8dd2fbae14b80250048c2bb7eedb870a87af7e2",
+      "primary": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "signing_key": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "size": 182380,
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kpackage-6.24.1.tar.xz"
+    },
+    {
+      "name": "kservice",
+      "file": "kservice-6.24.1.tar.xz",
+      "sha256": "8f32b061e250b194ede2aae772bb6ee6889f6ca226f14b357c51ec98fb8e202e",
+      "sig_sha256": "c49fe8f771ac13fbc5c04aa87364b80ce625d29da03bab3b375ac6a65ea5795f",
+      "primary": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "signing_key": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "size": 2381228,
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kservice-6.24.1.tar.xz"
+    },
+    {
+      "name": "krunner",
+      "file": "krunner-6.24.1.tar.xz",
+      "sha256": "816315eddfda5745c228f0cd71aa49d9f22279704b1f7f3503b985ff87014a1f",
+      "sig_sha256": "30d2c035cb23c3eafcd6409f1b14459c36bd28565669e7df01713e4df8186f8f",
+      "primary": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "signing_key": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "size": 135400,
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/krunner-6.24.1.tar.xz"
+    },
+    {
+      "name": "kstatusnotifieritem",
+      "file": "kstatusnotifieritem-6.24.1.tar.xz",
+      "sha256": "b4f883aa60794805debf9a2a4760826a0b089263a4fd8650372515bceb208e24",
+      "sig_sha256": "c914057c983b139c963362fb0e96eca743085df1d6de1d64c79383d203813ee3",
+      "primary": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "signing_key": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "size": 50964,
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kstatusnotifieritem-6.24.1.tar.xz"
+    },
+    {
+      "name": "ktextwidgets",
+      "file": "ktextwidgets-6.24.1.tar.xz",
+      "sha256": "af948749879fc4179695f3774a0773cb5b7c037ba12d9a7c8bbadb991716cbba",
+      "sig_sha256": "eb91769b953bb2916058a09a684142039fc6458fd5cc99fe10b6d7d6cc9a969d",
+      "primary": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "signing_key": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "size": 2453272,
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/ktextwidgets-6.24.1.tar.xz"
+    },
+    {
+      "name": "knotifications",
+      "file": "knotifications-6.24.1.tar.xz",
+      "sha256": "f0a16c750a2bfd99a4efb735c1c2644f34c6b595206d94146a277b2b9e070616",
+      "sig_sha256": "13d028b302cc0217b90a0b77889674de7e25d2129e384dd210823563bd1f693a",
+      "primary": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "signing_key": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "size": 2269216,
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/knotifications-6.24.1.tar.xz"
+    },
+    {
+      "name": "kpeople",
+      "file": "kpeople-6.24.1.tar.xz",
+      "sha256": "b03c2787c482179f83777aff3767b6835168b9934c8a4dca075e4f134ec62f50",
+      "sig_sha256": "a2f6906de4acc1b3b5b570ff83c070afb50f701309b97dd0e59b288ec73f44e0",
+      "primary": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "signing_key": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "size": 68120,
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kpeople-6.24.1.tar.xz"
+    }
+  ],
+  "independent_authentication": {
+    "tool": "GnuPG 2.4.7",
+    "status": "All eleven exact detached signatures independently verified"
+  }
+}
