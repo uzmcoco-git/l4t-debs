@@ -1,0 +1,17 @@
+{
+  "archive": {
+    "filename": "AppStream-1.0.6.tar.xz",
+    "size": 2736948,
+    "sha256": "db4439db6a33de3ca1041473501610844ddf1b72ae23016c05242c681c380b4d",
+    "url": "https://www.freedesktop.org/software/appstream/releases/AppStream-1.0.6.tar.xz"
+  },
+  "signature": {
+    "filename": "AppStream-1.0.6.tar.xz.asc",
+    "size": 833,
+    "sha256": "369b814c509eecd2c789d6ec9a004bfe06840c9a14d94c2c390a06feaa7e28f9",
+    "url": "https://www.freedesktop.org/software/appstream/releases/AppStream-1.0.6.tar.xz.asc"
+  },
+  "version": "1.0.6",
+  "primary": "D33A3F0CA16B0ACC51A60738494C8A5FBF4DECEB",
+  "reason": "Exact detached signature verified independently; last 1.0 series uses libyaml (native Noble); 1.1.2 and 1.2.4 need libfyaml >=0.8. 1.0.6 meets Discover >=1.0.4; native Qt6 only."
+}

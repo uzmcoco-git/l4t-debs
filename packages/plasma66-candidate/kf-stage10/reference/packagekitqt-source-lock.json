@@ -1,0 +1,26 @@
+{
+  "version": "1.1.4",
+  "primary": "D33A3F0CA16B0ACC51A60738494C8A5FBF4DECEB",
+  "signing": "D33A3F0CA16B0ACC51A60738494C8A5FBF4DECEB",
+  "archive": {
+    "filename": "PackageKit-Qt-1.1.4.tar.xz",
+    "size": 48184,
+    "sha256": "5eae53721baec5ae2d52d97eee114d804cb769c922f9b5204d10ba70e82a17f3",
+    "url": "https://www.freedesktop.org/software/PackageKit/releases/PackageKit-Qt-1.1.4.tar.xz"
+  },
+  "signature": {
+    "filename": "PackageKit-Qt-1.1.4.tar.xz.asc",
+    "size": 833,
+    "sha256": "1278c63634abce33986db1118e55fedc999e541b7d0b5c40caff74b4d4efacd7",
+    "url": "https://www.freedesktop.org/software/PackageKit/releases/PackageKit-Qt-1.1.4.tar.xz.asc"
+  },
+  "public_key": {
+    "filename": "debian-key.asc",
+    "size": 12132,
+    "sha256": "240b7a8ffdc8e1db4a9ecfefe40396265c2630894f07ab4de96fd3ea0ee626fd",
+    "url": "https://keyring.debian.org/pks/lookup?op=get&search=0xD33A3F0CA16B0ACC51A60738494C8A5FBF4DECEB"
+  },
+  "identity_source": "Debian Developer keyring; GitHub ximion verified email GPG key ID 494C8A5FBF4DECEB",
+  "verification": "Exact upstream detached signature verified by GnuPG 2.4.7 VALIDSIG RSA SHA256, Debian developer key. No system daemon or package operations.",
+  "build_note": "Native Qt6 Core/DBus >=6.8 (private 6.10.3), upstream 1.1.4 CMake. Requires system PackageKit D-Bus XML org.freedesktop.PackageKit.xml + Transaction.xml, use Noble patched PackageKit package. Install in private KF prefix, verify no system Qt linkage; smoke only a pure enum/type operation, no daemon/package operations."
+}

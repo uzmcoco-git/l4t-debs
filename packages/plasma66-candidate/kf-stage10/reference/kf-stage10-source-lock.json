@@ -1,0 +1,40 @@
+{
+  "version": "6.24.1",
+  "signer_primary": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+  "sources": [
+    {
+      "name": "frameworkintegration",
+      "file": "frameworkintegration-6.24.1.tar.xz",
+      "sha256": "caf76d55c23c460407408568118c92aabd70037147bccc11884e89800370b510",
+      "sig_sha256": "55751299534c774a6e43dd5045ade5fb97c4524619dc5031c6dd403c1c2f4c59",
+      "primary": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "signing_key": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "size": 57200,
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/frameworkintegration-6.24.1.tar.xz"
+    },
+    {
+      "name": "kapidox",
+      "file": "kapidox-6.24.1.tar.xz",
+      "sha256": "4789db571083e1aaa37bf31dae6a5654326ca88f542a3fb635a970f4ea544ccd",
+      "sig_sha256": "d83658670915ac4d65b997a5b4cb1b68c0fb69d5b9abe7988ec500eb407c1472",
+      "primary": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "signing_key": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "size": 198820,
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kapidox-6.24.1.tar.xz"
+    },
+    {
+      "name": "kimageformats",
+      "file": "kimageformats-6.24.1.tar.xz",
+      "sha256": "a285b602c83dbf3295c1763fdb89791ea95c0a75ea7916d6da1b7f9cdf271093",
+      "sig_sha256": "17f765b9ef75fb63181e1ae2d29d550b7ccc659d76fd9a213338d3f173b2d0d9",
+      "primary": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "signing_key": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "size": 32029200,
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kimageformats-6.24.1.tar.xz"
+    }
+  ],
+  "independent_authentication": {
+    "tool": "GnuPG 2.4.7",
+    "status": "All three exact detached signatures independently verified in the remaining Frameworks source review"
+  }
+}

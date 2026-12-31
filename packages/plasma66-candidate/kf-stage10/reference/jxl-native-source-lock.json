@@ -1,0 +1,53 @@
+{
+  "version": "0.13.0",
+  "official_release": "https://github.com/libjxl/libjxl/releases/tag/v0.13.0",
+  "provenance": "GitHub verified signed JXL release commit; dependency commit IDs pinned by that signed tree; independently reconstructed all Git tree SHA1s and verified all archive blobs. Brotli 236 excluded files match upstream export-ignore; build C sources present. Dependency commits are unsigned, authenticated indirectly by pinned gitlinks. No precompiled binaries.",
+  "sources": [
+    {
+      "name": "jxl",
+      "repo": "libjxl/libjxl",
+      "commit": "5a7da83447212fe4900fc29ce97430b881caa67e",
+      "tree": "cbefcbddeaa06749661ab7852da6f35b92d7cfa9",
+      "github_commit_signature_verified": true,
+      "archive": "jxl-source.tar.gz",
+      "size": 1736167,
+      "sha256": "a914d80c4da5ad453e3c8232486298bec0442bf8a16ff855a2d3c7936125c0ea",
+      "url": "https://codeload.github.com/libjxl/libjxl/tar.gz/5a7da83447212fe4900fc29ce97430b881caa67e",
+      "tree_metadata": "tree.json",
+      "tree_metadata_sha256": "ecadf3a30becdaa03d40765f8f17f52fe986a95ebf2b6674af4c07f83136bc08",
+      "commit_metadata": "commit.json",
+      "commit_metadata_sha256": "ee9cd81c82eea743ea88b041d885438f711929eb38e85ebe84511804c403aa6a"
+    },
+    {
+      "name": "brotli",
+      "repo": "google/brotli",
+      "commit": "db24a98aed38a16de78cc05ca15cdd8dc2a0d92d",
+      "tree": "b2cc06c0e0fb58d960cc3d0ba7be23e036fce70c",
+      "github_commit_signature_verified": false,
+      "archive": "brotli-source.tar.gz",
+      "size": 646758,
+      "sha256": "113b9685dfc14dd2f3360d077283266eec2fbdfb0fe3e5600f11be151da0d68e",
+      "url": "https://codeload.github.com/google/brotli/tar.gz/db24a98aed38a16de78cc05ca15cdd8dc2a0d92d",
+      "tree_metadata": "brotli-tree.json",
+      "tree_metadata_sha256": "cdd5d2a2d7d7f3c04b2864d6c17e4cc25f4b865141cc762073820c030b386ae9",
+      "commit_metadata": "brotli-commit.json",
+      "commit_metadata_sha256": "eda641de2004434ccd8af8c3a359c260cbcbdf4b5dcbec76321f5c1f5c0dfb5f"
+    },
+    {
+      "name": "highway",
+      "repo": "google/highway",
+      "commit": "457c891775a7397bdb0376bb1031e6e027af1c48",
+      "tree": "606dd7ee4458921c9a7027fc95d12eb86e604f74",
+      "github_commit_signature_verified": false,
+      "archive": "highway-source.tar.gz",
+      "size": 2235690,
+      "sha256": "5124b0501c98d9930dbb065bfa1a5bbbd59ce0f12facb7e1e33aaef01a5f1f1a",
+      "url": "https://codeload.github.com/google/highway/tar.gz/457c891775a7397bdb0376bb1031e6e027af1c48",
+      "tree_metadata": "highway-tree.json",
+      "tree_metadata_sha256": "1e7d41b7684d512bfd36d5dc95dc82414d0f3136c96e68b7f1c8cdbf28e7cd28",
+      "commit_metadata": "highway-commit.json",
+      "commit_metadata_sha256": "05aac9729e14ae49f95ed1aa07bde8ca4301099fdbf12f176fdf2ce3b331d28a"
+    }
+  ],
+  "build_note": "Native Noble ARM64 only. Core shared JXL 0.13.0 plus threads and CMS. Use upstream pinned Brotli 1.2.1 (CVE-2026-111497 fix) and Highway. Consider statically embedding these to prevent conflicting system SONAMEs; if patching build recipe, preserve source exact and document patch; check ldd/readelf and encode/decode smoke. Use Noble lcms2; disable skcms/SJPEG/tools/benchmarks/examples/JNI/viewers/plugins/tests/docs. Do not install any system files. Verify KImageFormats JXL plugin and sample round-trip."
+}
