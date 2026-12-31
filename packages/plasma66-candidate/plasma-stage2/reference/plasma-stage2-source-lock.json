@@ -1,0 +1,92 @@
+{
+  "version": "6.6.7",
+  "primary": "0AAC775BB6437A8D9AF7A3ACFE0784117FBCE11D",
+  "verified": [
+    {
+      "filename": "libplasma-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/libplasma-6.6.7.tar.xz",
+      "sha256": "438edc134456bdca75b216a2cc2fdc242bb3e3c62687484325da01836b018017",
+      "name": "libplasma",
+      "size": 1971628,
+      "sig_sha256": "61eb4887c1083c546050a8a920e812cff51de1fd258cfb8049282880a3da6e6c",
+      "sig_size": 488,
+      "signer": "B3CB366552540BE06EE9AD9711968C44928CAEFC",
+      "primary": "0AAC775BB6437A8D9AF7A3ACFE0784117FBCE11D"
+    },
+    {
+      "filename": "kpipewire-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/kpipewire-6.6.7.tar.xz",
+      "sha256": "29d0cc03cd921c817c2ab9db7590a3c27e1ef571d83ac54e06acd11aea357aff",
+      "name": "kpipewire",
+      "size": 153832,
+      "sig_sha256": "9d2a1f2a1101cb20d9cdcf58bc4607c57097c717a6ed1662ca63e972a6466478",
+      "sig_size": 488,
+      "signer": "B3CB366552540BE06EE9AD9711968C44928CAEFC",
+      "primary": "0AAC775BB6437A8D9AF7A3ACFE0784117FBCE11D"
+    },
+    {
+      "filename": "kactivitymanagerd-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/kactivitymanagerd-6.6.7.tar.xz",
+      "sha256": "9b22b06533c8ba2f9cd64ff36886b3d87adc0bf9db57c256bd8ded68d3ee3696",
+      "name": "kactivitymanagerd",
+      "size": 98876,
+      "sig_sha256": "42f9a7c24105cce36333b40b9567c66ec897a4cee02bfd215e11ad79cac27c10",
+      "sig_size": 488,
+      "signer": "B3CB366552540BE06EE9AD9711968C44928CAEFC",
+      "primary": "0AAC775BB6437A8D9AF7A3ACFE0784117FBCE11D"
+    },
+    {
+      "filename": "kglobalacceld-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/kglobalacceld-6.6.7.tar.xz",
+      "sha256": "f785888bb56d764e938ff44c766d31c016d50487dcc010f004b6284fe87ac18d",
+      "name": "kglobalacceld",
+      "size": 57756,
+      "sig_sha256": "ce49e4d991ecb937a85a1ac87f002adec6a64fefc25e8158fcf61a2d6b428195",
+      "sig_size": 488,
+      "signer": "B3CB366552540BE06EE9AD9711968C44928CAEFC",
+      "primary": "0AAC775BB6437A8D9AF7A3ACFE0784117FBCE11D"
+    },
+    {
+      "filename": "polkit-kde-agent-1-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/polkit-kde-agent-1-6.6.7.tar.xz",
+      "sha256": "741eb8cff6f09f2193d08869af9643c3c84e0ddb5436f3f929fc6adf44862586",
+      "name": "polkit-kde-agent-1",
+      "size": 57336,
+      "sig_sha256": "95bf94653c038e8479628ff7ce689b01686f06d0d232ff02bd8dca1325e34860",
+      "sig_size": 488,
+      "signer": "B3CB366552540BE06EE9AD9711968C44928CAEFC",
+      "primary": "0AAC775BB6437A8D9AF7A3ACFE0784117FBCE11D"
+    },
+    {
+      "filename": "breeze-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/breeze-6.6.7.tar.xz",
+      "sha256": "82785a7c71c50df4771a164bd0f300ec878394831cb3d3aa2154e4983fcb0191",
+      "name": "breeze",
+      "size": 42473048,
+      "sig_sha256": "0fd6414c7856445ffd28185b02f4043c5564c97af1470f0d4bae5dae52f71a30",
+      "sig_size": 488,
+      "signer": "B3CB366552540BE06EE9AD9711968C44928CAEFC",
+      "primary": "0AAC775BB6437A8D9AF7A3ACFE0784117FBCE11D"
+    },
+    {
+      "filename": "qqc2-breeze-style-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/qqc2-breeze-style-6.6.7.tar.xz",
+      "sha256": "c4f8caab8bc3133d6346166adf274020fb375cd1e876921adb62d8523e6c62fb",
+      "name": "qqc2-breeze-style",
+      "size": 66164,
+      "sig_sha256": "c457262470dba2e7b505a59d190afb46e8fe72fa236d90c0632d1ef8782bb5ff",
+      "sig_size": 488,
+      "signer": "B3CB366552540BE06EE9AD9711968C44928CAEFC",
+      "primary": "0AAC775BB6437A8D9AF7A3ACFE0784117FBCE11D"
+    }
+  ],
+  "build_order": [
+    "libplasma",
+    "kpipewire",
+    "kactivitymanagerd",
+    "kglobalacceld",
+    "polkit-kde-agent-1",
+    "breeze",
+    "qqc2-breeze-style"
+  ]
+}
