@@ -1,0 +1,44 @@
+{
+  "version": "6.6.7",
+  "primary": "0AAC775BB6437A8D9AF7A3ACFE0784117FBCE11D",
+  "verified": [
+    {
+      "filename": "milou-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/milou-6.6.7.tar.xz",
+      "sha256": "07ba7ea28abdf93886fd44a2f884090a3657ca158d1041bfee51d97c5583e431",
+      "name": "milou",
+      "size": 49952,
+      "sig_sha256": "f5f39b21f0fe83e733aed5cd97ea33f67b192a3f139525d88a4307084d6dd281",
+      "sig_size": 488,
+      "signer": "B3CB366552540BE06EE9AD9711968C44928CAEFC",
+      "primary": "0AAC775BB6437A8D9AF7A3ACFE0784117FBCE11D"
+    },
+    {
+      "filename": "ksystemstats-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/ksystemstats-6.6.7.tar.xz",
+      "sha256": "4b49351a276a2066025c6d66292c8a3c63be7f5947eed610930c9d8662a6bbe3",
+      "name": "ksystemstats",
+      "size": 160676,
+      "sig_sha256": "3be1778373ad01775eef48141e48478b94cb73bb8ffee1b74aab76bf6efb5b26",
+      "sig_size": 488,
+      "signer": "B3CB366552540BE06EE9AD9711968C44928CAEFC",
+      "primary": "0AAC775BB6437A8D9AF7A3ACFE0784117FBCE11D"
+    },
+    {
+      "filename": "plasma-workspace-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/plasma-workspace-6.6.7.tar.xz",
+      "sha256": "f1883cc9d7884ea35d765fcfbaee407c45d149609b330144fa9ddfe101e1b4ab",
+      "name": "plasma-workspace",
+      "size": 19353412,
+      "sig_sha256": "83bc360258e24e7b9ee77f45bbfa7d09e9ea87f855725b55d55acf4458803f5e",
+      "sig_size": 488,
+      "signer": "B3CB366552540BE06EE9AD9711968C44928CAEFC",
+      "primary": "0AAC775BB6437A8D9AF7A3ACFE0784117FBCE11D"
+    }
+  ],
+  "build_order": [
+    "milou",
+    "ksystemstats",
+    "plasma-workspace"
+  ]
+}
