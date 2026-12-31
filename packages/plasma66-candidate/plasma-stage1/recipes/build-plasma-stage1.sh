@@ -5,10 +5,28 @@ umask 022
 [[ $(uname -m) == aarch64 && $(dpkg --print-architecture) == arm64 ]]
 . /etc/os-release
 [[ "$ID:$VERSION_CODENAME" == ubuntu:noble ]]
-gcc -dumpfullversion | grep -E '^13\.'
+gcc-14 -dumpfullversion | grep -E '^14\.'
+g++-14 -dumpfullversion | grep -E '^14\.'
 getconf GNU_LIBC_VERSION | grep -Fx 'glibc 2.39'
 base=$(realpath "$1");source=$(realpath "$2");out=$(realpath -m "$3")
 [[ ! -e "$out" ]];mkdir "$out"
+# Native Noble GCC 14 provides C++23 range-to-container conversion used by
+# libkscreen. Noble ARM64 already ships the GCC 14 libstdc++ ABI.
+# https://gcc.gnu.org/gcc-14/changes.html
+# https://packages.ubuntu.com/en/noble/arm64/libstdc%2B%2B6
+dpkg-query -W gcc-14 g++-14 libstdc++6 libgcc-s1 | tee "$out/native-toolchain.log"
+apt-cache policy gcc-14 g++-14 libstdc++6 | tee -a "$out/native-toolchain.log"
+cat > "$out/ranges-probe.cpp" <<'CPP'
+#include <ranges>
+#include <vector>
+int main(){
+ auto x=std::views::iota(0,4) | std::ranges::to<std::vector>();
+ return x.size()!=4 || x[3]!=3;
+}
+CPP
+g++-14 -std=c++23 "$out/ranges-probe.cpp" -o "$out/ranges-probe"
+"$out/ranges-probe"
+readelf --version-info /usr/lib/aarch64-linux-gnu/libstdc++.so.6 > "$out/noble-libstdcxx-versions.log"
 prefix=/opt/switch-plasma6
 qt=$prefix/qt-6.10.3;wl=$prefix/wayland-1.26.0;kf=$prefix/kf6-6.24.1;plasma=$prefix/plasma-6.6.7
 test ! -e "$prefix"
@@ -17,7 +35,7 @@ cp -a "$base$qt" "$qt";cp -a "$base$wl" "$wl";cp -a "$base$kf" "$kf";mkdir "$pla
 unset QT_PLUGIN_PATH QML2_IMPORT_PATH QML_IMPORT_PATH QT_QPA_PLATFORM LD_LIBRARY_PATH CMAKE_PREFIX_PATH LD_PRELOAD
 export PATH="$plasma/bin:$kf/bin:$qt/bin:$qt/libexec:$wl/bin:$PATH"
 export PKG_CONFIG_PATH="$plasma/share/pkgconfig:$plasma/lib/pkgconfig:$kf/share/pkgconfig:$kf/lib/pkgconfig:$qt/lib/pkgconfig:$wl/lib/pkgconfig"
-export CMAKE_PREFIX_PATH="$plasma:$kf:$qt:$wl" CC=gcc CXX=g++ SOURCE_DATE_EPOCH=1798632000
+export CMAKE_PREFIX_PATH="$plasma:$kf:$qt:$wl" CC=gcc-14 CXX=g++-14 SOURCE_DATE_EPOCH=1798632000
 "$qt/bin/qtpaths" --qt-version | grep -Fx 6.10.3
 pkg-config --modversion wayland-client | grep -Fx 1.26.0
 for mod in Qt6Core Qt6Gui Qt6DBus Qt6Widgets Qt6WaylandClient Qt6Positioning;do
@@ -102,6 +120,8 @@ for p in base.rglob('*'):
  if p.is_symlink():assert q.is_symlink() and p.readlink()==q.readlink(),p
  elif p.is_file():assert digest(p)==digest(q),p
 counts={};pf=prefix/'plasma-6.6.7';pfx=str(prefix)
+abi_pattern=r'(?:GLIBCXX|CXXABI)_[A-Za-z0-9_.]+'
+stdabi=set(re.findall(abi_pattern,(out/'noble-libstdcxx-versions.log').read_text()))
 with (out/'payload.sha256').open('w') as f,(out/'new-elf-ldd.log').open('w') as l:
  for p in sorted(prefix.rglob('*')):
   if not p.is_file() or p.is_symlink():continue
@@ -113,6 +133,7 @@ with (out/'payload.sha256').open('w') as f,(out/'new-elf-ldd.log').open('w') as 
   assert all(tuple(map(int,x))<=(2,39) for x in re.findall(r'GLIBC_(\d+)\.(\d+)',v)),p
   k=p.relative_to(prefix).parts[0];counts[k]=counts.get(k,0)+1
   if pf not in p.parents:continue
+  needed=set(re.findall(abi_pattern,v));assert needed<=stdabi,(p,needed-stdabi)
   dynamic=subprocess.check_output(['readelf','-d',p],text=True)
   if '(NEEDED)' not in dynamic:continue
   r=subprocess.check_output(['ldd',p],text=True);l.write(str(p)+'\n'+r+'\n');assert 'not found' not in r,p
