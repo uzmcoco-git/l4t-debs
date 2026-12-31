@@ -1,0 +1,60 @@
+{
+  "version": "6.24.1",
+  "signer_primary": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+  "sources": [
+    {
+      "name": "kfilemetadata",
+      "file": "kfilemetadata-6.24.1.tar.xz",
+      "sha256": "c3a62fe5bc92f4fd73b9755a43cb7da6412e2340570818256032e2fc813b9cd1",
+      "sig_sha256": "87e31eee0f0a0584f03e6a99e5c5e87420a1a70c41f1c073a51484c12d0fd84c",
+      "primary": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "signing_key": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "size": 697120,
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kfilemetadata-6.24.1.tar.xz"
+    },
+    {
+      "name": "baloo",
+      "file": "baloo-6.24.1.tar.xz",
+      "sha256": "b4b606c3b9890568a9c44a5fc19ea4ed2c1715e8ff0d5780df6c4980f2e81ef3",
+      "sig_sha256": "0375203a227cca2c5a6f08ccd97cee4d2af2e53bd3b106762ac5d9581b80185e",
+      "primary": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "signing_key": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "size": 334572,
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/baloo-6.24.1.tar.xz"
+    },
+    {
+      "name": "purpose",
+      "file": "purpose-6.24.1.tar.xz",
+      "sha256": "c383fc44e3e8657752c0c87cd3f06db8b7055a6dd868073935ce13a0f4d6c6f9",
+      "sig_sha256": "ea89a29abbe8b9122071771a50b2c52b445c6adbee7abcd2bbe4c38ddb5c8f41",
+      "primary": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "signing_key": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "size": 192804,
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/purpose-6.24.1.tar.xz"
+    },
+    {
+      "name": "prison",
+      "file": "prison-6.24.1.tar.xz",
+      "sha256": "9545721f61c8e457af13c1f70af7ca8ca03205e9c944497c56a773c612513244",
+      "sig_sha256": "f43359bd1347bd7d1648f7da27efa3e4302d737290975b147bbac4512b2f363d",
+      "primary": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "signing_key": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "size": 58128,
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/prison-6.24.1.tar.xz"
+    },
+    {
+      "name": "kuserfeedback",
+      "file": "kuserfeedback-6.24.1.tar.xz",
+      "sha256": "7049b51841529450a1adad3e47c060e049e972280357d913e2ec8248cab1bbcc",
+      "sig_sha256": "13cbdb8357c7f03bc0b0417df69e641ebfc89775a98528476f9789cfa994048c",
+      "primary": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "signing_key": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "size": 273172,
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kuserfeedback-6.24.1.tar.xz"
+    }
+  ],
+  "independent_authentication": {
+    "tool": "GnuPG 2.4.7",
+    "status": "All five exact detached signatures independently verified in the remaining Frameworks source review"
+  }
+}
