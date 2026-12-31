@@ -1,0 +1,92 @@
+{
+  "version": "6.6.7",
+  "primary": "0AAC775BB6437A8D9AF7A3ACFE0784117FBCE11D",
+  "verified": [
+    {
+      "filename": "kdecoration-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/kdecoration-6.6.7.tar.xz",
+      "sha256": "ce1f0197b003a8ba43ae70e4d942c96de935cc0d5ab493e58f77552e13871cc0",
+      "name": "kdecoration",
+      "size": 61536,
+      "sig_sha256": "15e85e68d124c847408ff29d3a640604b007913aca96cfc735bd9c09b54e56e3",
+      "sig_size": 488,
+      "signer": "B3CB366552540BE06EE9AD9711968C44928CAEFC",
+      "primary": "0AAC775BB6437A8D9AF7A3ACFE0784117FBCE11D"
+    },
+    {
+      "filename": "knighttime-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/knighttime-6.6.7.tar.xz",
+      "sha256": "698d673a32e720562e6bbdf4b3b7de44beb1228ff6d91ad318db05fc45b229e5",
+      "name": "knighttime",
+      "size": 40304,
+      "sig_sha256": "e37ca8cc14eb44c4c9a111a90f1dd1deba8a6782cb5cb1d3f393694a64db877e",
+      "sig_size": 488,
+      "signer": "B3CB366552540BE06EE9AD9711968C44928CAEFC",
+      "primary": "0AAC775BB6437A8D9AF7A3ACFE0784117FBCE11D"
+    },
+    {
+      "filename": "kwayland-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/kwayland-6.6.7.tar.xz",
+      "sha256": "4fab48e4a2478fc6808635dce2fafd01e721b31ec8d58949fbf14d7d1e275fca",
+      "name": "kwayland",
+      "size": 132816,
+      "sig_sha256": "0349161ba6beed71bc63a2a7264e9da471265ef795625fdc7547dfd230429d94",
+      "sig_size": 488,
+      "signer": "B3CB366552540BE06EE9AD9711968C44928CAEFC",
+      "primary": "0AAC775BB6437A8D9AF7A3ACFE0784117FBCE11D"
+    },
+    {
+      "filename": "layer-shell-qt-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/layer-shell-qt-6.6.7.tar.xz",
+      "sha256": "4b2314fadc6d6d5611c8ace1e6927c65c8303fb6cafc4f228fe9f8ee5eade9cf",
+      "name": "layer-shell-qt",
+      "size": 36548,
+      "sig_sha256": "c6b80d9e4f93f018755afe8af569afb62cfd31fadf1552477425331301fd3fe4",
+      "sig_size": 488,
+      "signer": "B3CB366552540BE06EE9AD9711968C44928CAEFC",
+      "primary": "0AAC775BB6437A8D9AF7A3ACFE0784117FBCE11D"
+    },
+    {
+      "filename": "libkscreen-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/libkscreen-6.6.7.tar.xz",
+      "sha256": "c7319c0527a2a4886409fb2b1b7bced5e9ab57da57489875c610116a4956d689",
+      "name": "libkscreen",
+      "size": 119892,
+      "sig_sha256": "171c0d44d6ec1f58e39a7f2d3f3efeb7d6bda4ab86650d3ca6c085bd799ef329",
+      "sig_size": 488,
+      "signer": "B3CB366552540BE06EE9AD9711968C44928CAEFC",
+      "primary": "0AAC775BB6437A8D9AF7A3ACFE0784117FBCE11D"
+    },
+    {
+      "filename": "plasma-activities-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/plasma-activities-6.6.7.tar.xz",
+      "sha256": "3ae22da1aadfe0ad196d3a665b8d9500b9a8ae81ee5bb2b3ba314e11a7f17720",
+      "name": "plasma-activities",
+      "size": 62968,
+      "sig_sha256": "c4f750fac91c967b602b851d374b1d8ba8af2f730380c5ae0c28f7417d26f7d8",
+      "sig_size": 488,
+      "signer": "B3CB366552540BE06EE9AD9711968C44928CAEFC",
+      "primary": "0AAC775BB6437A8D9AF7A3ACFE0784117FBCE11D"
+    },
+    {
+      "filename": "plasma-activities-stats-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/plasma-activities-stats-6.6.7.tar.xz",
+      "sha256": "4151c75ef14802d6f67a5576c50bc53095f15260a67d9f0da8104084557c25e6",
+      "name": "plasma-activities-stats",
+      "size": 83468,
+      "sig_sha256": "13d382dd7ccbfe6967725f489a7588d118fb801a4e6c805aa4f82bb5fc14487e",
+      "sig_size": 488,
+      "signer": "B3CB366552540BE06EE9AD9711968C44928CAEFC",
+      "primary": "0AAC775BB6437A8D9AF7A3ACFE0784117FBCE11D"
+    }
+  ],
+  "build_order": [
+    "kdecoration",
+    "plasma-activities",
+    "kwayland",
+    "layer-shell-qt",
+    "libkscreen",
+    "knighttime",
+    "plasma-activities-stats"
+  ]
+}

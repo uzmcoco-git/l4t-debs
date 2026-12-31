@@ -1,0 +1,73 @@
+name: Native Noble ARM64 Plasma 6.6.7 stage 1
+on:
+  push:
+    branches: [candidate/plasma66-noble]
+    paths:
+      - 'packages/plasma66-candidate/plasma-stage1/**'
+      - '.github/workflows/plasma66-plasma-stage1.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  plasma-stage1:
+    if: github.repository == 'uzmcoco-git/l4t-debs' && github.ref == 'refs/heads/candidate/plasma66-noble'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Download and verify accepted Qt and complete KF SDK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18312603548/zip" > "$RUNNER_TEMP/kf-stage10.zip"
+          python3 packages/plasma66-candidate/plasma-stage1/recipes/verify-kf-stage10.py "$RUNNER_TEMP/kf-stage10.zip" "$RUNNER_TEMP/kf-stage10-verified"
+      - name: Install native Noble dependencies
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          mapfile -t deps < packages/plasma66-candidate/recipes/noble-qtbase-build-deps.txt
+          more=(libvulkan-dev libmd4c-html0-dev libwayland-dev libwayland-bin wayland-protocols libffi-dev libexpat1-dev libxml2-dev libtiff-dev libwebp-dev libmng-dev libasound2-dev libpulse-dev libpipewire-0.3-dev libavcodec-dev libavformat-dev libavutil-dev libswresample-dev libswscale-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev libgstreamer-plugins-bad1.0-dev libva-dev libbluetooth-dev libpcsclite-dev libspeechd-dev flite1-dev libhunspell-dev zlib1g-dev libbz2-dev liblzma-dev libssl-dev libzstd-dev libudev-dev shared-mime-info gettext libical-dev libavahi-client-dev libavahi-common-dev dbus-x11 iso-codes flex bison libaspell-dev aspell-en libvoikko-dev modemmanager-dev libmm-glib-dev libnm-dev libmount-dev libimobiledevice-dev libplist-dev media-player-info python3-lxml python3-jinja2 libxerces-c-dev libutempter-dev docbook-xml docbook-xsl libxslt1-dev libxml2-utils meson xvfb xauth libxcb-sync-dev libxcb-res0-dev libxcb-keysyms1-dev libxcb-icccm4-dev libx11-xcb-dev libcanberra-dev libpolkit-gobject-1-dev libpolkit-agent-1-dev libglib2.0-dev libgcrypt20-dev libgpgmepp-dev libsasl2-dev libsecret-1-dev libgpgme-dev libgpg-error-dev libassuan-dev libacl1-dev libeditorconfig-dev libpoppler-qt6-dev poppler-data libtag1-dev libexiv2-dev libepub-dev catdoc libattr1-dev libappimage-dev liblmdb-dev libqrencode-dev libdmtx-dev libzxing-dev liblcms2-dev libheif-dev libavif-dev libraw-dev libopenexr-dev libopenjp2-7-dev ghostscript packagekit libxmlb-dev libyaml-dev libstemmer-dev libcurl4-openssl-dev libsystemd-dev gperf itstool xsltproc doxygen python3-doxypypy doxyqml graphviz python3-pydot python3-build python3-installer python3-setuptools python3-wheel python3-requests python3-yaml libxcb-randr0-dev libxcb-dpms0-dev libxcb-xkb-dev libxcb-record0-dev libxcb-xtest0-dev libxcb-render-util0-dev libxcb-xfixes0-dev libxcb-composite0-dev libxcb-damage0-dev libboost-dev jq libavfilter-dev libgbm-dev libepoxy-dev libdrm-dev)
+          sudo apt-get -s install --no-install-recommends "${deps[@]}" "${more[@]}"
+          sudo apt-get install -y --no-install-recommends "${deps[@]}" "${more[@]}"
+          cmake --version
+          df -h
+      - name: Verify independently authenticated Plasma sources
+        run: python3 packages/plasma66-candidate/plasma-stage1/recipes/prepare-plasma-stage1.py "$RUNNER_TEMP/plasma-stage1-sources"
+      - name: Build and verify seven native Plasma components
+        run: bash packages/plasma66-candidate/plasma-stage1/recipes/build-plasma-stage1.sh "$RUNNER_TEMP/kf-stage10-verified" "$RUNNER_TEMP/plasma-stage1-sources" "$RUNNER_TEMP/plasma-stage1-out"
+      - name: Prepare review manifest
+        run: |
+          set -euo pipefail
+          src=packages/plasma66-candidate/plasma-stage1
+          out="$RUNNER_TEMP/plasma-stage1-out"
+          cp "$src"/reference/* "$src"/recipes/*.py "$src"/recipes/*.sh "$out/"
+          cd "$out"
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          find corresponding-source -type f -print0 | sort -z | xargs -0 sha256sum >> SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: success()
+        with:
+          name: plasma-stage1-6.6.7-noble-arm64-review
+          path: |
+            ${{ runner.temp }}/plasma-stage1-out/*.tar.gz
+            ${{ runner.temp }}/plasma-stage1-out/*.log
+            ${{ runner.temp }}/plasma-stage1-out/*.sha256
+            ${{ runner.temp }}/plasma-stage1-out/*.json
+            ${{ runner.temp }}/plasma-stage1-out/*.py
+            ${{ runner.temp }}/plasma-stage1-out/*.sh
+            ${{ runner.temp }}/plasma-stage1-out/*.asc
+            ${{ runner.temp }}/plasma-stage1-out/SHA256SUMS
+            ${{ runner.temp }}/plasma-stage1-out/corresponding-source/
+          retention-days: 14
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: failure()
+        with:
+          name: plasma-stage1-failure-logs
+          path: ${{ runner.temp }}/plasma-stage1-out/*.log
+          retention-days: 7
+          if-no-files-found: warn
