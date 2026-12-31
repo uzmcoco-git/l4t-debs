@@ -122,12 +122,31 @@ for backend in packagekit flatpak fwupd kns;do grep -i -F "$backend" "$out/disco
 # a Discover update/install operation.
 "$device/bin/plasma-discover" --backends packagekit-backend > "$out/discover-runtime.log" 2>&1 & app=$!
 trap 'kill "$app" 2>/dev/null || :;wait "$app" 2>/dev/null || :' EXIT
+# Qt may use org.kde.discover or discover rather than the executable name
+# in WM_CLASS. Verify a real, mapped application window owned by this PID.
+: > "$out/discover-window.log"
 for i in $(seq 1 120);do
  kill -0 "$app"
- if xdotool search --onlyvisible --class plasma-discover > "$out/discover-window.log" 2>/dev/null;then break;fi
+ while read -r wid;do
+  [[ -n "$wid" ]] || continue
+  props=$(xprop -id "$wid" WM_CLASS _NET_WM_NAME _NET_WM_PID 2>/dev/null || :)
+  geom=$(xwininfo -id "$wid" 2>/dev/null || :)
+  if grep -iq 'discover' <<<"$props" && grep -Eq "_NET_WM_PID.*= $app$" <<<"$props" &&
+     grep -q 'Map State: IsViewable' <<<"$geom" &&
+     awk '/Width:/{w=$2}/Height:/{h=$2}END{exit !(w>=320 && h>=240)}' <<<"$geom";then
+   printf '%s\n%s\n%s\n' "$wid" "$props" "$geom" > "$out/discover-window.log"
+   break
+  fi
+ done < <(xdotool search --onlyvisible --pid "$app" 2>/dev/null || :)
+ [[ ! -s "$out/discover-window.log" ]] || break
  sleep .3
 done
-test -s "$out/discover-window.log";kill -0 "$app"
+if [[ ! -s "$out/discover-window.log" ]];then
+ xwininfo -root -tree > "$out/discover-window-tree.log" || :
+ cat "$out/discover-runtime.log" >&2
+ exit 1
+fi
+cat "$out/discover-window.log";kill -0 "$app"
 echo 'Native Discover Ubuntu PackageKit backend and real visible window; compiled Flatpak, fwupd, KNS also listed' |tee "$out/runtime-smoke.log"
 SMOKE
 HOME="$out/smoke-home" XDG_CONFIG_HOME="$out/smoke-home/.config" XDG_CACHE_HOME="$out/smoke-home/.cache" XDG_RUNTIME_DIR="$out/smoke-runtime" XDG_CONFIG_DIRS="$device/etc/xdg:$previous/etc/xdg:$plasma/etc/xdg:$kf/etc/xdg:/etc/xdg" XDG_MENU_PREFIX=plasma- XDG_CURRENT_DESKTOP=KDE XDG_SESSION_TYPE=x11 xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +extension RANDR +extension COMPOSITE' env QT_QPA_PLATFORM=xcb LIBGL_ALWAYS_SOFTWARE=1 dbus-run-session -- bash "$out/discover-smoke.sh" "$device" "$out"
