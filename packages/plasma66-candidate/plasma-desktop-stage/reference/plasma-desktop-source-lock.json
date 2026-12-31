@@ -1,0 +1,32 @@
+{
+  "version": "6.6.7",
+  "primary": "0AAC775BB6437A8D9AF7A3ACFE0784117FBCE11D",
+  "verified": [
+    {
+      "filename": "plasma-desktop-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/plasma-desktop-6.6.7.tar.xz",
+      "sha256": "931d1d685fb4057f1abfed352369ccc637ddde70c5092d5ff0ce94a530b14d77",
+      "name": "plasma-desktop",
+      "size": 17081560,
+      "sig_sha256": "6141205a34bac50ff2b28b40630883a5a832d2b61de98c783b451b2404d0445b",
+      "sig_size": 488,
+      "signer": "B3CB366552540BE06EE9AD9711968C44928CAEFC",
+      "primary": "0AAC775BB6437A8D9AF7A3ACFE0784117FBCE11D"
+    },
+    {
+      "filename": "systemsettings-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/systemsettings-6.6.7.tar.xz",
+      "sha256": "706f30d6b4be8b7c7daf853fc43a64c3124583865bdeb484decdeeaa7457ed1f",
+      "name": "systemsettings",
+      "size": 221968,
+      "sig_sha256": "9c7bd519651d58b4f132bb7eb1f29dd39a8594e743d76235f7bcfdf0a2a6f713",
+      "sig_size": 488,
+      "signer": "B3CB366552540BE06EE9AD9711968C44928CAEFC",
+      "primary": "0AAC775BB6437A8D9AF7A3ACFE0784117FBCE11D"
+    }
+  ],
+  "build_order": [
+    "plasma-desktop",
+    "systemsettings"
+  ]
+}
