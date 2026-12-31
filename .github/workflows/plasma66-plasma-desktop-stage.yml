@@ -61,6 +61,7 @@ jobs:
             ${{ runner.temp }}/plasma-desktop-stage-out/*.py
             ${{ runner.temp }}/plasma-desktop-stage-out/*.sh
             ${{ runner.temp }}/plasma-desktop-stage-out/*.asc
+            ${{ runner.temp }}/plasma-desktop-stage-out/*.xml
             ${{ runner.temp }}/plasma-desktop-stage-out/ranges-probe
             ${{ runner.temp }}/plasma-desktop-stage-out/ranges-probe.cpp
             ${{ runner.temp }}/plasma-desktop-stage-out/SHA256SUMS

@@ -23,6 +23,18 @@
       "sig_size": 488,
       "signer": "B3CB366552540BE06EE9AD9711968C44928CAEFC",
       "primary": "0AAC775BB6437A8D9AF7A3ACFE0784117FBCE11D"
+    },
+    {
+      "filename": "kwin-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/kwin-6.6.7.tar.xz",
+      "sha256": "7a395f043d299cd0c6fe985f9dbdcd02eadb2f3d4281aed3acf1c1c5297c355f",
+      "name": "kwin",
+      "size": 8889584,
+      "sig_sha256": "23c53e3a16d6eb2e001e3adfdd951e5ddbaa54303b883b5f4a5a4e20a653dafc",
+      "sig_size": 488,
+      "signer": "B3CB366552540BE06EE9AD9711968C44928CAEFC",
+      "primary": "0AAC775BB6437A8D9AF7A3ACFE0784117FBCE11D",
+      "usage": "Generate authentic InputDevice client XML only; no Wayland compositor staged."
     }
   ],
   "build_order": [

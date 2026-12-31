@@ -43,16 +43,31 @@ for mod in Qt6Core Qt6Gui Qt6DBus Qt6Widgets Qt6WaylandClient Qt6Positioning;do
  pkg-config --variable=pcfiledir "$mod" | grep -Fx "$qt/lib/pkgconfig"
 done
 export QT_PLUGIN_PATH="$plasma/lib/qt6/plugins:$extras/lib/qt6/plugins:$helpers/lib/qt6/plugins:$kf/lib/qt6/plugins:$qt/plugins" QML2_IMPORT_PATH="$plasma/lib/qt6/qml:$extras/lib/qt6/qml:$helpers/lib/qt6/qml:$kf/lib/qt6/qml:$qt/qml" QML_IMPORT_PATH="$plasma/lib/qt6/qml:$extras/lib/qt6/qml:$helpers/lib/qt6/qml:$kf/lib/qt6/qml:$qt/qml" XDG_DATA_DIRS="$plasma/share:$extras/share:$helpers/share:$kf/share:/usr/share"
+# KWin X11's real config advertises an InputDevice XML that it does not
+# install because its Wayland libinput backend is absent. Generate the exact
+# matching upstream interface from the signed KWin 6.6.7 header using the
+# same Qt qdbuscpp2xml -A invocation as upstream; client only, no service.
+test ! -e "$plasma/share/dbus-1/interfaces/kwin_x11_org.kde.kwin.InputDevice.xml"
+"$qt/bin/qdbuscpp2xml" -A "$source/kwin-6.6.7/src/backends/libinput/device.h" -o "$out/org.kde.kwin.InputDevice.xml"
+python3 - "$out/org.kde.kwin.InputDevice.xml" <<'PYXML'
+import xml.etree.ElementTree as ET,sys
+x=ET.parse(sys.argv[1]).getroot()
+iface=x.find(".//interface[@name='org.kde.KWin.InputDevice']")
+assert iface is not None
+assert {'keyboard','pointer','touchpad','touch','name','calibrationMatrix'} <= {p.attrib['name'] for p in iface.findall('property')}
+PYXML
+mkdir "$source/plasma-desktop-6.6.7/switch-reference"
+cp "$out/org.kde.kwin.InputDevice.xml" "$source/plasma-desktop-6.6.7/switch-reference/"
 # Use the authentic KWin X11 interface export, retain other upstream build options.
 python3 - "$source" "$out" <<'PATCH'
 import pathlib,sys,difflib,json
 source,out=map(pathlib.Path,sys.argv[1:])
 p=source/'plasma-desktop-6.6.7/CMakeLists.txt';old=p.read_text()
 anchor='find_package(KWinDBusInterface CONFIG REQUIRED)';assert old.count(anchor)==1
-new=old.replace(anchor,'option(SWITCH_X11_INTERFACES "Use the native KWin X11 D-Bus interface export" OFF)\nif(SWITCH_X11_INTERFACES)\n    find_package(KWinX11DBusInterface CONFIG REQUIRED)\nelse()\n    '+anchor+'\nendif()')
+new=old.replace(anchor,'option(SWITCH_X11_INTERFACES "Use the native KWin X11 D-Bus interface export" OFF)\nif(SWITCH_X11_INTERFACES)\n    find_package(KWinX11DBusInterface CONFIG REQUIRED)\n    if(NOT EXISTS "${KWIN_INPUTDEVICE_INTERFACE}")\n        set(KWIN_INPUTDEVICE_INTERFACE "${CMAKE_CURRENT_SOURCE_DIR}/switch-reference/org.kde.kwin.InputDevice.xml")\n    endif()\nelse()\n    '+anchor+'\nendif()')
 p.write_text(new)
 (out/'desktop-patches.log').write_text(''.join(difflib.unified_diff(old.splitlines(True),new.splitlines(True),fromfile=str(p.relative_to(source)),tofile=str(p.relative_to(source)))))
-(out/'desktop-packaging-receipt.json').write_text(json.dumps({'source_patch':'Use actual KWin X11 export including KWIN_INPUTDEVICE_INTERFACE; all X11 and Wayland-specific input KCM source options remain enabled, only X11 login entry exists until separate Wayland compositor build','kauth':'Use upstream INSTALL_BROKEN_KAUTH_POLICY_FILES staging destination; no policy activation and no change to actions','base_link':'One known absolute internal lookandfeeltool link normalized by input verifier to relative equivalent; original destination unchanged','scope':'Core shell test in isolated Xvfb/D-Bus; not physical Switch or full login manager test; optional AccountsQt6/KAccounts6 and PackageKitQt6 to be reviewed before release'},indent=2)+'\n')
+(out/'desktop-packaging-receipt.json').write_text(json.dumps({'source_patch':'Use actual KWin X11 export; missing InputDevice client XML generated with upstream Qt qdbuscpp2xml -A from signed same-version KWin libinput device.h without fabricating a server. Wayland-specific input KCM source options retained but not claimed functional on X11. Only X11 login entry.','kauth':'Use upstream INSTALL_BROKEN_KAUTH_POLICY_FILES staging destination; no policy activation and no change to actions','base_link':'One known absolute internal lookandfeeltool link normalized by input verifier to relative equivalent; original destination unchanged','scope':'Core shell test in isolated Xvfb/D-Bus; not physical Switch or full login manager test; optional AccountsQt6/KAccounts6 and PackageKitQt6 to be reviewed before release'},indent=2)+'\n')
 PATCH
 for m in plasma-desktop systemsettings;do
  b="$out/build-$m";d="$out/stage-$m";mkdir "$d"
