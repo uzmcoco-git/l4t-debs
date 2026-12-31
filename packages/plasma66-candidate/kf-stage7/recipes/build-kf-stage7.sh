@@ -60,9 +60,24 @@ cmake -S "$source/qca-2.3.12" -B "$out/build-qca" -G Ninja -DCMAKE_BUILD_TYPE=Re
 cmake --build "$out/build-qca" --parallel 2 2>&1 | tee "$out/qca-build.log"
 DESTDIR="$d" cmake --install "$out/build-qca" 2>&1 | tee "$out/qca-install.log"
 verify_stage "$d";merge_stage "$d$kf";rm -rf "$d" "$out/build-qca"
-pkg-config --modversion qca2-qt6 | grep -Fx 2.3.12
-pkg-config --variable=pcfiledir qca2-qt6 | grep -Fx "$kf/lib/pkgconfig"
-test -f "$kf/lib/cmake/Qca-qt6/Qca-qt6Config.cmake"
+# Upstream QCA 2.3.12 deliberately omits qca2.pc for Qt6. Verify the
+# exported CMake target, exact package version, and private shared-library path.
+mkdir "$out/qca-cmake-check"
+cat > "$out/qca-cmake-check/CMakeLists.txt" <<'CMAKE_QCA'
+cmake_minimum_required(VERSION 3.27)
+project(QcaPrivateCheck LANGUAGES CXX)
+find_package(Qt6 6.10.3 EXACT CONFIG REQUIRED COMPONENTS Core)
+find_package(Qca-qt6 2.3.12 EXACT CONFIG REQUIRED PATHS "${PRIVATE_KF}/lib/cmake/Qca-qt6" NO_DEFAULT_PATH)
+if(NOT Qca_LIBRARY STREQUAL "qca-qt6" OR NOT TARGET qca-qt6)
+  message(FATAL_ERROR "Missing native QCA Qt6 target")
+endif()
+get_target_property(qca_path qca-qt6 IMPORTED_LOCATION_RELEASE)
+if(NOT qca_path STREQUAL "${PRIVATE_KF}/lib/libqca-qt6.so.2.3.12")
+  message(FATAL_ERROR "Unexpected QCA shared-library path: ${qca_path}")
+endif()
+message(STATUS "Verified QCA 2.3.12 private CMake target: ${qca_path}")
+CMAKE_QCA
+cmake -S "$out/qca-cmake-check" -B "$out/qca-cmake-check-build" -G Ninja -DCMAKE_PREFIX_PATH="$kf;$qt;$wl" -DPRIVATE_KF="$kf" 2>&1 | tee "$out/qca-cmake-check.log"
 test -f "$kf/lib/qt6/plugins/crypto/libqca-ossl.so"
 ldd "$kf/lib/libqca-qt6.so" | tee "$out/qca-core-ldd.log"
 ldd "$kf/lib/qt6/plugins/crypto/libqca-ossl.so" | tee "$out/qca-ossl-ldd.log"
@@ -165,7 +180,7 @@ export QT_PLUGIN_PATH="$kf/lib/qt6/plugins:$qt/plugins" QML2_IMPORT_PATH="$kf/li
 ldd "$out/smoke-build/smoke" | tee "$out/runtime-ldd.log"
 ! grep -q 'not found' "$out/runtime-ldd.log"
 grep -E "libqca-qt6.so.* => $kf/lib/" "$out/runtime-ldd.log"
-# QCA is a signed native Noble dependency; every Qt 6 runtime library must resolve to our private SDK.
+# QCA and every Qt 6 runtime library must resolve to our private SDK.
 awk -v prefix="$qt/lib/" '/libQt6.* =>/ {if (index($3,prefix)!=1) {print "Unexpected Qt library: "$0;bad=1}} END{exit bad}' "$out/runtime-ldd.log"
 mkdir -m700 "$out/smoke-home" "$out/smoke-runtime"
 HOME="$out/smoke-home" XDG_RUNTIME_DIR="$out/smoke-runtime" dbus-run-session -- xvfb-run -a env QT_QPA_PLATFORM=xcb QT_QUICK_BACKEND=software "$out/smoke-build/smoke" | tee "$out/runtime-smoke.log"
