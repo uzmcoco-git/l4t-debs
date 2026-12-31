@@ -1,0 +1,32 @@
+{
+  "version": "6.6.7",
+  "primary": "0AAC775BB6437A8D9AF7A3ACFE0784117FBCE11D",
+  "verified": [
+    {
+      "filename": "aurorae-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/aurorae-6.6.7.tar.xz",
+      "sha256": "2c3eee8259355c364a47d584c81ccdc7b10530b0505545a7ce7dc0fd221e9af7",
+      "size": 66656,
+      "sig_sha256": "cd1f73e81cb44ad67270886efcf13ffbf1077ba254796515c696992839d4762e",
+      "sig_size": 488,
+      "name": "aurorae",
+      "signer": "B3CB366552540BE06EE9AD9711968C44928CAEFC",
+      "primary": "0AAC775BB6437A8D9AF7A3ACFE0784117FBCE11D"
+    },
+    {
+      "filename": "kwin-x11-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/kwin-x11-6.6.7.tar.xz",
+      "sha256": "87fd73cd5c89bf3426b3dd59e5cfebf8ba268cb1ba565d23de9469753c106473",
+      "size": 6887408,
+      "sig_sha256": "636faaf9df434e9fe5cd81cb5bdd17cac0565b97f9b78fc168dc8f6be1114c27",
+      "sig_size": 488,
+      "name": "kwin-x11",
+      "signer": "B3CB366552540BE06EE9AD9711968C44928CAEFC",
+      "primary": "0AAC775BB6437A8D9AF7A3ACFE0784117FBCE11D"
+    }
+  ],
+  "build_order": [
+    "aurorae",
+    "kwin-x11"
+  ]
+}
