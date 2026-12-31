@@ -1,0 +1,3 @@
+# Native Noble ARM64 KDE Frameworks stage 7
+
+Build Qt6 PolkitQt 0.201.1 from the independently authenticated KDE release, then KAuth (real Polkit backend), KConfigWidgets, KIconThemes, KJobWidgets, KDED, KXmlGui, QQC2DesktopStyle, KWallet, KNewStuff and KSvg. Native Noble private SDK only. Retain X11/Wayland and real authorization backend, never execute privileged actions during smoke. Wallet name only in isolated HOME; no wallet contents. Verify exact source and detached-signature bytes, Polkit release signature with pinned fingerprint, and all previous private SDK file hashes. No system policy installation, all staged paths restricted to private SDK. Optional PySide bindings deferred. Native XCB/QML smoke, no device changes, no main or publication.

@@ -1,0 +1,28 @@
+{
+  "name": "polkit-qt-1",
+  "version": "0.201.1",
+  "primary": "D81C0CB38EB725EF6691C385BB463350D6EF31EF",
+  "signing": "D81C0CB38EB725EF6691C385BB463350D6EF31EF",
+  "archive": {
+    "filename": "polkit-qt-1-0.201.1.tar.xz",
+    "size": 58492,
+    "sha256": "95d8e2cae530c546d9437459deb8a1bea38d572f0f9772cc2860dc143637f256",
+    "url": "https://download.kde.org/stable/polkit-qt-1/polkit-qt-1-0.201.1.tar.xz"
+  },
+  "signature": {
+    "filename": "polkit-qt-1-0.201.1.tar.xz.sig",
+    "size": 870,
+    "sha256": "d003ec409b96edf681940ee2f1aa7dd1457dd5de1df8e2b080ba46d214f347c2",
+    "url": "https://download.kde.org/stable/polkit-qt-1/polkit-qt-1-0.201.1.tar.xz.sig"
+  },
+  "public_key": {
+    "filename": "D81C0CB38EB725EF6691C385BB463350D6EF31EF.asc",
+    "size": 4089,
+    "sha256": "854b9a67153e60c1bf0e7c36c9cd15426d65d9a6b1adf8226653102250cc922d",
+    "url": "https://keys.openpgp.org/vks/v1/by-fingerprint/D81C0CB38EB725EF6691C385BB463350D6EF31EF"
+  },
+  "published_sha256": "95d8e2cae530c546d9437459deb8a1bea38d572f0f9772cc2860dc143637f256",
+  "metadata": "https://download.kde.org/stable/polkit-qt-1/polkit-qt-1-0.201.1.tar.xz.mirrorlist",
+  "signer_reference": "https://mail.kde.org/pipermail/release-team/2026-March/013844.html",
+  "independent_verification": "GnuPG 2.4.7 VALIDSIG exact pinned fingerprint; RSA SHA256; official mirrorlist digest matches"
+}

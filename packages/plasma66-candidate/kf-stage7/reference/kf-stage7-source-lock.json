@@ -1,0 +1,110 @@
+{
+  "version": "6.24.1",
+  "signer_primary": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+  "sources": [
+    {
+      "name": "kauth",
+      "file": "kauth-6.24.1.tar.xz",
+      "sha256": "f4b50974d2ec0eedd1e589d41ffec6e53c864ecf3644ebdb0990837cf4a0990b",
+      "sig_sha256": "811e72e35a783190a6a41446d581dad5ea4eeca75fa96de71b2cd7eed60418c7",
+      "primary": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "signing_key": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "size": 2281424,
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kauth-6.24.1.tar.xz"
+    },
+    {
+      "name": "kconfigwidgets",
+      "file": "kconfigwidgets-6.24.1.tar.xz",
+      "sha256": "80466eaf5a53bdb380f77bc666310ed1f212c2855b2cf6ad13df9e2b42c735e5",
+      "sig_sha256": "2e02700196812fff8afc49dcdde9c48bf2b042ddcefa5cb9fbc1652758afce8e",
+      "primary": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "signing_key": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "size": 2499760,
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kconfigwidgets-6.24.1.tar.xz"
+    },
+    {
+      "name": "kiconthemes",
+      "file": "kiconthemes-6.24.1.tar.xz",
+      "sha256": "7e5a0f994a9c57c73fe6335c71611ca70c038c631ad14d36f9d6bd34b2aba7c7",
+      "sig_sha256": "7a33a51a27262a7e3b2246d8132b61936a4aacd743b8e82d0473be9e80e4f715",
+      "primary": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "signing_key": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "size": 1255988,
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kiconthemes-6.24.1.tar.xz"
+    },
+    {
+      "name": "kjobwidgets",
+      "file": "kjobwidgets-6.24.1.tar.xz",
+      "sha256": "8fbd42ff12b2fbb9e2dd6aeb3bdc0c4b7a9a4e42d03ca0564cd30e6990eb89a0",
+      "sig_sha256": "61d9bfd99ebbc13c6d3ce4054d7955c9f48f2f586da75757f692fe8b76162755",
+      "primary": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "signing_key": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "size": 2207436,
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kjobwidgets-6.24.1.tar.xz"
+    },
+    {
+      "name": "kded",
+      "file": "kded-6.24.1.tar.xz",
+      "sha256": "942a99443c5d2fe7482c907d6eb503471e3943a56867f7ceefe100d58e665c02",
+      "sig_sha256": "2fd81d5010c1307d85284c97a9d3432d9cb44ee93d388c98ffc928d92f01f400",
+      "primary": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "signing_key": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "size": 36196,
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kded-6.24.1.tar.xz"
+    },
+    {
+      "name": "kxmlgui",
+      "file": "kxmlgui-6.24.1.tar.xz",
+      "sha256": "f73b1c10ddfb749cb0d3fc6cfcf3c2f5c53c41996f2896c711901576eb772c5e",
+      "sig_sha256": "6cbd147474573558d1ff7a10f6afeca8dd78c98e1044e136af4ed0b0a2f11df3",
+      "primary": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "signing_key": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "size": 2867576,
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kxmlgui-6.24.1.tar.xz"
+    },
+    {
+      "name": "qqc2-desktop-style",
+      "file": "qqc2-desktop-style-6.24.1.tar.xz",
+      "sha256": "f12add95eeffe7d7df81ccfbb539ee40f3e05e6550d63522e41d70876c2434d6",
+      "sig_sha256": "758c8f1ff6ff4d6b11f72aa7df93b1c4e0338250769423d3c89972408a1dacf6",
+      "primary": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "signing_key": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "size": 93024,
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/qqc2-desktop-style-6.24.1.tar.xz"
+    },
+    {
+      "name": "kwallet",
+      "file": "kwallet-6.24.1.tar.xz",
+      "sha256": "551671b27350d3a659c40882dc1fe7d7549c4fa76dad39dc000db9ffb44b19c5",
+      "sig_sha256": "ba451bfa5b2f59f2e16db7772f8490b6be209825167959adc54eab466f849aed",
+      "primary": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "signing_key": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "size": 375652,
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kwallet-6.24.1.tar.xz"
+    },
+    {
+      "name": "knewstuff",
+      "file": "knewstuff-6.24.1.tar.xz",
+      "sha256": "8eb0dacff208a38a921cabc7516182f591d44a18733bc63552ae7091cb2af89a",
+      "sig_sha256": "0b209fd5ad44b615a8b291842c242c3e2b3c254045f5f8f7bad419e3d720dda9",
+      "primary": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "signing_key": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "size": 3057444,
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/knewstuff-6.24.1.tar.xz"
+    },
+    {
+      "name": "ksvg",
+      "file": "ksvg-6.24.1.tar.xz",
+      "sha256": "056748d151240ed9656ce4b3bcc5ea7f39c3dd3e775739ae1ff1b4dca1686cc7",
+      "sig_sha256": "0abff90cf782c87a9d58d8ef118b30f84e44fba840e9242b4d5933541b4e9485",
+      "primary": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "signing_key": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "size": 86136,
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/ksvg-6.24.1.tar.xz"
+    }
+  ],
+  "independent_authentication": {
+    "tool": "GnuPG 2.4.7",
+    "status": "All ten exact detached signatures independently verified"
+  }
+}
