@@ -1,0 +1,70 @@
+{
+  "version": "6.24.1",
+  "signer_primary": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+  "sources": [
+    {
+      "name": "kio",
+      "file": "kio-6.24.1.tar.xz",
+      "sha256": "972ed2204361fd824b604b7f9308259f883f0e29ad9c9b18a4951ab886b5498c",
+      "sig_sha256": "f406941e5c2ce4bb63371229f839c7ba1e459706b6acdd59e649480928f85d1f",
+      "primary": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "signing_key": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "size": 3493380,
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kio-6.24.1.tar.xz"
+    },
+    {
+      "name": "kdav",
+      "file": "kdav-6.24.1.tar.xz",
+      "sha256": "e5dda6621b8e1c6e8ae603b5a3132b0c2865af0dc25b7022029296a5cd25179f",
+      "sig_sha256": "cda2295720d21062c7be7f42096219f94cc596f17e7917a038ab1e9b654b1c12",
+      "primary": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "signing_key": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "size": 70528,
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kdav-6.24.1.tar.xz"
+    },
+    {
+      "name": "knotifyconfig",
+      "file": "knotifyconfig-6.24.1.tar.xz",
+      "sha256": "51b2014b2f00645fbd36dde82abd10621784c7c83676835fa199de7207d527fb",
+      "sig_sha256": "559ed2b356fafe3db1959c33ff2897a57eab12bdd05364af1127cbb67b47f151",
+      "primary": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "signing_key": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "size": 2326160,
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/knotifyconfig-6.24.1.tar.xz"
+    },
+    {
+      "name": "kparts",
+      "file": "kparts-6.24.1.tar.xz",
+      "sha256": "e92766d8de689f32c930e7647d8a0dfa2b445204d3d4b60cc7f4a35763bdc47f",
+      "sig_sha256": "b60d0b97f4c1ddbf0242de3853ee004b99a0c5b41df4012f6839470de5c19c2c",
+      "primary": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "signing_key": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "size": 2364512,
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kparts-6.24.1.tar.xz"
+    },
+    {
+      "name": "kcmutils",
+      "file": "kcmutils-6.24.1.tar.xz",
+      "sha256": "7d3255f324b1fb89b90fbc3847c5705334b0103301432c07090fb26043257a5b",
+      "sig_sha256": "71c8d7852cfc7197a01a2c8a3621f4de09a51657c0dbb37f6eb8884b61bd38b3",
+      "primary": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "signing_key": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "size": 2409760,
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kcmutils-6.24.1.tar.xz"
+    },
+    {
+      "name": "ktexteditor",
+      "file": "ktexteditor-6.24.1.tar.xz",
+      "sha256": "7a8aeaae8a78f8a5421e148f3608e3bc23d75e5d686a5367d7bdae54e5ace014",
+      "sig_sha256": "d674bc2cdda725573ae92833f2c9b2751a3fded7d5244c25361d24266049cd82",
+      "primary": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "signing_key": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "size": 2947832,
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/ktexteditor-6.24.1.tar.xz"
+    }
+  ],
+  "independent_authentication": {
+    "tool": "GnuPG 2.4.7",
+    "status": "All six exact detached signatures independently verified in the remaining Frameworks source review"
+  }
+}
