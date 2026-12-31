@@ -1,0 +1,40 @@
+{
+  "version": "6.24.1",
+  "signer_primary": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+  "sources": [
+    {
+      "name": "kguiaddons",
+      "file": "kguiaddons-6.24.1.tar.xz",
+      "sha256": "e1c18652d20b08a2144342a8926152dcc338bc4054a0b0c789788c7158e0ed4a",
+      "sig_sha256": "80221d699c5531e2de50dc51f93111adef9497b02ccea1b1099264156f80ebef",
+      "primary": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "signing_key": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "size": 96160,
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kguiaddons-6.24.1.tar.xz"
+    },
+    {
+      "name": "kidletime",
+      "file": "kidletime-6.24.1.tar.xz",
+      "sha256": "9a5da859a42b98a961e22639bb36bbfcda90d8587da00fdf1c18c59e09d8287a",
+      "sig_sha256": "1ce458c41142242beca1f105dda1b4ee85523611f4b9974e3f9b666926f971bb",
+      "primary": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "signing_key": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "size": 30800,
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kidletime-6.24.1.tar.xz"
+    },
+    {
+      "name": "kwindowsystem",
+      "file": "kwindowsystem-6.24.1.tar.xz",
+      "sha256": "0c3d1399a0709a1d0ba0ae55f5413045d09b1b3b6fadfef8806a13ea501e700a",
+      "sig_sha256": "42c0b5064f8ea21cfa4775a1e5392214d62f47b7fbb90c748dab7ed3684afeee",
+      "primary": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "signing_key": "1FA881591C26B276D7A5518EEAAF29B42A678C20",
+      "size": 2329512,
+      "url": "https://download.kde.org/stable/frameworks/6.24.1/kwindowsystem-6.24.1.tar.xz"
+    }
+  ],
+  "independent_authentication": {
+    "tool": "GnuPG 2.4.7",
+    "status": "All three exact detached signatures independently verified"
+  }
+}

@@ -1,0 +1,3 @@
+# Native Noble ARM64 KDE Frameworks stage 5
+
+Build WaylandProtocols 1.46 and PlasmaWaylandProtocols 1.20.0 from exact independently authenticated sources, then KGuiAddons, KIdleTime and KWindowSystem 6.24.1. Native Ubuntu Noble ARM64 only, private SDK prefixes, no device or main changes. X11/Wayland support retained; Python bindings deferred until a coherent PySide6 SDK. CI verifies the exact archive and detached signature bytes against independently authenticated locks; the legacy KDE OpenPGP key is verified independently and the optional compatible-host verification remains available. Protocol sources and public keys are separately pinned. XCB consumer smoke uses Xvfb. Prior stage 4 payload is verified and preserved.

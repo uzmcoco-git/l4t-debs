@@ -1,0 +1,56 @@
+{
+  "verified": [
+    {
+      "name": "wayland-protocols",
+      "version": "1.46",
+      "primary": "34FF9526CFEF0E97A340E2E40FDE7BE0E88F5E48",
+      "signing": "34FF9526CFEF0E97A340E2E40FDE7BE0E88F5E48",
+      "metadata": "https://mail-archive.com/wayland-devel%40lists.freedesktop.org/msg44000.html",
+      "archive": {
+        "filename": "wayland-protocols-1.46.tar.xz",
+        "size": 135476,
+        "sha256": "fd0de056a895fa48bd1aa5f0b8dfeed454101b88bc7e1c61a953422eb71db167",
+        "url": "https://gitlab.freedesktop.org/wayland/wayland-protocols/-/releases/1.46/downloads/wayland-protocols-1.46.tar.xz"
+      },
+      "signature": {
+        "filename": "wayland-protocols-1.46.tar.xz.sig",
+        "size": 566,
+        "sha256": "e08c42d126861ab6b74f0c2f25c73b96319ad2558ceb06811c7f9423b26812e6",
+        "url": "https://gitlab.freedesktop.org/wayland/wayland-protocols/-/releases/1.46/downloads/wayland-protocols-1.46.tar.xz.sig"
+      },
+      "public_key": {
+        "filename": "34FF9526CFEF0E97A340E2E40FDE7BE0E88F5E48.asc",
+        "size": 14558,
+        "sha256": "c7465f14738cb998c98d8995d1c7e55a5b8768b9f951234fad34994318cf2755"
+      },
+      "status": "VALIDSIG exact; SHA256 matches upstream publication"
+    },
+    {
+      "name": "plasma-wayland-protocols",
+      "version": "1.20.0",
+      "primary": "0AAC775BB6437A8D9AF7A3ACFE0784117FBCE11D",
+      "signing": "B3CB366552540BE06EE9AD9711968C44928CAEFC",
+      "metadata": "https://download.kde.org/stable/plasma-wayland-protocols/plasma-wayland-protocols-1.20.0.tar.xz.mirrorlist",
+      "archive": {
+        "filename": "plasma-wayland-protocols-1.20.0.tar.xz",
+        "size": 48848,
+        "sha256": "9818bb1462211ce5982e670abf0d964eb11fe1d0c02a1c26084db30695a79d6a",
+        "url": "https://download.kde.org/stable/plasma-wayland-protocols/plasma-wayland-protocols-1.20.0.tar.xz"
+      },
+      "signature": {
+        "filename": "plasma-wayland-protocols-1.20.0.tar.xz.sig",
+        "size": 488,
+        "sha256": "71e415bc2ebe57845e55558c287b2f32e1fb2f5def2dc0ed1100198da3a0beaa",
+        "url": "https://download.kde.org/stable/plasma-wayland-protocols/plasma-wayland-protocols-1.20.0.tar.xz.sig"
+      },
+      "public_key": {
+        "filename": "B3CB366552540BE06EE9AD9711968C44928CAEFC.asc",
+        "size": 35411,
+        "sha256": "140079f94524326c27ef743f2e189873f0a1ece11a4600c61fb46a2164630291"
+      },
+      "status": "VALIDSIG exact; SHA256 matches upstream publication"
+    }
+  ],
+  "tool": "GnuPG 2.4.7",
+  "purpose": "private native SDK dependencies, no foreign binaries"
+}
