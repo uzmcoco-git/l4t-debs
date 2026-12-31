@@ -1,0 +1,50 @@
+{
+  "version": "6.6.7",
+  "primary": "0AAC775BB6437A8D9AF7A3ACFE0784117FBCE11D",
+  "verified": [
+    {
+      "filename": "bluedevil-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/bluedevil-6.6.7.tar.xz",
+      "sha256": "b08da08e9c104519ac93d263aec5d366fe3c2501a8fb49fd8c72a38f07c64b0c",
+      "name": "bluedevil",
+      "size": 407540,
+      "sig_sha256": "73ae2fd82d338585b9a604d2eb1fd3f1e1596aa3bd0169f9e1d04464bca4b1ea",
+      "sig_size": 488,
+      "signer": "B3CB366552540BE06EE9AD9711968C44928CAEFC",
+      "primary": "0AAC775BB6437A8D9AF7A3ACFE0784117FBCE11D"
+    },
+    {
+      "filename": "breeze-gtk-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/breeze-gtk-6.6.7.tar.xz",
+      "sha256": "f1979d330b968a71a03f36707ca7b34b38f8e0c117c9d25bd1d058547e123619",
+      "name": "breeze-gtk",
+      "size": 40780,
+      "sig_sha256": "60c8c10297cd8346997610aa38f2bed99d87544d13c7eaab387e75db4d37156f",
+      "sig_size": 488,
+      "signer": "B3CB366552540BE06EE9AD9711968C44928CAEFC",
+      "primary": "0AAC775BB6437A8D9AF7A3ACFE0784117FBCE11D"
+    },
+    {
+      "filename": "kde-gtk-config-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/kde-gtk-config-6.6.7.tar.xz",
+      "sha256": "162c09a31a5c4857a7ec2888376442bb433c22fe2b7eaf331eda8ed2e28718fa",
+      "name": "kde-gtk-config",
+      "size": 79196,
+      "sig_sha256": "69f18ff4c0bbacfbce379550432fa581cd31254da7af5a5b85da84f113fea1c2",
+      "sig_size": 488,
+      "signer": "B3CB366552540BE06EE9AD9711968C44928CAEFC",
+      "primary": "0AAC775BB6437A8D9AF7A3ACFE0784117FBCE11D"
+    },
+    {
+      "filename": "xdg-desktop-portal-kde-6.6.7.tar.xz",
+      "url": "https://download.kde.org/stable/plasma/6.6.7/xdg-desktop-portal-kde-6.6.7.tar.xz",
+      "sha256": "54bb71c14a2c55f2d2e7e5b6804e00a26e18a224c249a81093937239164fd7d1",
+      "name": "xdg-desktop-portal-kde",
+      "size": 229236,
+      "sig_sha256": "41cece73dc518c81c92099ef9c5056d641ed922b055ec5bb4e041ce6ec0aaab9",
+      "sig_size": 488,
+      "signer": "B3CB366552540BE06EE9AD9711968C44928CAEFC",
+      "primary": "0AAC775BB6437A8D9AF7A3ACFE0784117FBCE11D"
+    }
+  ]
+}
