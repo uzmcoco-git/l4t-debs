@@ -48,7 +48,8 @@ for p in stage.rglob('*'):
  if p.is_file() or p.is_symlink():assert valid in p.parents,p
 PY
 }
-for m in kfilemetadata baloo purpose prison kuserfeedback;do
+# Purpose requires the installed org.kde.prison QML module at configure time.
+for m in kfilemetadata baloo prison purpose kuserfeedback;do
   b="$out/build-$m";d="$out/stage-$m";mkdir "$d";extra=()
   case "$m" in
     kfilemetadata) extra=(-DENABLE_MOBIPOCKET_TEXT_EXTRACTION=OFF);;
