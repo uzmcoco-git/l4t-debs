@@ -62,14 +62,14 @@ anchor='if (Libcap_FOUND)';assert old.count(anchor)==1
 new=old.replace(anchor,'# Preserve the helper binary; do not grant Intel-only CAP_PERFMON to a staged artifact.\n    option(SWITCH_PRIVATE_STAGING "Defer Intel-only file capability" OFF)\n    if (Libcap_FOUND AND NOT SWITCH_PRIVATE_STAGING)')
 p.write_text(new);changes.extend(difflib.unified_diff(old.splitlines(True),new.splitlines(True),fromfile=str(p.relative_to(source)),tofile=str(p.relative_to(source))))
 (out/'workspace-patches.log').write_text(''.join(changes))
-(out/'workspace-packaging-receipt.json').write_text(json.dumps({'kwin_interface':'Use real upstream KWinX11DBusInterfaceConfig export and virtual keyboard XML from compiled X11 KWin, not a dummy Wayland binary; normal upstream path retained with option OFF','sessions':'X11 login entry; keep Wayland startup executable but do not expose incomplete Wayland session','intel_helper':'CAP_PERFMON=+ep not applied during CI; Intel-only helper unnecessary on Tegra and unsupported by stock 4.9 kernel; no capability granted on Switch','localegen_helper':'Build original privileged root helper and policy in private prefix only, do not activate or install real system policy in CI','future_runtime':'KIOExtras/KIOFuse, KExiv2 Qt6 if not found must be supplied/checked for full Gear and wallpaper support; full shell and hardware validation after Plasma Desktop.'},indent=2)+'\n')
+(out/'workspace-packaging-receipt.json').write_text(json.dumps({'kwin_interface':'Use real upstream KWinX11DBusInterfaceConfig export and virtual keyboard XML from compiled X11 KWin, not a dummy Wayland binary; normal upstream path retained with option OFF','sessions':'X11 login entry; keep Wayland startup executable but do not expose incomplete Wayland session','intel_helper':'CAP_PERFMON=+ep not applied during CI; Intel-only helper unnecessary on Tegra and unsupported by stock 4.9 kernel; no capability granted on Switch','localegen_helper':'Build original privileged root helper and policy in private prefix only, do not activate or install real system policy in CI','fontinst_policy':'Use KF6AuthMacros documented INSTALL_BROKEN_KAUTH_POLICY_FILES override to stage the original generated fontinst policy under the Plasma owner prefix, not the immutable KF6 prefix; do not activate policy or alter actions','future_runtime':'KIOExtras/KIOFuse, KExiv2 Qt6 if not found must be supplied/checked for full Gear and wallpaper support; full shell and hardware validation after Plasma Desktop.'},indent=2)+'\n')
 PATCH
 for m in milou ksystemstats plasma-workspace;do
  b="$out/build-$m";d="$out/stage-$m";mkdir "$d"
  extra=()
  case "$m" in
   ksystemstats) extra=(-DSWITCH_PRIVATE_STAGING=ON);;
-  plasma-workspace) extra=(-DWITH_X11_SESSION=ON -DWITH_X11=ON -DINSTALL_SDDM_WAYLAND_SESSION=OFF -DSWITCH_X11_INTERFACES=ON -DBUILD_CAMERAINDICATOR=ON -DUBUNTU_PACKAGEKIT=ON -DUSE_CMAKE_PREFIX=ON);;
+  plasma-workspace) extra=(-DWITH_X11_SESSION=ON -DWITH_X11=ON -DINSTALL_SDDM_WAYLAND_SESSION=OFF -DSWITCH_X11_INTERFACES=ON -DBUILD_CAMERAINDICATOR=ON -DUBUNTU_PACKAGEKIT=ON -DUSE_CMAKE_PREFIX=ON -DINSTALL_BROKEN_KAUTH_POLICY_FILES=ON);;
  esac
  cmake -S "$source/$m-6.6.7" -B "$b" -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$plasma" \
   -DCMAKE_PREFIX_PATH="$plasma;$extras;$helpers;$kf;$qt;$wl" -DCMAKE_INSTALL_RPATH="$plasma/lib;$extras/lib;$helpers/lib;$kf/lib;$qt/lib;$wl/lib" \
@@ -112,6 +112,9 @@ test -x "$plasma/bin/ksystemstats"
 test -x "$plasma/lib/libexec/ksystemstats_intel_helper"
 test -z "$(getcap "$plasma/lib/libexec/ksystemstats_intel_helper")"
 test -f "$plasma/lib/qt6/qml/org/kde/milou/qmldir"
+test -f "$plasma/share/polkit-1/actions/org.kde.fontinst.policy"
+test -x "$plasma/lib/libexec/kf6/kauth/fontinst_helper"
+test -f "$plasma/share/dbus-1/system-services/org.kde.fontinst.service"
 grep -Fx "Exec=$plasma/bin/startplasma-x11" "$plasma/share/xsessions/plasmax11.desktop"
 test ! -e "$plasma/share/wayland-sessions/plasma.desktop"
 for name in LibKWorkspace LibKLookAndFeel LibNotificationManager LibTaskManager KRunnerAppDBusInterface KSMServerDBusInterface;do

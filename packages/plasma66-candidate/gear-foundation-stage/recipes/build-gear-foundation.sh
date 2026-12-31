@@ -113,7 +113,7 @@ done
 timeout 20 "$gear/bin/konsole" --nofork -e /bin/sh -c 'printf "native-konsole-ok\n" > "$1"' sh "$out/konsole-command.txt"
 grep -Fx 'native-konsole-ok' "$out/konsole-command.txt"
 printf 'Native Kate editor and Ark extraction fixture\n' > "$out/gear-smoke.txt"
-"$gear/bin/kate" --new "$out/gear-smoke.txt" > "$out/kate-runtime.log" 2>&1 &
+"$gear/bin/kate" --new --block "$out/gear-smoke.txt" > "$out/kate-runtime.log" 2>&1 &
 editor=$!;trap 'kill "$editor" 2>/dev/null || :' EXIT
 for i in $(seq 1 50);do
  kill -0 "$editor"
