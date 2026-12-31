@@ -1,0 +1,69 @@
+{
+  "sources": [
+    {
+      "archive": {
+        "file": "libdisplay-info-0.3.0.tar.xz",
+        "sha256": "6ae77cd937f9cf7d1321d35c116062c4911e8447010a6a713ac4286f7a9d5987",
+        "size": 113028,
+        "url": "https://gitlab.freedesktop.org/emersion/libdisplay-info/-/releases/0.3.0/downloads/libdisplay-info-0.3.0.tar.xz"
+      },
+      "signature": {
+        "file": "libdisplay-info-0.3.0.tar.xz.sig",
+        "sha256": "a158d8d7d69e0d2e54f8351477f830f78cad8a83096adc75cf1d7aee3edaa734",
+        "size": 566,
+        "url": "https://gitlab.freedesktop.org/emersion/libdisplay-info/-/releases/0.3.0/downloads/libdisplay-info-0.3.0.tar.xz.sig"
+      },
+      "key": {
+        "file": "simon.asc",
+        "sha256": "c7465f14738cb998c98d8995d1c7e55a5b8768b9f951234fad34994318cf2755",
+        "size": 14558
+      },
+      "fingerprint": "34FF9526CFEF0E97A340E2E40FDE7BE0E88F5E48",
+      "identity_reference": "https://mail-archive.com/wayland-devel%40lists.freedesktop.org/msg43678.html"
+    },
+    {
+      "archive": {
+        "file": "pulseaudio-qt-1.8.1.tar.xz",
+        "sha256": "79619c55b94808aa7d307fb234ad39a1096d088f21f806be0e788be79a76b3c9",
+        "size": 41168,
+        "url": "https://download.kde.org/stable/pulseaudio-qt/pulseaudio-qt-1.8.1.tar.xz"
+      },
+      "signature": {
+        "file": "pulseaudio-qt-1.8.1.tar.xz.sig",
+        "sha256": "17464836d761b566f8baf0dffb5aa982fa06b167858c193d078caac85a358ec7",
+        "size": 228,
+        "url": "https://download.kde.org/stable/pulseaudio-qt/pulseaudio-qt-1.8.1.tar.xz.sig"
+      },
+      "key": {
+        "file": "nicolas.asc",
+        "sha256": "5898f2362d4196dab2db30dfc2e14d370e1f949148c96a983fad8394dd0bad75",
+        "size": 2719
+      },
+      "fingerprint": "90A968ACA84537CC27B99EAF2C8DF587A6D4AAC1",
+      "identity_reference": "https://kde.org/info/kde-frameworks-6.23.0/"
+    },
+    {
+      "archive": {
+        "file": "kirigami-addons-1.13.1.tar.xz",
+        "sha256": "76026f0abe8c948208ce75a02a9ecac60c618ac5288ca546e09da64bc4af7050",
+        "size": 3023492,
+        "url": "https://download.kde.org/stable/kirigami-addons/kirigami-addons-1.13.1.tar.xz"
+      },
+      "signature": {
+        "file": "kirigami-addons-1.13.1.tar.xz.sig",
+        "sha256": "2e08c1fce82be479b18f06ac34a428efdfe643a3dfc69e78f0cc03f682363384",
+        "size": 488,
+        "url": "https://download.kde.org/stable/kirigami-addons/kirigami-addons-1.13.1.tar.xz.sig"
+      },
+      "key": {
+        "file": "carl.asc",
+        "sha256": "57029ec11b0dd39b97c151c80df90957ca04cf8f0e715c8e5969e00782d644a4",
+        "size": 1749
+      },
+      "fingerprint": "39FFA93CAE9C6AFC212AD00202325448204E452A",
+      "identity_reference": "https://carlschwan.eu/gpg-02325448204e452a/"
+    }
+  ],
+  "verified": "GnuPG 2.4.7 exact VALIDSIG for all three, native private SDK builds later",
+  "compatibility": "libdisplay-info 0.3.0 >=0.2 KWin-X11, native meson>=0.57 hardware data; PulseAudioQt 1.8.1 requires ECM 6.0 Qt6.7, 1.9.0 needs ECM 6.27 so exclude; Kirigami Addons 1.13.1 needs KF6.16 Qt6.9 (Android-only KF6.27 not applicable); 1.14+ needs KF>=6.25 so exclude. Do not lower upstream version requirements."
+}
