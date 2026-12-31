@@ -107,7 +107,7 @@ test -x "$plasma/lib/libexec/ksysguard/ksgrd_network_helper"
 # The uninstalled package must not include effective file capabilities.
 test -z "$(getcap "$plasma/lib/libexec/ksysguard/ksgrd_network_helper")"
 test -x "$plasma/lib/libexec/kscreenlocker_greet"
-grep -q 'PAM service used by KScreenLocker will be kde' "$out/kscreenlocker-configure.log"
+grep -F 'The PAM service used by KScreenLocker will be "kde"' "$out/kscreenlocker-configure.log"
 find "$plasma" -type f \( -iname '*ksysguard*.so*' -o -iname '*plasma5support*.so*' -o -iname '*kscreenlocker*.so*' -o -name ksysguardprocesslist_helper -o -name ksgrd_network_helper -o -name kscreenlocker_greet \) | tee "$out/stage3-components.log"
 mkdir "$out/smoke"
 cat > "$out/smoke/CMakeLists.txt" <<'CMAKE'

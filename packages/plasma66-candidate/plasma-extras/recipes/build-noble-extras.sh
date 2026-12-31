@@ -42,6 +42,18 @@ for mod in Qt6Core Qt6Gui Qt6DBus Qt6Widgets Qt6WaylandClient Qt6Positioning;do
  pkg-config --modversion "$mod" | grep -Fx 6.10.3
  pkg-config --variable=pcfiledir "$mod" | grep -Fx "$qt/lib/pkgconfig"
 done
+# Qt 6.10 requires explicit discovery of private module CMake targets.
+# Preserve QCoro QML support and the upstream private-header link.
+python3 - "$source" "$out" <<'PATCH'
+import pathlib,sys,difflib
+source,out=map(pathlib.Path,sys.argv[1:])
+p=source/'qcoro/qcoro/qml/CMakeLists.txt'
+old=p.read_text()
+assert old.count('Qt::QmlPrivate')==1
+new='find_package(Qt6 6.10.3 EXACT CONFIG REQUIRED COMPONENTS QmlPrivate)\n'+old.replace('Qt::QmlPrivate','Qt6::QmlPrivate')
+p.write_text(new)
+(out/'extras-patches.log').write_text(''.join(difflib.unified_diff(old.splitlines(True),new.splitlines(True),fromfile=str(p.relative_to(source)),tofile=str(p.relative_to(source)))))
+PATCH
 extras=$prefix/plasma-extras-6.6.7;mkdir "$extras"
 export PATH="$extras/bin:$PATH" PKG_CONFIG_PATH="$extras/lib/pkgconfig:$extras/share/pkgconfig:$PKG_CONFIG_PATH" CMAKE_PREFIX_PATH="$extras:$CMAKE_PREFIX_PATH"
 for m in qcoro libqaccessibilityclient;do
