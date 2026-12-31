@@ -2,6 +2,7 @@ import hashlib,pathlib,re,stat,subprocess,sys,tarfile,zipfile,collections
 raw,out=map(pathlib.Path,sys.argv[1:3]);assert out.is_dir()
 part=sys.argv[3]
 specs={
+ 'spectacle':('5f3b453de228d3e4b6b7b6fc6339c942b2b81db1762e0c6f7d3ab4b1e37947cf','plasma-spectacle-6.6.7','plasma-spectacle-payload.tar.gz',47,339,7,10),
  'media':('c8cac7e223bb2c8e4e034d3a0350222848a5a5993bb4a8c7f06173ec6f664b6b','gear-media-25.12.4','gear-media-payload.tar.gz',48,3253,4,65),
  'accessories':('137149ee299d336f59d4a4895fe2ef77b2a3d37313f50e9c6ffc401dea74d277','plasma-accessories-6.6.7','plasma-accessories-payload.tar.gz',52,863,0,16),
  'device':('796f8d1c6b30b8c79fb7e8d63334bfc034e490ada21e905c530f8ef0423f528d','plasma-device-6.6.7','plasma-device-integration-payload.tar.gz',58,1986,3,54),

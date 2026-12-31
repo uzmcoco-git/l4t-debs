@@ -143,5 +143,10 @@
     "stage": "plasma-accessories",
     "id": 18338804530,
     "sha256": "137149ee299d336f59d4a4895fe2ef77b2a3d37313f50e9c6ffc401dea74d277"
+  },
+  {
+    "stage": "plasma-spectacle",
+    "id": 18345645376,
+    "sha256": "5f3b453de228d3e4b6b7b6fc6339c942b2b81db1762e0c6f7d3ab4b1e37947cf"
   }
 ]
