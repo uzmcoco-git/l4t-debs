@@ -1,0 +1,46 @@
+{
+  "version": "25.12.4",
+  "primary": "BB3BBC09300B996BB6410F0DA46B764DA84B2EE8",
+  "signer": "CC3A9DCD1869200ADDB6224C1289A87E760890E1",
+  "public_key_sha256": "c6534bf093ee522954c9d826d4e2f85717a409715098fd1204ca000603b47f98",
+  "verified": [
+    {
+      "name": "libkdcraw",
+      "filename": "libkdcraw-25.12.4.tar.xz",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/libkdcraw-25.12.4.tar.xz",
+      "sha256": "1fac5b7dae0a26fa2cc85ca864d11f89eaef30410611c7f141b550a7096d8b81",
+      "size": 37564,
+      "sig_sha256": "58fecbfa83e8d68d0b03e9a074d884d43f4aa95aa355f95bd4e869dffa7aab1b",
+      "sig_size": 833,
+      "signer": "CC3A9DCD1869200ADDB6224C1289A87E760890E1",
+      "primary": "BB3BBC09300B996BB6410F0DA46B764DA84B2EE8"
+    },
+    {
+      "name": "kdegraphics-mobipocket",
+      "filename": "kdegraphics-mobipocket-25.12.4.tar.xz",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kdegraphics-mobipocket-25.12.4.tar.xz",
+      "sha256": "aaa30a4c0f5e0f57b9ed8f9f1680ba3eb041a902b069ce0d4ef3f3454f27278f",
+      "size": 20408,
+      "sig_sha256": "9389dfa7f2636c3107f72f2e5098f51ca3dfa6c0e14262eb480517f4c3493fb6",
+      "sig_size": 833,
+      "signer": "CC3A9DCD1869200ADDB6224C1289A87E760890E1",
+      "primary": "BB3BBC09300B996BB6410F0DA46B764DA84B2EE8"
+    },
+    {
+      "name": "dolphin",
+      "filename": "dolphin-25.12.4.tar.xz",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/dolphin-25.12.4.tar.xz",
+      "sha256": "86a07172b3d0646ba396412a8fb1cddd8c2b8ba2651d913ccbdb22ec34d75c55",
+      "size": 5877988,
+      "sig_sha256": "181f3fafb26a3525fceff80f9153e1c6a723529d1a161ceccf79640de3c680af",
+      "sig_size": 833,
+      "signer": "CC3A9DCD1869200ADDB6224C1289A87E760890E1",
+      "primary": "BB3BBC09300B996BB6410F0DA46B764DA84B2EE8"
+    }
+  ],
+  "build_order": [
+    "libkdcraw",
+    "kdegraphics-mobipocket",
+    "dolphin"
+  ]
+}
