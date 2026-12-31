@@ -54,7 +54,9 @@ for m in opencv kquickimageeditor spectacle;do
  if [[ "$m" == opencv ]];then
   # Only actual required core/imgproc libraries; no bundled proprietary IPP,
   # optional network downloads, GUI/media/DNN/Python modules or foreign binary.
-  cmake -S "$source/opencv" -B "$b" -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$device" -DCMAKE_INSTALL_LIBDIR=lib -DOPENCV_LIB_INSTALL_PATH=lib -DOPENCV_CONFIG_INSTALL_PATH=lib/cmake/opencv4 -DBUILD_SHARED_LIBS=ON -DBUILD_LIST=core,imgproc -DBUILD_TESTS=OFF -DBUILD_PERF_TESTS=OFF -DBUILD_EXAMPLES=OFF -DBUILD_opencv_apps=OFF -DBUILD_JAVA=OFF -DBUILD_opencv_python2=OFF -DBUILD_opencv_python3=OFF -DWITH_IPP=OFF -DWITH_ITT=OFF -DWITH_TBB=ON -DWITH_EIGEN=ON -DWITH_OPENCL=ON -DOPENCV_ENABLE_NONFREE=OFF -DOPENCV_DOWNLOAD_PATH="$out/opencv-download-cache" -DCMAKE_INSTALL_RPATH="$device/lib" 2>&1 | tee "$out/$m-configure.log"
+  # Debian DFSG removes bundled protobuf (DNN only) and Carotene HAL.
+  # Keep native AArch64 NEON, TBB, Eigen, BLAS, and OpenCL core/imgproc.
+  cmake -S "$source/opencv" -B "$b" -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$device" -DCMAKE_INSTALL_LIBDIR=lib -DOPENCV_LIB_INSTALL_PATH=lib -DOPENCV_CONFIG_INSTALL_PATH=lib/cmake/opencv4 -DBUILD_SHARED_LIBS=ON -DBUILD_LIST=core,imgproc -DBUILD_TESTS=OFF -DBUILD_PERF_TESTS=OFF -DBUILD_EXAMPLES=OFF -DBUILD_opencv_apps=OFF -DBUILD_JAVA=OFF -DBUILD_opencv_python2=OFF -DBUILD_opencv_python3=OFF -DWITH_IPP=OFF -DWITH_ITT=OFF -DWITH_PROTOBUF=OFF -DBUILD_PROTOBUF=OFF -DWITH_CAROTENE=OFF -DWITH_TBB=ON -DWITH_EIGEN=ON -DWITH_OPENCL=ON -DOPENCV_ENABLE_NONFREE=OFF -DOPENCV_DOWNLOAD_PATH="$out/opencv-download-cache" -DCMAKE_INSTALL_RPATH="$device/lib" 2>&1 | tee "$out/$m-configure.log"
   grep -E 'To be built:.*core.*imgproc' "$out/$m-configure.log"
   test -z "$(find "$out/opencv-download-cache" -type f ! -name .gitignore -print -quit)"
  else
