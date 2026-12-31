@@ -1,0 +1,46 @@
+{
+  "version": "25.12.4",
+  "primary": "BB3BBC09300B996BB6410F0DA46B764DA84B2EE8",
+  "signer": "CC3A9DCD1869200ADDB6224C1289A87E760890E1",
+  "public_key_sha256": "c6534bf093ee522954c9d826d4e2f85717a409715098fd1204ca000603b47f98",
+  "verified": [
+    {
+      "name": "kio-extras",
+      "filename": "kio-extras-25.12.4.tar.xz",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kio-extras-25.12.4.tar.xz",
+      "sha256": "9e55dc3f58ec5ccc3e45f0b496baa8256501aa4449d4cf8ccec069fabf1ff17c",
+      "size": 5593928,
+      "sig_sha256": "86bfc433ade28a074711733eb7fe9fb0ab7e3c943b1eb3f649225a10093ae5d0",
+      "sig_size": 833,
+      "signer": "CC3A9DCD1869200ADDB6224C1289A87E760890E1",
+      "primary": "BB3BBC09300B996BB6410F0DA46B764DA84B2EE8"
+    },
+    {
+      "name": "gwenview",
+      "filename": "gwenview-25.12.4.tar.xz",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/gwenview-25.12.4.tar.xz",
+      "sha256": "bbe24c0eae0e99cbd0fde9ed87d916d4b10c9f2b741db3263f2125aabaec888e",
+      "size": 6536400,
+      "sig_sha256": "eb8b3850bfb60ada02c38bdb3800abd72bee5e9f2547ddac358e4510ba759bac",
+      "sig_size": 833,
+      "signer": "CC3A9DCD1869200ADDB6224C1289A87E760890E1",
+      "primary": "BB3BBC09300B996BB6410F0DA46B764DA84B2EE8"
+    },
+    {
+      "name": "okular",
+      "filename": "okular-25.12.4.tar.xz",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/okular-25.12.4.tar.xz",
+      "sha256": "6988b04cd924712642ae55605d76d6da2b1c9b84a32f12f3d654c79976d04808",
+      "size": 8226456,
+      "sig_sha256": "1698f2471b84c107e8533f3d6baa16202052ebe3f742e302ab183e4844e1f9b1",
+      "sig_size": 833,
+      "signer": "CC3A9DCD1869200ADDB6224C1289A87E760890E1",
+      "primary": "BB3BBC09300B996BB6410F0DA46B764DA84B2EE8"
+    }
+  ],
+  "build_order": [
+    "kio-extras",
+    "gwenview",
+    "okular"
+  ]
+}
