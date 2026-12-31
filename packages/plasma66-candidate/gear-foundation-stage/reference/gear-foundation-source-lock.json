@@ -1,0 +1,82 @@
+{
+  "version": "25.12.4",
+  "primary": "BB3BBC09300B996BB6410F0DA46B764DA84B2EE8",
+  "signer": "CC3A9DCD1869200ADDB6224C1289A87E760890E1",
+  "public_key_sha256": "c6534bf093ee522954c9d826d4e2f85717a409715098fd1204ca000603b47f98",
+  "verified": [
+    {
+      "name": "libkexiv2",
+      "filename": "libkexiv2-25.12.4.tar.xz",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/libkexiv2-25.12.4.tar.xz",
+      "sha256": "94458421c1965ff4df39ee06d3305b6abedd1636ec5e951fbe87517118bd22d6",
+      "size": 59784,
+      "sig_sha256": "eff9cec4459792b4ca8bb91114306a6a2ba6726f4fc588b4894af63db4abfc36",
+      "sig_size": 833,
+      "signer": "CC3A9DCD1869200ADDB6224C1289A87E760890E1",
+      "primary": "BB3BBC09300B996BB6410F0DA46B764DA84B2EE8"
+    },
+    {
+      "name": "baloo-widgets",
+      "filename": "baloo-widgets-25.12.4.tar.xz",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/baloo-widgets-25.12.4.tar.xz",
+      "sha256": "bd45a4b9e3a07e7829b314bbae929afecaf59e50800748325461de9a5b831eb6",
+      "size": 278012,
+      "sig_sha256": "91a64422935b1a20d2160cf2288b67fbc193f2daa3bfd6bbeba7f1c26963add6",
+      "sig_size": 833,
+      "signer": "CC3A9DCD1869200ADDB6224C1289A87E760890E1",
+      "primary": "BB3BBC09300B996BB6410F0DA46B764DA84B2EE8"
+    },
+    {
+      "name": "kcalc",
+      "filename": "kcalc-25.12.4.tar.xz",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kcalc-25.12.4.tar.xz",
+      "sha256": "91a2da1d56084b3a6d93359474543cd82be28c1b884a029c74d43f5e59fa74e3",
+      "size": 483064,
+      "sig_sha256": "9f58e81f493da4d3be2f9d61422c76730922f78223374ea26ad411aeae88b5f0",
+      "sig_size": 833,
+      "signer": "CC3A9DCD1869200ADDB6224C1289A87E760890E1",
+      "primary": "BB3BBC09300B996BB6410F0DA46B764DA84B2EE8"
+    },
+    {
+      "name": "konsole",
+      "filename": "konsole-25.12.4.tar.xz",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/konsole-25.12.4.tar.xz",
+      "sha256": "56f99649a33ace281c7ad8267e41ba1a6f4bff73c2e5072154a096ee1ce2f99d",
+      "size": 1880952,
+      "sig_sha256": "7e279e34fac465a9ce7b7d63589ffafa6f99d81be4d5db63f37f1d1019986ed5",
+      "sig_size": 833,
+      "signer": "CC3A9DCD1869200ADDB6224C1289A87E760890E1",
+      "primary": "BB3BBC09300B996BB6410F0DA46B764DA84B2EE8"
+    },
+    {
+      "name": "kate",
+      "filename": "kate-25.12.4.tar.xz",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/kate-25.12.4.tar.xz",
+      "sha256": "d6fc78f68a27af83396cf08cbe3e52baf1fb341c7e1c4695ef25a47b432658e7",
+      "size": 8654256,
+      "sig_sha256": "2c19282fd8df2fba1fb5e64a24a8c6b4d352fb3ed35efcdcfeaadd6e115201ce",
+      "sig_size": 833,
+      "signer": "CC3A9DCD1869200ADDB6224C1289A87E760890E1",
+      "primary": "BB3BBC09300B996BB6410F0DA46B764DA84B2EE8"
+    },
+    {
+      "name": "ark",
+      "filename": "ark-25.12.4.tar.xz",
+      "url": "https://download.kde.org/stable/release-service/25.12.4/src/ark-25.12.4.tar.xz",
+      "sha256": "76b02bfa0bc201f2257b342eaf4fb86ffd7f7092e388ebb3578eca382cecaa0b",
+      "size": 3017136,
+      "sig_sha256": "cf406748c50921c92aeb24af8fd89234df244fd2b3c7e2b160d932de63202dd4",
+      "sig_size": 833,
+      "signer": "CC3A9DCD1869200ADDB6224C1289A87E760890E1",
+      "primary": "BB3BBC09300B996BB6410F0DA46B764DA84B2EE8"
+    }
+  ],
+  "build_order": [
+    "libkexiv2",
+    "baloo-widgets",
+    "kcalc",
+    "konsole",
+    "kate",
+    "ark"
+  ]
+}
