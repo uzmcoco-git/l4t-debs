@@ -1,0 +1,122 @@
+name: Native Noble ARM64 private plasma66 APT component test
+on:
+  push:
+    branches: [candidate/plasma66-noble]
+    paths:
+      - 'packages/plasma66-candidate/apt-component-stage/**'
+      - '.github/workflows/plasma66-apt-component-stage.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  test-component:
+    if: github.repository == 'uzmcoco-git/l4t-debs' && github.ref == 'refs/heads/candidate/plasma66-noble'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify exact independently accepted package archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ $(uname -m) == aarch64 && $(dpkg --print-architecture) == arm64 ]]
+          . /etc/os-release
+          [[ "$ID:$VERSION_CODENAME" == ubuntu:noble ]]
+          test ! -e /opt/switch-plasma6
+          mkdir "$RUNNER_TEMP/inputs"
+          for pair in "18333929278 core" "18341560344 addons" "18341816611 session";do
+            read -r id part <<< "$pair"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/inputs/$part.zip"
+          done
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends apt-utils gnupg xvfb xauth xdotool x11-utils mesa-utils
+      - name: Prepare unsigned candidate APT component
+        run: |
+          set -euo pipefail
+          test ! -e /tmp/switch-plasma66-component
+          python3 packages/plasma66-candidate/apt-component-stage/recipes/build-component.py "$RUNNER_TEMP/inputs" /tmp/switch-plasma66-component
+          chmod 0755 /tmp/switch-plasma66-component
+          mkdir "$RUNNER_TEMP/apt-review"
+          cp /tmp/switch-plasma66-component/candidate-package-receipt.json "$RUNNER_TEMP/apt-review/"
+      - name: Test archive signature and APT package selection using ephemeral test-only key
+        run: |
+          set -euo pipefail
+          repo=/tmp/switch-plasma66-component
+          mkdir -m700 "$RUNNER_TEMP/ci-signing"
+          export GNUPGHOME="$RUNNER_TEMP/ci-signing"
+          gpg --batch --passphrase '' --quick-generate-key 'Ephemeral Plasma CI <ci-test@invalid.local>' ed25519 sign 1d
+          fp=$(gpg --batch --with-colons --list-secret-keys |awk -F: '$1=="fpr"{print $10;exit}')
+          test -n "$fp"
+          gpg --batch --yes -u "$fp" --clearsign -o "$repo/dists/l4t/InRelease" "$repo/dists/l4t/Release"
+          gpg --batch --export "$fp" > /tmp/switch-plasma66-ci-public.gpg
+          chmod 0644 /tmp/switch-plasma66-ci-public.gpg
+          # Only the disposable runner receives this test-only apt entry.
+          printf 'deb [arch=arm64 signed-by=/tmp/switch-plasma66-ci-public.gpg] file:%s l4t plasma66\n' "$repo" |sudo tee /etc/apt/sources.list.d/switch-plasma66-ci.list
+          printf 'Ephemeral test signer %s; not production signing authority\n' "$fp" > "$RUNNER_TEMP/apt-review/ci-signature.log"
+          sudo apt-get update |tee "$RUNNER_TEMP/apt-review/apt-update.log"
+          apt-cache policy switch-plasma66-session |tee "$RUNNER_TEMP/apt-review/apt-policy.log"
+          grep -F '6.6.7-2+24.04' "$RUNNER_TEMP/apt-review/apt-policy.log"
+          grep -F 'file:/tmp/switch-plasma66-component l4t/plasma66' "$RUNNER_TEMP/apt-review/apt-policy.log"
+          sudo apt-get -s install --no-install-recommends switch-plasma66-session |tee "$RUNNER_TEMP/apt-review/apt-simulation.log"
+          python3 - "$repo" "$RUNNER_TEMP/apt-review/apt-simulation.log" <<'PY'
+          import json,pathlib,sys,re
+          repo=pathlib.Path(sys.argv[1]);receipt=json.loads((repo/'candidate-package-receipt.json').read_text())
+          actual=set(re.findall(r'(?m)^Inst (switch-plasma66-[^ :]+)',pathlib.Path(sys.argv[2]).read_text()))
+          expected={n for n in receipt if not n.endswith('-dev')}
+          assert actual==expected,(actual^expected)
+          assert len(actual)==36
+          PY
+          sudo apt-get install -y --no-install-recommends switch-plasma66-session |tee "$RUNNER_TEMP/apt-review/apt-install.log"
+          dpkg --audit
+          python3 - "$repo" <<'PY'
+          import json,pathlib,sys,subprocess
+          receipt=json.loads((pathlib.Path(sys.argv[1])/'candidate-package-receipt.json').read_text())
+          for n,v in receipt.items():
+           r=subprocess.run(['dpkg-query','-W','-f=${db:Status-Status} ${Version}',n],text=True,capture_output=True)
+           if n.endswith('-dev'):assert r.returncode!=0 or not r.stdout.startswith('installed ')
+           else:assert r.stdout=='installed '+v['version'],(n,r.stdout)
+          PY
+          # Do not export or retain any private test signing key or signature.
+          sudo rm /etc/apt/sources.list.d/switch-plasma66-ci.list
+          rm -f "$repo/dists/l4t/InRelease" /tmp/switch-plasma66-ci-public.gpg
+          gpgconf --kill gpg-agent || :
+          rm -rf "$GNUPGHOME"
+      - name: Verify installed exact payloads and actual private X11 session
+        run: |
+          set -euo pipefail
+          for part in core addons;do
+            mkdir "$RUNNER_TEMP/$part";unzip -q "$RUNNER_TEMP/inputs/$part.zip" -d "$RUNNER_TEMP/$part"
+            (cd "$RUNNER_TEMP/$part";sha256sum --quiet -c runtime-payload.sha256
+            python3 - <<'PY'
+          import pathlib,json
+          for p,v in json.load(open('runtime-links.json')).items():assert pathlib.Path(p).is_symlink() and str(pathlib.Path(p).readlink())==v
+          PY
+            )
+          done
+          bash packages/plasma66-candidate/session-deb-stage/recipes/test-session.sh "$RUNNER_TEMP/session-review"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: success()
+        with:
+          name: plasma66-unsigned-apt-component-native-review
+          path: |
+            /tmp/switch-plasma66-component/pool/plasma66/*.deb
+            /tmp/switch-plasma66-component/dists/l4t/Release
+            /tmp/switch-plasma66-component/dists/l4t/plasma66/binary-arm64/Packages*
+            /tmp/switch-plasma66-component/candidate-package-receipt.json
+            /tmp/switch-plasma66-component/README.candidate
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: plasma66-apt-component-test-logs
+          path: |
+            ${{ runner.temp }}/apt-review/*.log
+            ${{ runner.temp }}/apt-review/*.json
+            ${{ runner.temp }}/session-review/*.log
+          retention-days: 14
+          if-no-files-found: warn
