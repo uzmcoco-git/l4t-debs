@@ -27,12 +27,12 @@ jobs:
           [[ "$ID:$VERSION_CODENAME" == ubuntu:noble ]]
           test ! -e /opt/switch-plasma6
           mkdir "$RUNNER_TEMP/inputs"
-          for pair in "18333929278 core" "18341560344 addons" "18341816611 session";do
+          for pair in "18333929278 core" "18349698852 addons" "18352325225 session";do
             read -r id part <<< "$pair"
             gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/inputs/$part.zip"
           done
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends apt-utils gnupg xvfb xauth xdotool x11-utils mesa-utils
+          sudo apt-get install -y --no-install-recommends apt-utils gnupg xvfb xauth xdotool x11-utils mesa-utils python3-pil
       - name: Prepare unsigned candidate APT component
         run: |
           set -euo pipefail
@@ -58,7 +58,7 @@ jobs:
           printf 'Ephemeral test signer %s; not production signing authority\n' "$fp" > "$RUNNER_TEMP/apt-review/ci-signature.log"
           sudo apt-get update |tee "$RUNNER_TEMP/apt-review/apt-update.log"
           apt-cache policy switch-plasma66-session |tee "$RUNNER_TEMP/apt-review/apt-policy.log"
-          grep -F '6.6.7-2+24.04' "$RUNNER_TEMP/apt-review/apt-policy.log"
+          grep -F '6.6.7-4+24.04' "$RUNNER_TEMP/apt-review/apt-policy.log"
           grep -F 'file:/tmp/switch-plasma66-component l4t/plasma66' "$RUNNER_TEMP/apt-review/apt-policy.log"
           sudo apt-get -s install --no-install-recommends switch-plasma66-session |tee "$RUNNER_TEMP/apt-review/apt-simulation.log"
           python3 - "$repo" "$RUNNER_TEMP/apt-review/apt-simulation.log" <<'PY'
@@ -67,7 +67,7 @@ jobs:
           actual=set(re.findall(r'(?m)^Inst (switch-plasma66-[^ :]+)',pathlib.Path(sys.argv[2]).read_text()))
           expected={n for n in receipt if not n.endswith('-dev')}
           assert actual==expected,(actual^expected)
-          assert len(actual)==36
+          assert len(actual)==40
           PY
           sudo apt-get install -y --no-install-recommends switch-plasma66-session |tee "$RUNNER_TEMP/apt-review/apt-install.log"
           dpkg --audit
@@ -120,3 +120,4 @@ jobs:
             ${{ runner.temp }}/session-review/*.log
           retention-days: 14
           if-no-files-found: warn
+

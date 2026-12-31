@@ -12,8 +12,8 @@ def checked(path,h):
  return z
 specs=[
  ('core','975ff21b0d368b388a746e6b8a5e5d0c90e612c718f414a9d46ea5db8349fbe3',12),
- ('addons','b0cd45c374ff4a27a28078215d67c0cdaa261771ccc360e630842baba64d1f2d',42),
- ('session','0d42e64600b657fefbe3f2bb19a8fce9f5f9677978c74792985ef23575814348',1),
+ ('addons','09bbbf485910a1163bb4a667a016a3b8497b072a8ef68141d577561556148843',48),
+ ('session','dbbfc581f9b03842b81f848fb199c7e6209a2724eeb3c56af703424f833b3813',1),
 ]
 receipts={}
 for part,h,count in specs:
@@ -39,9 +39,9 @@ for part,h,count in specs:
   assert name.startswith('switch-plasma66-') and field('Architecture')=='arm64' and name not in receipts
   if receipt:
    v=receipt[name];assert v['version']==version and v['sha256']==sha(f) and v['size']==f.stat().st_size and v['deb']==f.name
-  else:assert name=='switch-plasma66-session' and version=='6.6.7-2+24.04'
+  else:assert name=='switch-plasma66-session' and version=='6.6.7-4+24.04'
   receipts[name]={'name':name,'version':version,'sha256':sha(f),'size':f.stat().st_size,'filename':f.relative_to(root).as_posix(),'depends':field('Depends'),'source_artifact_sha256':h}
-assert len(receipts)==55 and sum(not n.endswith('-dev') for n in receipts)==36
+assert len(receipts)==61 and sum(not n.endswith('-dev') for n in receipts)==40
 # No original L4T/noble package or other component can be included.
 for n in receipts:assert n.startswith('switch-plasma66-')
 # Standard APT metadata for the independent opt-in component.
@@ -69,4 +69,5 @@ for path in [index/'Packages',index/'Packages.gz',index/'Packages.xz']:
  assert re.search(r'(?m)^\s*'+sha(path)+r'\s+'+str(path.stat().st_size)+r'\s+'+re.escape(path.relative_to(rel.parent).as_posix())+'$',release)
 (root/'candidate-package-receipt.json').write_text(json.dumps(receipts,indent=2)+'\n')
 (root/'README.candidate').write_text('Internal unsigned opt-in APT component. Not a public release. The ephemeral signing key used only in the isolated CI test is not a repository key. Production Release must combine existing noble + plasma66 and use the existing authorized archive key after source/license audit and owner approval.\n')
-print('55 exact candidate packages, 36 runtime, 19 development; pool bytes',sum(v['size'] for v in receipts.values()),flush=True)
+print('61 exact candidate packages, 40 runtime, 21 development; pool bytes',sum(v['size'] for v in receipts.values()),flush=True)
+
