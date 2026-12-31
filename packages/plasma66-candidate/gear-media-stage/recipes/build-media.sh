@@ -173,7 +173,7 @@ done
 test -s "$out/okular-window.log";kill -0 "$pdf"
 echo 'Native KIO archive worker listed fixture, Gwenview opened image and Okular opened PDF in visible X11 windows' | tee "$out/runtime-smoke.log"
 SMOKE
-HOME="$out/smoke-home" XDG_CONFIG_HOME="$out/smoke-home/.config" XDG_CACHE_HOME="$out/smoke-home/.cache" XDG_RUNTIME_DIR="$out/smoke-runtime" XDG_CONFIG_DIRS="$gear/etc/xdg:$gearbase/etc/xdg:$filebase/etc/xdg:$support/etc/xdg:$plasma/etc/xdg:$kf/etc/xdg:/etc/xdg" XDG_MENU_PREFIX=plasma- XDG_CURRENT_DESKTOP=KDE XDG_SESSION_TYPE=x11 dbus-run-session -- xvfb-run -a env QT_QPA_PLATFORM=xcb LIBGL_ALWAYS_SOFTWARE=1 bash "$out/media-smoke.sh" "$gear" "$out"
+HOME="$out/smoke-home" XDG_CONFIG_HOME="$out/smoke-home/.config" XDG_CACHE_HOME="$out/smoke-home/.cache" XDG_RUNTIME_DIR="$out/smoke-runtime" XDG_CONFIG_DIRS="$gear/etc/xdg:$gearbase/etc/xdg:$filebase/etc/xdg:$support/etc/xdg:$plasma/etc/xdg:$kf/etc/xdg:/etc/xdg" XDG_MENU_PREFIX=plasma- XDG_CURRENT_DESKTOP=KDE XDG_SESSION_TYPE=x11 xvfb-run -a env QT_QPA_PLATFORM=xcb LIBGL_ALWAYS_SOFTWARE=1 dbus-run-session -- bash "$out/media-smoke.sh" "$gear" "$out"
 python3 - "$base" "$prefix" "$out" <<'PYVERIFY'
 import pathlib,sys,hashlib,re,subprocess,json,collections
 base,prefix,out=map(pathlib.Path,sys.argv[1:]);base=base/prefix.relative_to('/')
@@ -184,7 +184,7 @@ oldfiles={p.relative_to(base).as_posix():digest(p) for p in base.rglob('*') if p
 oldlinks={p.relative_to(base).as_posix():str(p.readlink()) for p in base.rglob('*') if p.is_symlink()}
 afterfiles={p.relative_to(prefix).as_posix():digest(p) for p in prefix.rglob('*') if p.is_file() and not p.is_symlink() and gear not in p.parents}
 afterlinks={p.relative_to(prefix).as_posix():str(p.readlink()) for p in prefix.rglob('*') if p.is_symlink() and gear not in p.parents}
-assert oldfiles==afterfiles and oldlinks==afterlinks # input manifests independently authenticated
+assert len(oldfiles)==58884 and len(oldlinks)==24970 and oldfiles==afterfiles and oldlinks==afterlinks # input manifests independently authenticated
 abi_pattern=r'(?:GLIBCXX|CXXABI)_[A-Za-z0-9_.]+'
 stdabi=set(re.findall(abi_pattern,(out/'noble-libstdcxx-versions.log').read_text()))
 elf=0;actualfiles={};actuallinks={}
@@ -203,7 +203,7 @@ with (out/'payload.sha256').open('w') as f,(out/'new-elf-ldd.log').open('w') as 
   assert all(tuple(map(int,x))<=(2,39) for x in re.findall(r'GLIBC_(\d+)\.(\d+)',v)) and set(re.findall(abi_pattern,v))<=stdabi,p
   dynamic=subprocess.check_output(['readelf','-d',p],text=True)
   if '(NEEDED)' not in dynamic:continue
-  r=subprocess.check_output(['ldd',p],text=True);l.write(str(p)+'\n'+r+'\n');assert 'not found' not in r,p
+  r=subprocess.check_output(['ldd',p],text=True);l.write(str(p)+'\n'+r+'\n');assert 'not found' not in r and 'libQt5' not in r,p
   for name,link in re.findall(r'(libQt6\S+|libKF6\S+|libKExiv2Qt6\S+|libPlasmaActivities\S+|libkonsole\S+|libkate\S+|libkerfuffle\S+|libkioarchive\S+|libgwenview\S+|libOkular\S+|libokular\S+|libKDcraw\S+|libqmobipocket\S+|libkColorPicker\S+|libkImageAnnotator\S+|libphonon4qt6\S+|libKDSoap\S+|libkdsoap\S+|libQCoro6\S+)\s+=>\s+(\S+)',r):
    if name.startswith('libQt6'):expect=[pfx+'/qt-6.10.3/lib/']
    elif name.startswith(('libKF6BalooWidgets','libKF6KExiv2','libKExiv2Qt6','libkonsole','libkate','libkerfuffle')):expect=[pfx+'/gear-25.12.4/lib/']
