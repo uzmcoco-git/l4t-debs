@@ -97,10 +97,11 @@ find_package(KF6KDED 6.24.1 EXACT CONFIG REQUIRED)
 find_package(KF6XmlGui 6.24.1 EXACT CONFIG REQUIRED)
 find_package(KF6QQC2DesktopStyle 6.24.1 EXACT CONFIG REQUIRED)
 find_package(KF6Wallet 6.24.1 EXACT CONFIG REQUIRED)
+find_package(Qca-qt6 2.3.1 REQUIRED)
 find_package(KF6NewStuffCore 6.24.1 EXACT CONFIG REQUIRED)
 find_package(KF6Svg 6.24.1 EXACT CONFIG REQUIRED)
 add_executable(smoke smoke.cpp)
-target_link_libraries(smoke PRIVATE Qt6::Core Qt6::Gui Qt6::Widgets Qt6::Qml Qt6::Quick Qt6::QuickControls2 PolkitQt6-1::Core KF6::AuthCore KF6::ConfigWidgets KF6::IconThemes KF6::JobWidgets KF6::XmlGui KF6::Wallet KF6::NewStuffCore KF6::Svg)
+target_link_libraries(smoke PRIVATE Qt6::Core Qt6::Gui Qt6::Widgets Qt6::Qml Qt6::Quick Qt6::QuickControls2 PolkitQt6-1::Core KF6::AuthCore KF6::ConfigWidgets KF6::IconThemes KF6::JobWidgets KF6::XmlGui KF6::Wallet KF6::NewStuffCore KF6::Svg ${Qca_LIBRARY})
 CMAKE
 cat > "$out/smoke/smoke.cpp" <<'CPP'
 #include <QApplication>
@@ -115,6 +116,7 @@ cat > "$out/smoke/smoke.cpp" <<'CPP'
 #include <KDialogJobUiDelegate>
 #include <KXmlGuiWindow>
 #include <KWallet>
+#include <QtCrypto>
 #include <KNSCore/Entry>
 #include <KSvg/Svg>
 #include <iostream>
@@ -127,6 +129,10 @@ int main(int argc,char **argv) {
  if(KStandardAction::name(KStandardAction::Open).isEmpty())return 3;
  KIconTheme::initTheme();if(KIconTheme::defaultThemeName().isEmpty())return 4;
  KXmlGuiWindow win;KDialogJobUiDelegate delegate;delegate.setWindow(&win);if(delegate.window()!=&win)return 5;
+ QCA::Initializer crypto;
+ if(!QCA::isSupported("sha256",QStringLiteral("qca-ossl")))return 9;
+ QCA::Hash hash(QStringLiteral("sha256"),QStringLiteral("qca-ossl"));
+ if(hash.hashToString(QCA::MemoryRegion(QByteArrayLiteral("abc")))!=QStringLiteral("ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"))return 10;
  if(KWallet::Wallet::LocalWallet().isEmpty())return 6; // Name only, no wallet opening.
  KNSCore::Entry entry;entry.setName(QStringLiteral("test"));if(entry.name()!="test")return 7;
  KSvg::Svg svg;
@@ -142,6 +148,8 @@ cmake --build "$out/smoke-build" --parallel 2
 export QT_PLUGIN_PATH="$kf/lib/qt6/plugins:$qt/plugins" QML2_IMPORT_PATH="$kf/lib/qt6/qml:$qt/qml" XDG_DATA_DIRS="$kf/share:/usr/share"
 ldd "$out/smoke-build/smoke" | tee "$out/runtime-ldd.log"
 ! grep -q 'not found' "$out/runtime-ldd.log"
+# QCA is a signed native Noble dependency; every Qt 6 runtime library must resolve to our private SDK.
+awk -v prefix="$qt/lib/" '/libQt6.* =>/ {if (index($3,prefix)!=1) {print "Unexpected Qt library: "$0;bad=1}} END{exit bad}' "$out/runtime-ldd.log"
 mkdir -m700 "$out/smoke-home" "$out/smoke-runtime"
 HOME="$out/smoke-home" XDG_RUNTIME_DIR="$out/smoke-runtime" dbus-run-session -- xvfb-run -a env QT_QPA_PLATFORM=xcb QT_QUICK_BACKEND=software "$out/smoke-build/smoke" | tee "$out/runtime-smoke.log"
 python3 - "$base" "$prefix" "$out" <<'PYTHON'
