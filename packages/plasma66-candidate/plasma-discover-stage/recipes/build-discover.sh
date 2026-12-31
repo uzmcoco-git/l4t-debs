@@ -63,6 +63,23 @@ grep -Fx "module org.kde.kitemmodels" "$kitemmodels_qml/qmldir"
 cat > "$out/discover-scope.json" <<'JSON'
 {"required":"Ubuntu PackageKit/APT, Flatpak, fwupd, KDE NewStuff (KNS); native Qt6 AppStream 1.0.6, PackageKitQt6 1.1.4","optional":"Snap Qt6 >=1.65 not available in Noble native dependency set; APK, rpm-ostree, SteamOS and sysupdate not Ubuntu L4T; optional QtWebView awaits coherent Qt SDK","test":"read-only backend list and native Discover UI in isolated Noble ARM64 guest; no package install or update transaction in Discover"}
 JSON
+# Upstream installs libDiscoverCommon.so under lib/plasma-discover, but
+# the backend plugins omit this private directory from their RUNPATH.
+# Add it only to the four actual retained backend targets, preserving all
+# existing paths and native ABI verification. Preserve actual source diff.
+original="$out/discover-CMakeLists.original"
+cp "$source/discover-6.6.7/CMakeLists.txt" "$original"
+cat >> "$source/discover-6.6.7/CMakeLists.txt" <<'CMAKEPATCH'
+
+# Private isolated Switch L4T install: runtime loading without global ldconfig.
+foreach(backend kns-backend packagekit-backend flatpak-backend fwupd-backend)
+    if(NOT TARGET ${backend})
+        message(FATAL_ERROR "Required Discover backend target missing: ${backend}")
+    endif()
+    set_property(TARGET ${backend} APPEND PROPERTY INSTALL_RPATH "${CMAKE_INSTALL_FULL_LIBDIR}/plasma-discover")
+endforeach()
+CMAKEPATCH
+diff -u --label a/CMakeLists.txt --label b/CMakeLists.txt "$original" "$source/discover-6.6.7/CMakeLists.txt" > "$out/discover-private-rpath.patch" || [[ $? == 1 ]]
 for m in discover;do
  b="$out/build-$m";d="$out/stage-$m";mkdir "$d"
  cmake -S "$source/$m-6.6.7" -B "$b" -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$device" \
@@ -206,4 +223,5 @@ PYVERIFY
 tar -C / -czf "$out/plasma-discover-payload.tar.gz" opt/switch-plasma6/plasma-discover-6.6.7
 cp "$source/VERIFIED-PLASMA-DISCOVER-SOURCES.json" "$out/"
 cp -a "$source/corresponding-source" "$out/"
+cp "$out/discover-private-rpath.patch" "$out/corresponding-source/"
 cp "$source"/*-signature.log "$out/"

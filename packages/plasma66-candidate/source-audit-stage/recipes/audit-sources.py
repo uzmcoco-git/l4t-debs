@@ -4,7 +4,7 @@ import pathlib,hashlib,zipfile,tarfile,subprocess,sys,json,re,collections,shutil
 lock,checkout,out=map(lambda x:pathlib.Path(x).resolve(),sys.argv[1:]);out.mkdir()
 sources=out/'sources';sources.mkdir();metadata=out/'metadata';metadata.mkdir();notices=out/'notices';notices.mkdir()
 scratch=out.parent/'current-audit-artifact.zip';assert not scratch.exists()
-stages=json.loads(lock.read_text());assert len(stages)==29 and len(set(x['id'] for x in stages))==29
+stages=json.loads(lock.read_text());assert len(stages)==30 and len(set(x['id'] for x in stages))==30 and len(set(x['stage'] for x in stages))==30
 catalog=[];source_by_sha={};summary=[]
 def sha(p):
  with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
