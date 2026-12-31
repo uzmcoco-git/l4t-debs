@@ -56,7 +56,9 @@ poppler=$(realpath "$4")
 # GPGME when the authenticated distribution binary itself has no such backend.
 readelf -d /usr/lib/aarch64-linux-gnu/libpoppler.so | tee "$out/poppler-noble-backends.log"
 grep -q 'libnss3.so' "$out/poppler-noble-backends.log"
-! grep -Ei '\(NEEDED\).*libgpgme' "$out/poppler-noble-backends.log"
+if grep -Ei '\(NEEDED\).*libgpgme' "$out/poppler-noble-backends.log"; then
+  echo 'Noble has a GPGME backend; refusing to omit it' >&2; exit 1
+fi
 grep -inE 'ENABLE_GPGME|ENABLE_NSS3' "$poppler/source/debian/rules" | tee "$out/poppler-noble-rules.log" || true
 b="$out/build-poppler";d="$out/stage-poppler";mkdir "$d"
 cmake -S "$poppler/source" -B "$b" -G Ninja \
