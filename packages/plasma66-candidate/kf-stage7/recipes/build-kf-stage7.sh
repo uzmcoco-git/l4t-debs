@@ -16,10 +16,14 @@ sudo install -d -m 0755 -o "$(id -u)" -g "$(id -g)" "$prefix"
 cp -a "$base$qt" "$qt";cp -a "$base$wl" "$wl";cp -a "$base$kf" "$kf"
 unset QT_PLUGIN_PATH QML2_IMPORT_PATH QML_IMPORT_PATH QT_QPA_PLATFORM LD_LIBRARY_PATH CMAKE_PREFIX_PATH LD_PRELOAD
 export PATH="$kf/bin:$qt/bin:$qt/libexec:$wl/bin:$PATH"
-export PKG_CONFIG_PATH="$kf/share/pkgconfig:$kf/lib/pkgconfig:$wl/lib/pkgconfig"
+export PKG_CONFIG_PATH="$kf/share/pkgconfig:$kf/lib/pkgconfig:$qt/lib/pkgconfig:$wl/lib/pkgconfig"
 export CMAKE_PREFIX_PATH="$kf:$qt:$wl" CC=gcc CXX=g++ SOURCE_DATE_EPOCH=1798632000
 "$qt/bin/qtpaths" --qt-version | grep -Fx 6.10.3
 pkg-config --modversion wayland-client | grep -Fx 1.26.0
+for qmodule in Qt6Core Qt6Gui Qt6DBus Qt6Widgets; do
+  pkg-config --modversion "$qmodule" | grep -Fx 6.10.3
+  pkg-config --variable=pcfiledir "$qmodule" | grep -Fx "$qt/lib/pkgconfig"
+done
 merge_stage() {
  python3 - "$1" "$kf" <<'PY'
 import hashlib,pathlib,sys
