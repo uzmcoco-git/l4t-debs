@@ -64,7 +64,7 @@ r=subprocess.run(['dpkg-shlibdeps','-O','-xswitch-plasma66-keyboard-x11']+['-l'+
 (out/'shlibdeps.log').write_text(r.stdout+r.stderr)
 assert r.returncode==0,r.stderr[-3000:]
 deps=next(x.split('=',1)[1] for x in r.stdout.splitlines() if x.startswith('shlibs:Depends='))
-(root/'DEBIAN/control').write_text('Package: switch-plasma66-keyboard-x11\nVersion: 6.6.7-2+24.04\nArchitecture: arm64\nMaintainer: Switch L4T Packaging <packages@localhost>\nPriority: optional\nSection: kde\nDepends: switch-plasma66-desktop-core (= 6.6.7-1+24.04), python3-xlib, '+deps+'\nDescription: Experimental native Plasma Keyboard X11 frontend\n Isolated private prefix; manual launch and optional plus-button shortcut, no automatic replacement of Onboard.\n')
+(root/'DEBIAN/control').write_text('Package: switch-plasma66-keyboard-x11\nVersion: 6.6.7-3+24.04\nArchitecture: arm64\nMaintainer: Switch L4T Packaging <packages@localhost>\nPriority: optional\nSection: kde\nDepends: switch-plasma66-desktop-core (= 6.6.7-1+24.04), python3-xlib, '+deps+'\nDescription: Experimental native Plasma Keyboard X11 frontend\n Isolated private prefix; Plasma 6 X11 plus-button shortcut starts on login; Onboard remains available.\n')
 PY
 # Render the actual official Breeze panel in an isolated 1280x720 X11 server.
 export QT_QPA_PLATFORM=xcb QT_QUICK_BACKEND=software
@@ -80,7 +80,21 @@ xvfb-run -a -s '-screen 0 1280x720x24 -noreset' bash -c '
  if grep -E "module .* is not installed|failed to load|Cannot run plasma-keyboard standalone|Type .* unavailable" "$2/panel.log"; then exit 1; fi
  xwininfo -root -tree >"$2/xwininfo.txt"
 ' _ "$k" "$out"
-dpkg-deb --root-owner-group -Zxz -b "$pkgroot" "$out/switch-plasma66-keyboard-x11_6.6.7-2+24.04_arm64.deb"
+# Automatic registration is restricted by the runtime helper to Nintendo Plasma 6 X11.
+install -d "$pkgroot/etc/xdg/autostart"
+cat >"$pkgroot/etc/xdg/autostart/switch-plasma-keyboard-x11-toggle.desktop" <<EOF
+[Desktop Entry]
+Type=Application
+Name=Plasma Keyboard Shortcut
+Name[tr]=Plasma Klavye Kısayolu
+Exec=$k/bin/switch-keyboard-toggle
+TryExec=$k/bin/switch-keyboard-toggle
+OnlyShowIn=KDE;
+NoDisplay=true
+Terminal=false
+X-KDE-autostart-phase=2
+EOF
+dpkg-deb --root-owner-group -Zxz -b "$pkgroot" "$out/switch-plasma66-keyboard-x11_6.6.7-3+24.04_arm64.deb"
 (cd "$out"; sha256sum ./*.deb >SHA256SUMS)
 rm -rf "$out/build" "$out/root" "$out/source/plasma-keyboard-6.6.7" "$out/gpg" "$out/dependency-work"
 echo 'Candidate X11 backend and panel smoke tests passed; physical touch, focus, and Turkish text still require device tests.' |tee "$out/result.log"
