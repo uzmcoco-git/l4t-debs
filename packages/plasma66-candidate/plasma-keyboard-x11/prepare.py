@@ -36,7 +36,8 @@ s=re.sub(r"^ecm_add_qtwayland_client_protocol\(.*\)\n","",s,flags=re.M)
 for f in ("inputmethod.cpp","inputmethod_p.h","inputplugin.cpp","inputplugin.h","qwaylandinputpanelshellintegration.cpp","qwaylandinputpanelshellintegration_p.h","qwaylandinputpanelsurface.cpp","qwaylandinputpanelsurface_p.h"):
  s=s.replace(f"    {f}\n","")
 s=s.replace("    inputlisteneritem.h\n","    inputlisteneritem.h\n    x11keysender.cpp\n    x11keysender.h\n")
-s=s.replace("        Qt::WaylandClient\n        Qt::WaylandClientPrivate\n        Wayland::Client","        X11::X11\n        X11::Xtst\n        PkgConfig::XKBCOMMON")
+s=re.sub(r"^\s*(?:Qt::WaylandClient|Qt::WaylandClientPrivate|Wayland::Client)\s*$","",s,flags=re.M)
+s += "\ntarget_link_libraries(plasma-keyboard PRIVATE X11::X11 X11::Xtst PkgConfig::XKBCOMMON)\n"
 s=s.replace("add_executable(plasma-keyboard)","find_package(X11 REQUIRED COMPONENTS Xtst)\nfind_package(PkgConfig REQUIRED)\npkg_check_modules(XKBCOMMON REQUIRED IMPORTED_TARGET xkbcommon)\nadd_executable(plasma-keyboard)")
 p.write_text(s)
 # Preserve upstream Breeze style and layout files. The manual candidate does not
