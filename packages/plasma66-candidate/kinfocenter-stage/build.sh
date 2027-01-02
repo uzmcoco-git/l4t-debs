@@ -23,6 +23,23 @@ gpg --homedir "$out/gpg" --batch --dearmor -o "$out/gpg/keyring.gpg" "$key"
 gpg --homedir "$out/gpg" --batch --no-default-keyring --keyring "$out/gpg/keyring.gpg" --status-fd 1 --verify kinfocenter.tar.xz.sig kinfocenter.tar.xz > "$out/signature.log"
 grep -E '^\[GNUPG:\] VALIDSIG B3CB366552540BE06EE9AD9711968C44928CAEFC .* 0AAC775BB6437A8D9AF7A3ACFE0784117FBCE11D$' "$out/signature.log"
 tar -xf kinfocenter.tar.xz
+# The accepted Switch Qt build has no Vulkan QPA support. Keep genuine OpenGL
+# reporting, don't compile a Vulkan helper that cannot run on this SDK.
+test ! -e "$qt/include/QtGui/QVulkanInstance"
+python3 - <<'PYPORT'
+from pathlib import Path
+base=Path("kinfocenter-6.6.7/kcms/about-distro/src")
+for rel in ("GPUEntry.h","opengl-helper/main.cpp"):
+ p=base/rel; text=p.read_text(); assert "#include <QVulkanInstance>" in text
+ text=text.replace("#include <QVulkanInstance>","#include <vulkan/vulkan_core.h>" + ("\n#include <QScopeGuard>" if rel.endswith("main.cpp") else ""))
+ p.write_text(text)
+p=base/"CMakeLists.txt"; t=p.read_text(); assert t.count("add_subdirectory(vulkan-helper)")==1
+p.write_text(t.replace("add_subdirectory(vulkan-helper)","# Vulkan helper omitted because private Qt was compiled without Vulkan."))
+p=base/"GPUEntryFactory.cpp";t=p.read_text()
+anchor='auto vulkanHelperExecutable = QStandardPaths::findExecutable("kinfocenter-vulkan-helper", searchPaths());'
+assert t.count(anchor)==1
+p.write_text(t.replace(anchor,anchor+"\n    if (vulkanHelperExecutable.isEmpty()) { return {}; }"))
+PYPORT
 root="$out/root"
 cmake -S kinfocenter-6.6.7 -B "$out/build" -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$p" -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_INSTALL_RPATH="$p/lib;$e/lib;$h/lib;$kf/lib;$qt/lib;$wl/lib" -DCMAKE_INSTALL_RPATH_USE_LINK_PATH=OFF -DKDE_INSTALL_LIBDIR=lib -DKDE_INSTALL_LIBEXECDIR=lib/libexec -DKDE_INSTALL_QTPLUGINDIR=lib/qt6/plugins -DKDE_INSTALL_QMLDIR=lib/qt6/qml -DKDE_INSTALL_USE_QT_SYS_PATHS=OFF -DKDE_INSTALL_SYSCONFDIR=etc -DBUILD_TESTING=OFF -DBUILD_DOC=OFF 2>&1 |tee "$out/configure.log"
 cmake --build "$out/build" --parallel 3 2>&1 |tee "$out/build.log"
