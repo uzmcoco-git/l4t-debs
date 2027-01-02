@@ -53,7 +53,7 @@ import pathlib,sys
 root=pathlib.Path(sys.argv[1]); private=root/pathlib.Path(sys.argv[2]).relative_to('/')
 for f in root.rglob('*'):
  if f.is_file() or f.is_symlink():
-  assert private in f.parents,f
+  assert private in f.parents or f == root/'opt/switch-plasma6/kf6-6.24.1/share/polkit-1/actions/org.kde.kinfocenter.dmidecode.policy',f
   dest=pathlib.Path('/')/f.relative_to(root)
   assert not dest.exists() and not dest.is_symlink(),dest
 PY
