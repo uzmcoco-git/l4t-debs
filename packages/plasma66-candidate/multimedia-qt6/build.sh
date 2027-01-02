@@ -39,7 +39,10 @@ cmake --build "$out/build-kd" --parallel 3 2>&1 |tee "$out/kd-build.log"
 cmake --install "$out/build-kd" 2>&1 |tee "$out/kd-install.log"
 export CMAKE_PREFIX_PATH="$out/kd-install:$CMAKE_PREFIX_PATH"
 # Build against the private Qt6 SDK; system libmpv/FFmpeg are Noble ABI.
-common=(-G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$gm" -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_INSTALL_RPATH="$gm/lib;$p/lib;$e/lib;$h/lib;$kf/lib;$qt/lib;$wl/lib" -DCMAKE_INSTALL_RPATH_USE_LINK_PATH=OFF -DKDE_INSTALL_LIBDIR=lib -DKDE_INSTALL_LIBEXECDIR=lib/libexec -DKDE_INSTALL_QTPLUGINDIR=lib/qt6/plugins -DKDE_INSTALL_QMLDIR=lib/qt6/qml -DKDE_INSTALL_USE_QT_SYS_PATHS=OFF -DKDE_INSTALL_SYSCONFDIR=etc -DBUILD_TESTING=OFF -DBUILD_DOC=OFF)
+# Resolve indirect KF6 dependencies using the same private Wayland libraries as the runtime.
+export LD_LIBRARY_PATH="$gm/lib:$p/lib:$e/lib:$h/lib:$kf/lib:$qt/lib:$wl/lib"
+linkdirs="-Wl,-rpath-link,$gm/lib:$p/lib:$e/lib:$h/lib:$kf/lib:$qt/lib:$wl/lib"
+common=(-DCMAKE_EXE_LINKER_FLAGS="$linkdirs" -DCMAKE_SHARED_LINKER_FLAGS="$linkdirs" -DCMAKE_MODULE_LINKER_FLAGS="$linkdirs" -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$gm" -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_INSTALL_RPATH="$gm/lib;$p/lib;$e/lib;$h/lib;$kf/lib;$qt/lib;$wl/lib" -DCMAKE_INSTALL_RPATH_USE_LINK_PATH=OFF -DKDE_INSTALL_LIBDIR=lib -DKDE_INSTALL_LIBEXECDIR=lib/libexec -DKDE_INSTALL_QTPLUGINDIR=lib/qt6/plugins -DKDE_INSTALL_QMLDIR=lib/qt6/qml -DKDE_INSTALL_USE_QT_SYS_PATHS=OFF -DKDE_INSTALL_SYSCONFDIR=etc -DBUILD_TESTING=OFF -DBUILD_DOC=OFF)
 cmake -S mpvqt-1.2.0 -B "$out/build-mpvqt" "${common[@]}" -DBUILD_EXAMPLES=OFF 2>&1 |tee "$out/mpvqt-configure.log"
 cmake --build "$out/build-mpvqt" --parallel 3 2>&1 |tee "$out/mpvqt-build.log"
 DESTDIR="$out/haruna-root" cmake --install "$out/build-mpvqt"
