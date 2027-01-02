@@ -1,5 +1,5 @@
 Package: switch-joystick-mouse
-Version: 1.2-2
+Version: 1.2-3
 Architecture: all
 Priority: required
 Pre-Depends: xserver-xorg-input-joystick (>= 2:1.6.4)
@@ -10,15 +10,15 @@ Maintainer: CTCaer <ctcaer@gmail.com>
 Standards-Version: 4.1.2
 Description: Mouse/Keyboard mappings for Nintendo Switch
  Add supports for mapping Joycon/Procon/Xbox/PS/GC to Mouse/Keyboard.
- Save per-user joystick calibration and restore it at desktop login.
-Filename: pool/noble/main/s/switch-joystick-mouse/switch-joystick-mouse_1.2-2_all.deb
-Size: 6484
-MD5sum: 765a0eb143d53461a25d617cbd962c6a
-SHA1: cae4cd6a647d6d7f332f321b58c2765aa5d210a5
-SHA256: 1bffbdd291c4113e9e22e69a877d57baf40a7f33715fcc2c6238805a8fa294dd
+ Automatically save changed calibration, restore at login and reset to driver defaults.
+Filename: pool/noble/main/s/switch-joystick-mouse/switch-joystick-mouse_1.2-3_all.deb
+Size: 7648
+MD5sum: ad2717fe277dc733a44705e501aac354
+SHA1: 5f16a2677f6e238a8a081ed1b23c0425e11b9c50
+SHA256: c5f2794eef2f6b513b3402c59a71d8f971d4be09118a3d357cc2058135ffa694
 
 Package: switch-bsp
-Version: 5.1.2-45+24.04
+Version: 5.1.2-46+24.04
 Architecture: all
 Maintainer: theofficialgman <dofficialgman@gmail.com>
 Depends: python3-pyqt5, python3-pyqt5.qtsvg
@@ -30,11 +30,11 @@ Section: embedded
 Priority: required
 Homepage: https://gitlab.com/switchroot
 Description: Switch L4T Bootstack and Kernel Support
-Filename: pool/noble/s/switch-bsp/switch-bsp_5.1.2-45+24.04_all.deb
-Size: 44776044
-MD5sum: 3ae575d8b831c2e2a3f26d081c463b73
-SHA1: 31bde7e9a03debfa469af3a0a65e59e2aa1a3c53
-SHA256: 4d9a495ae8269736429e6a764d324b69762bddcf5608b3066157062dabaf1888
+Filename: pool/noble/s/switch-bsp/switch-bsp_5.1.2-46+24.04_all.deb
+Size: 44776224
+MD5sum: a30d403be0685d94b9d84d68c4a556fd
+SHA1: 0cab3f6e1c5d85238516baf1aede24a6406150e9
+SHA256: 2196cb65462b0dedea07a94f2ed6819da445ab32e8e3a5a35f48a1c85a2223de
 
 Package: switch-l4t-configs
 Version: 1.5-28+24.04
