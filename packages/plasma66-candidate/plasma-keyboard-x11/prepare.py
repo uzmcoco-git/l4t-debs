@@ -40,5 +40,19 @@ s=re.sub(r"^\s*(?:Qt::WaylandClient|Qt::WaylandClientPrivate|Wayland::Client)\s*
 s += "\ntarget_link_libraries(plasma-keyboard PRIVATE X11::X11 X11::Xtst PkgConfig::XKBCOMMON)\n"
 s=s.replace("add_executable(plasma-keyboard)","find_package(X11 REQUIRED COMPONENTS Xtst)\nfind_package(PkgConfig REQUIRED)\npkg_check_modules(XKBCOMMON REQUIRED IMPORTED_TARGET xkbcommon)\nadd_executable(plasma-keyboard)")
 p.write_text(s)
+# Close the standalone X11 panel when the user taps its own Hide key.
+p=src/"qml/main.qml";s=p.read_text()
+needle="            id: inputPanel\n"
+assert s.count(needle)==1
+s=s.replace(needle,needle+"""            property bool wasActivated: false
+            onActiveChanged: {
+                if (active) {
+                    wasActivated = true;
+                } else if (wasActivated) {
+                    Qt.quit();
+                }
+            }
+""")
+p.write_text(s)
 # Preserve upstream Breeze style and layout files. The manual candidate does not
 # install autostart, replace Onboard, or claim Wayland support.
