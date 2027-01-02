@@ -33,7 +33,7 @@ export PATH="$di/bin:$sp/bin:$c/bin:$m/bin:$d/bin:$g/bin:$f/bin:$s/bin:$e/bin:$p
 export QT_PLUGIN_PATH="$di/lib/qt6/plugins:$sp/lib/qt6/plugins:$c/lib/qt6/plugins:$m/lib/qt6/plugins:$d/lib/qt6/plugins:$g/lib/qt6/plugins:$f/lib/qt6/plugins:$s/lib/qt6/plugins:$p/lib/qt6/plugins:$e/lib/qt6/plugins:$h/lib/qt6/plugins:$kf/lib/qt6/plugins:$qt/plugins"
 export QML2_IMPORT_PATH="$di/lib/qt6/qml:$sp/lib/qt6/qml:$c/lib/qt6/qml:$m/lib/qt6/qml:$d/lib/qt6/qml:$g/lib/qt6/qml:$f/lib/qt6/qml:$s/lib/qt6/qml:$p/lib/qt6/qml:$e/lib/qt6/qml:$h/lib/qt6/qml:$kf/lib/qt6/qml:$qt/qml"
 export QML_IMPORT_PATH="$QML2_IMPORT_PATH"
-export XDG_DATA_DIRS="$prefix/session-support/share:$di/share:$sp/share:$c/share:$m/share:$d/share:$g/share:$f/share:$s/share:$p/share:$e/share:$h/share:$kf/share:/usr/local/share:/usr/share"
+export XDG_DATA_DIRS="$prefix/session-support/share:$di/share:$sp/share:$c/share:$m/share:$d/share:$g/share:$f/share:$s/share:$p/share:$e/share:$h/share:$kf/share:$prefix/session-support/host-data"
 # Do not import the installed Plasma 5 /etc/xdg/autostart programs.
 export XDG_CONFIG_DIRS="$sp/etc/xdg:$c/etc/xdg:$m/etc/xdg:$d/etc/xdg:$g/etc/xdg:$f/etc/xdg:$s/etc/xdg:$p/etc/xdg:$e/etc/xdg:$h/etc/xdg:$kf/etc/xdg"
 export XDG_DESKTOP_PORTAL_DIR="$prefix/session-support/share/portal-definitions"

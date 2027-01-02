@@ -12,3 +12,5 @@ Revision 3: include independently verified native Spectacle, OpenCV and KQuickIm
 
 
 Revision 4: include verified Discover 6.6.7 and its private plugins with all four native backends. Test read-only Home window under the real session; no automatic notifier autostart or package operation.
+
+Revision 5: isolate host desktop data from legacy Plasma 5 applet metadata using an allowlisted host-data directory. Real Switch Lite X11 test confirmed tray, Wi-Fi and NVIDIA acceleration; retain ordinary host applications, MIME, icon and font resources. CI tests the actual tray containment with Noble 5.27 metadata present.

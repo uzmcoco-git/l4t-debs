@@ -3,7 +3,7 @@ on:
   push:
     branches: [candidate/plasma66-noble]
     paths:
-      - 'packages/plasma66-candidate/session-deb-stage/recipes/test-session.sh'
+      - 'packages/plasma66-candidate/session-deb-stage/**'
       - '.github/workflows/plasma66-session-deb-stage.yml'
 permissions:
   contents: read
@@ -47,6 +47,12 @@ jobs:
           install -m0644 "$src/reference/portals.conf" "$root/opt/switch-plasma6/session-support/share/portal-definitions/"
           ln -s /opt/switch-plasma6/plasma-accessories-6.6.7/share/xdg-desktop-portal/portals/kde.portal "$root/opt/switch-plasma6/session-support/share/portal-definitions/kde.portal"
           ln -s /usr/share/xdg-desktop-portal/portals/gtk.portal "$root/opt/switch-plasma6/session-support/share/portal-definitions/gtk.portal"
+          host="$root/opt/switch-plasma6/session-support/host-data"
+          mkdir -p "$host"
+          for name in applications desktop-directories icons mime fonts sounds wallpapers backgrounds glib-2.0 metainfo appdata dbus-1; do
+            ln -s "/usr/share/$name" "$host/$name"
+          done
+          test ! -e "$host/plasma"
           cp "$src/README.md" "$root/usr/share/doc/switch-plasma66-session/README.Switch-candidate"
           python3 - "$root" "$RUNNER_TEMP/core/package-receipt.json" "$RUNNER_TEMP/addons/package-receipt.json" <<'PY'
           import pathlib,json,sys
@@ -55,9 +61,9 @@ jobs:
            deps.extend(f'{k} (= {v["version"]})' for k,v in json.load(open(f)).items() if not k.endswith('-dev'))
           assert len(deps)==39
           deps.extend(['util-linux','dbus-x11','xdg-utils','x11-xserver-utils','xdg-desktop-portal-gtk','pipewire'])
-          (root/'DEBIAN/control').write_text('Package: switch-plasma66-session\nVersion: 6.6.7-4+24.04\nArchitecture: arm64\nMaintainer: Switch L4T Packaging <packages@localhost>\nPriority: optional\nSection: kde\nDepends: '+', '.join(deps)+'\nDescription: Opt-in private Switch Plasma 6.6 X11 session\n Separate candidate login option; does not set the default session.\n')
+          (root/'DEBIAN/control').write_text('Package: switch-plasma66-session\nVersion: 6.6.7-5+24.04\nArchitecture: arm64\nMaintainer: Switch L4T Packaging <packages@localhost>\nPriority: optional\nSection: kde\nDepends: '+', '.join(deps)+'\nDescription: Opt-in private Switch Plasma 6.6 X11 session\n Separate candidate login option; does not set the default session.\n')
           PY
-          dpkg-deb --root-owner-group -Zxz --build "$root" "$RUNNER_TEMP/session-debs/switch-plasma66-session_6.6.7-4+24.04_arm64.deb"
+          dpkg-deb --root-owner-group -Zxz --build "$root" "$RUNNER_TEMP/session-debs/switch-plasma66-session_6.6.7-5+24.04_arm64.deb"
           cd "$RUNNER_TEMP/session-debs";sha256sum *.deb > SHA256SUMS;dpkg-deb --info *.deb
       - name: Install runtime-only DEBs and exercise actual isolated upstream X11 login/logout
         run: |
@@ -83,6 +89,14 @@ jobs:
           done
           cmp /usr/bin/switch-plasma66-x11 packages/plasma66-candidate/session-deb-stage/recipes/switch-plasma66-x11
           cmp /usr/share/xsessions/switch-plasma66-x11.desktop packages/plasma66-candidate/session-deb-stage/reference/switch-plasma66-x11.desktop
+          # Reproduce the physical Switch failure using real Noble Plasma 5 metadata.
+          mkdir "$RUNNER_TEMP/legacy-tray"
+          (cd "$RUNNER_TEMP/legacy-tray"; apt-get download plasma-workspace-data; dpkg-deb -x ./*.deb unpack)
+          for name in org.kde.plasma.systemtray org.kde.plasma.private.systemtray; do
+            test -f "$RUNNER_TEMP/legacy-tray/unpack/usr/share/plasma/plasmoids/$name/metadata.json"
+            test ! -e "/usr/share/plasma/plasmoids/$name"
+            sudo install -D -m0644 "$RUNNER_TEMP/legacy-tray/unpack/usr/share/plasma/plasmoids/$name/metadata.json" "/usr/share/plasma/plasmoids/$name/metadata.json"
+          done
           bash packages/plasma66-candidate/session-deb-stage/recipes/test-session.sh "$RUNNER_TEMP/session-review"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()

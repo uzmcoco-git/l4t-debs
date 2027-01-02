@@ -54,6 +54,18 @@ gdbus wait --session --timeout 15 org.kde.KWin
 gdbus wait --session --timeout 15 org.kde.ksmserver
 gdbus wait --session --timeout 15 org.kde.kded6
 gdbus wait --session --timeout 15 org.kde.plasmashell
+# Require an actual internal tray containment, not just a panel window.
+for i in $(seq 1 40); do
+  cfg="$HOME/.config/switch-plasma66/plasma-org.kde.plasma.desktop-appletsrc"
+  if [[ -s "$cfg" ]] && grep -Fq 'plugin=org.kde.plasma.systemtray' "$cfg" && grep -Fq 'plugin=org.kde.plasma.networkmanagement' "$cfg" && grep -Fq 'plugin=org.kde.plasma.volume' "$cfg"; then break; fi
+  sleep 1
+done
+grep -F 'plugin=org.kde.plasma.systemtray' "$cfg"
+grep -F 'plugin=org.kde.plasma.networkmanagement' "$cfg"
+grep -F 'plugin=org.kde.plasma.volume' "$cfg"
+! grep -E 'KPackageStructure.*(systemtray|private.systemtray)|Unknown containment type.*systemtray' "$out/startplasma.log"
+echo 'Native Plasma 6 tray, network and volume instantiated despite legacy Plasma 5 metadata' > "$out/tray-isolation.log"
+
 gdbus wait --session --timeout 20 org.kde.kglobalaccel
 gdbus wait --session --timeout 20 org.freedesktop.portal.Desktop
 gdbus call --session --dest org.freedesktop.portal.Desktop --object-path /org/freedesktop/portal/desktop --method org.freedesktop.portal.Settings.Read org.freedesktop.appearance color-scheme | tee "$out/portal-frontend-setting.log"
