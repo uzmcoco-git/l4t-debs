@@ -1,0 +1,97 @@
+--- a/usr/libexec/switch-bsp-indicator
++++ b/usr/libexec/switch-bsp-indicator
+@@ -96,10 +96,10 @@
+ SWITCH_SVG=b'<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22"><g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><path d="M9.5 3.5H7a3.5 3.5 0 0 0-3.5 3.5v8A3.5 3.5 0 0 0 7 18.5h2.5z"/></g><circle cx="6.7" cy="8" r="1.35" fill="currentColor"/><path fill="currentColor" fill-rule="evenodd" d="M12 3h3a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4h-3zm3.4 8.3a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2z"/></svg>'
+ import subprocess
+ import shutil
+-from PyQt5.QtCore import Qt, QTimer, QByteArray, QLockFile, QStandardPaths, QEvent
+-from PyQt5.QtGui import QIcon, QPixmap, QPainter
+-from PyQt5.QtSvg import QSvgRenderer
+-from PyQt5.QtWidgets import (QApplication, QSystemTrayIcon, QMenu, QActionGroup,
++from PyQt6.QtCore import Qt, QTimer, QByteArray, QLockFile, QStandardPaths, QEvent
++from PyQt6.QtGui import QIcon, QPixmap, QPainter, QActionGroup
++from PyQt6.QtSvg import QSvgRenderer
++from PyQt6.QtWidgets import (QApplication, QSystemTrayIcon, QMenu,
+                              QMessageBox, QLabel, QDialog, QVBoxLayout)
+ 
+ VENDOR = pathlib.Path("/usr/share/nvpmodel_indicator")
+@@ -175,8 +175,8 @@
+     def show(self,role):
+         (self.ptray if role=="power" else self.stray).show()
+     def _activate(self, reason, menu):
+-        if reason in (QSystemTrayIcon.Trigger, QSystemTrayIcon.DoubleClick):
+-            from PyQt5.QtGui import QCursor
++        if reason in (QSystemTrayIcon.ActivationReason.Trigger, QSystemTrayIcon.ActivationReason.DoubleClick):
++            from PyQt6.QtGui import QCursor
+             menu.popup(QCursor.pos())
+     def update_icons(self):
+         self.stray.setIcon(symbolic_icon(SWITCH_SVG, self.app))
+@@ -316,7 +316,7 @@
+         title="Kalibrasyonu Sıfırla" if self.language=="tr" else "Reset Calibration"
+         message=("Kaydedilen kalibrasyon kaldırılacak ve sürücünün varsayılan ayarları uygulanacak. Devam edilsin mi?"
+             if self.language=="tr" else "Remove saved calibration and restore driver defaults?")
+-        if QMessageBox.question(None,title,message,QMessageBox.Yes|QMessageBox.No,QMessageBox.No)==QMessageBox.Yes:
++        if QMessageBox.question(None,title,message,QMessageBox.StandardButton.Yes|QMessageBox.StandardButton.No,QMessageBox.StandardButton.No)==QMessageBox.StandardButton.Yes:
+             self._action(lambda:self.launch([self.joy_helper,"reset","--notify"]))
+     def stats_action(self):
+         native=shutil.which("switch-tegra-stats") or os.environ.get("SWITCH_TEGRA_STATS")
+@@ -337,33 +337,33 @@
+         if pix.isNull():self._notify("failed");return
+         screen=self.app.primaryScreen().availableGeometry()
+         self.dialog=QDialog()
+-        self.dialog.setAttribute(Qt.WA_DeleteOnClose)
++        self.dialog.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
+         self.dialog.setWindowTitle(self.extra["map"])
+         self.dialog.destroyed.connect(lambda *_:setattr(self,"dialog",None))
+         layout=QVBoxLayout(self.dialog)
+         picture=QLabel()
+-        picture.setAlignment(Qt.AlignCenter)
+-        picture.setPixmap(pix.scaled(min(1280,screen.width()-48),min(720,screen.height()-80),Qt.KeepAspectRatio,Qt.SmoothTransformation))
++        picture.setAlignment(Qt.AlignmentFlag.AlignCenter)
++        picture.setPixmap(pix.scaled(min(1280,screen.width()-48),min(720,screen.height()-80),Qt.AspectRatioMode.KeepAspectRatio,Qt.TransformationMode.SmoothTransformation))
+         layout.addWidget(picture)
+         self.dialog.show()
+-from PyQt5.QtCore import QObject
++from PyQt6.QtCore import QObject
+ class ThemeFilter(QObject):
+     def __init__(self, controller):
+         super().__init__();self.controller=controller
+     def eventFilter(self, watched, event):
+-        if event.type()==QEvent.ApplicationPaletteChange:
++        if event.type()==QEvent.Type.ApplicationPaletteChange:
+             self.controller.update_icons()
+         return False
+ 
+ def symbolic_icon(source,app):
+     # Qt SVG does not apply KDE's ColorScheme-Text CSS reliably; use its runtime palette.
+-    from PyQt5.QtGui import QPalette
+-    color=app.palette().color(QPalette.WindowText).name()
++    from PyQt6.QtGui import QPalette
++    color=app.palette().color(QPalette.ColorRole.WindowText).name()
+     source=source.replace(b'currentColor',color.encode())
+     r=QSvgRenderer(QByteArray(source))
+     icon=QIcon()
+     for size in (16,22,24,32,48,64):
+-        pix=QPixmap(size,size);pix.fill(Qt.transparent)
++        pix=QPixmap(size,size);pix.fill(Qt.GlobalColor.transparent)
+         painter=QPainter(pix);r.render(painter);painter.end();icon.addPixmap(pix)
+     return icon
+ 
+@@ -380,7 +380,7 @@
+     app.setApplicationName(title)
+     app.setApplicationDisplayName(title)
+     app.setQuitOnLastWindowClosed(False)
+-    runtime=QStandardPaths.writableLocation(QStandardPaths.RuntimeLocation)
++    runtime=QStandardPaths.writableLocation(QStandardPaths.StandardLocation.RuntimeLocation)
+     if not runtime:raise SystemExit("No session runtime directory.")
+     lock=QLockFile(str(pathlib.Path(runtime)/f"switch-bsp-indicator-qt-{role}.lock"))
+     lock.setStaleLockTime(0)
+@@ -393,7 +393,7 @@
+         backend_module=importlib.import_module("nvpmodel")
+     ctl=controller_factory(app,backend_module.nvpmodel(),backend_module.nvfmodel(),backend_module.nvcmodel(),language)
+     ctl.show(role)
+-    return app.exec_()
++    return app.exec()
+ 
+ if __name__=="__main__":
+     sys.exit(main())

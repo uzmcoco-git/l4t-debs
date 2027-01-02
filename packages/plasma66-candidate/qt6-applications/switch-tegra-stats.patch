@@ -1,0 +1,49 @@
+--- a/usr/bin/switch-tegra-stats
++++ b/usr/bin/switch-tegra-stats
+@@ -2,9 +2,9 @@
+ """Read-only Native Qt hardware telemetry on Nintendo Switch L4T."""
+ import os,sys,time,re,json,platform,shutil,subprocess
+ from pathlib import Path
+-from PyQt5.QtCore import Qt,QTimer,QProcess
+-from PyQt5.QtGui import QIcon
+-from PyQt5.QtWidgets import QApplication,QDialog,QLabel,QProgressBar,QGroupBox,QGridLayout,QVBoxLayout,QHBoxLayout,QPushButton
++from PyQt6.QtCore import Qt,QTimer,QProcess
++from PyQt6.QtGui import QIcon
++from PyQt6.QtWidgets import QApplication,QDialog,QLabel,QProgressBar,QGroupBox,QGridLayout,QVBoxLayout,QHBoxLayout,QPushButton
+ 
+ def read(path):
+     try:return Path(path).read_text().strip()
+@@ -129,9 +129,9 @@
+             b=QGroupBox(name);l=QGridLayout(b);l.setColumnStretch(1,1);columns.addWidget(b,row,col);self.boxes[name]=(b,l);return l
+         def bar(l,row,key,name):
+             a=QLabel(name);l.addWidget(a,row,0);b=QProgressBar();b.setRange(0,100);b.setTextVisible(True);b.setFixedHeight(17);b.setMinimumWidth(80);l.addWidget(b,row,1)
+-            v=QLabel("—");v.setMinimumWidth(62);v.setAlignment(Qt.AlignRight|Qt.AlignVCenter);l.addWidget(v,row,2);self.bars[key]=(b,v);self.row_widgets[key]=(a,b,v)
++            v=QLabel("—");v.setMinimumWidth(62);v.setAlignment(Qt.AlignmentFlag.AlignRight|Qt.AlignmentFlag.AlignVCenter);l.addWidget(v,row,2);self.bars[key]=(b,v);self.row_widgets[key]=(a,b,v)
+         def val(l,row,key,name):
+-            label=QLabel(name);l.addWidget(label,row,0);v=QLabel("—");v.setAlignment(Qt.AlignRight|Qt.AlignVCenter);l.addWidget(v,row,1,1,2);self.values[key]=v;self.row_widgets[key]=(label,v)
++            label=QLabel(name);l.addWidget(label,row,0);v=QLabel("—");v.setAlignment(Qt.AlignmentFlag.AlignRight|Qt.AlignmentFlag.AlignVCenter);l.addWidget(v,row,1,1,2);self.values[key]=v;self.row_widgets[key]=(label,v)
+             if key in ("emc","emc_load","nvenc","nvdec","nvjpg","ape","iram"):
+                 self.detail_rows.append((label,v,key));label.hide();v.hide()
+         cpu=box("İşlemci (CPU)",0,0)
+@@ -145,7 +145,7 @@
+         for i,(key,label) in enumerate((("vic","VIC • Görüntü işleme"),("nvenc","NVENC • Video kodlama"),("nvdec","NVDEC • Video çözme"),("nvjpg","NVJPG • JPEG"),("ape","APE • Ses işlemcisi"),("iram","IRAM • Dahili bellek"))):val(media,i,key,label)
+         self.media_hint=QLabel("Diğer medya sayaçları ayrıntılı modda açılır.");self.media_hint.setWordWrap(True);media.addWidget(self.media_hint,6,0,1,3)
+         batt=box("Pil ve güç",1,2);bar(batt,0,"battery","Pil seviyesi");val(batt,1,"battery_temp","Pil sıcaklığı");val(batt,2,"voltage","Voltaj / akım");val(batt,3,"charge","Pil kapasitesi");val(batt,4,"cycles","Şarj döngüsü");val(batt,5,"usb","USB güç");val(batt,6,"pmic","Güç yongası");val(batt,7,"charger","Şarj devresi")
+-        foot=QHBoxLayout();self.versions=QLabel("Grafik: "+graphics_driver()+"  |  Kernel: "+platform.release());self.versions.setTextFormat(Qt.PlainText);foot.addWidget(self.versions,1);close=QPushButton("Kapat");close.clicked.connect(self.close);foot.addWidget(close);root.addLayout(foot)
++        foot=QHBoxLayout();self.versions=QLabel("Grafik: "+graphics_driver()+"  |  Kernel: "+platform.release());self.versions.setTextFormat(Qt.TextFormat.PlainText);foot.addWidget(self.versions,1);close=QPushButton("Kapat");close.clicked.connect(self.close);foot.addWidget(close);root.addLayout(foot)
+         self.set_mode_layout(False);self.timer=QTimer(self);self.timer.timeout.connect(self.refresh);self.timer.start(1000);self.refresh()
+     def set_mode_layout(self,detailed):
+         cpu,cpu_grid=self.boxes["İşlemci (CPU)"];gpu,gpu_grid=self.boxes["Grafik ve bellek denetleyicisi"]
+@@ -266,10 +266,10 @@
+     if os.geteuid()==0:raise SystemExit("Bu pencere yönetici yetkisi gerektirmez.")
+     a=QApplication(sys.argv[:1]);a.setApplicationName("Tegra İstatistikleri");w=Panel()
+     if len(sys.argv)==3 and sys.argv[1]=="--render":
+-        w.setAttribute(Qt.WA_DontShowOnScreen,True);w.show()
++        w.setAttribute(Qt.WidgetAttribute.WA_DontShowOnScreen,True);w.show()
+         def finish():
+             w.grab().save(sys.argv[2]);a.quit()
+         QTimer.singleShot(2000,finish)
+     else:w.show()
+-    return a.exec_()
++    return a.exec()
+ if __name__=="__main__":raise SystemExit(main())

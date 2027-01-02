@@ -1,0 +1,93 @@
+--- a/usr/libexec/switch-r2c-qt
++++ b/usr/libexec/switch-r2c-qt
+@@ -6,9 +6,9 @@
+ import re
+ import subprocess
+ from pathlib import Path
+-from PyQt5.QtCore import Qt,QSize
+-from PyQt5.QtGui import QIcon
+-from PyQt5.QtWidgets import (QApplication,QDialog,QVBoxLayout,QHBoxLayout,QLabel,
++from PyQt6.QtCore import Qt,QSize
++from PyQt6.QtGui import QIcon
++from PyQt6.QtWidgets import (QApplication,QDialog,QVBoxLayout,QHBoxLayout,QLabel,
+     QListWidget,QListWidgetItem,QDialogButtonBox,QPushButton,QFrame,QMessageBox)
+ TITLE="Yeniden Başlat"
+ TOP=[
+@@ -79,12 +79,12 @@
+         heading.addWidget(icon)
+         v=QVBoxLayout();self.heading=QLabel("Yeniden Başlat");f=self.heading.font();f.setPointSize(f.pointSize()+5);f.setBold(True);self.heading.setFont(f);v.addWidget(self.heading)
+         self.subtitle=QLabel("Yeniden başlatılacak hedefi seçin.");v.addWidget(self.subtitle);heading.addLayout(v,1);layout.addLayout(heading)
+-        self.list=QListWidget();self.list.setIconSize(QSize(22,22));self.list.setSpacing(1);self.list.setSelectionMode(QListWidget.SingleSelection)
++        self.list=QListWidget();self.list.setIconSize(QSize(22,22));self.list.setSpacing(1);self.list.setSelectionMode(QListWidget.SelectionMode.SingleSelection)
+         self.list.currentItemChanged.connect(self.update_buttons);self.list.itemDoubleClicked.connect(lambda _:self.next())
+         layout.addWidget(self.list,1)
+         self.detail=QLabel("");self.detail.setWordWrap(True);layout.addWidget(self.detail)
+         btn=QDialogButtonBox()
+-        self.back=btn.addButton("Vazgeç",QDialogButtonBox.RejectRole);self.ok=btn.addButton("Devam",QDialogButtonBox.AcceptRole)
++        self.back=btn.addButton("Vazgeç",QDialogButtonBox.ButtonRole.RejectRole);self.ok=btn.addButton("Devam",QDialogButtonBox.ButtonRole.AcceptRole)
+         self.back.clicked.connect(self.go_back);self.ok.clicked.connect(self.next);self.ok.setDefault(True);layout.addWidget(btn)
+         self.show_page("top")
+     def show_page(self,page):
+@@ -98,17 +98,17 @@
+         self.subtitle.setText({"top":"Yeniden başlatılacak hedefi seçin.","ums":"USB üzerinden açılacak depolamayı seçin.","launch":"Hekate ana açılış girişleri","more":"SD karttaki diğer yapılandırmalar"}[page])
+         for key,label,desc,icon in data:
+             item=QListWidgetItem(QIcon(str(Path("/usr/share/icons") / ("breeze-dark" if self.palette().window().color().lightness()<128 else "breeze") / ("devices" if icon.startswith(("drive-","media-flash-")) else "actions") / "22" / (icon+".svg"))) if (Path("/usr/share/icons") / ("breeze-dark" if self.palette().window().color().lightness()<128 else "breeze") / ("devices" if icon.startswith(("drive-","media-flash-")) else "actions") / "22" / (icon+".svg")).exists() else QIcon.fromTheme(icon),label)
+-            item.setData(Qt.UserRole,(key,label,desc));item.setSizeHint(QSize(0,44))
++            item.setData(Qt.ItemDataRole.UserRole,(key,label,desc));item.setSizeHint(QSize(0,44))
+             self.list.addItem(item)
+         self.back.setText("Vazgeç" if page=="top" else "Geri")
+         self.detail.setText("USB depolama verileri bilgisayarınıza açar." if page=="ums" else "Bu listede giriş bulunamadı." if not data else "")
+         self.list.setCurrentRow(0 if data else -1);self.update_buttons()
+     def update_buttons(self,*_):
+-        current=self.list.currentItem();key=current.data(Qt.UserRole)[0] if current else None
++        current=self.list.currentItem();key=current.data(Qt.ItemDataRole.UserRole)[0] if current else None
+         if not hasattr(self,"ok"):return
+         self.ok.setEnabled(current is not None)
+         if current:
+-            self.detail.setText(current.data(Qt.UserRole)[2]+(" • USB üzerinden veri erişimi açılır." if self.page=="ums" else ""))
++            self.detail.setText(current.data(Qt.ItemDataRole.UserRole)[2]+(" • USB üzerinden veri erişimi açılır." if self.page=="ums" else ""))
+         self.ok.setText("Devam" if self.page=="top" and key in ("launch","more","ums") else "Yeniden Başlat")
+     def go_back(self):
+         if self.page=="top":self.reject()
+@@ -116,7 +116,7 @@
+     def next(self):
+         cur=self.list.currentItem()
+         if cur is None:return
+-        key,label,_=cur.data(Qt.UserRole)
++        key,label,_=cur.data(Qt.ItemDataRole.UserRole)
+         if self.page=="top" and key in ("launch","more","ums"):
+             self.show_page(key);return
+         self.selected=(self.page,key,label)
+@@ -130,11 +130,11 @@
+     def confirm_target(self,label):
+         text=f"{label} hedefine yeniden başlatılsın mı?\n\nÖnce açık çalışmalarınızı kaydedin."
+         if self.page=="ums":text+="\n\nSeçili depolama bilgisayara açılır. Sadece güvenilir bir bilgisayara bağlayın."
+-        msg=QMessageBox(QMessageBox.Question,TITLE,text,QMessageBox.NoButton,self)
+-        msg.setTextFormat(Qt.PlainText)
+-        no=msg.addButton("Vazgeç",QMessageBox.RejectRole)
+-        yes=msg.addButton("Yeniden Başlat",QMessageBox.AcceptRole)
+-        msg.setDefaultButton(no);msg.setEscapeButton(no);msg.exec_()
++        msg=QMessageBox(QMessageBox.Icon.Question,TITLE,text,QMessageBox.StandardButton.NoButton,self)
++        msg.setTextFormat(Qt.TextFormat.PlainText)
++        no=msg.addButton("Vazgeç",QMessageBox.ButtonRole.RejectRole)
++        yes=msg.addButton("Yeniden Başlat",QMessageBox.ButtonRole.AcceptRole)
++        msg.setDefaultButton(no);msg.setEscapeButton(no);msg.exec()
+         return msg.clickedButton()==yes
+ def main():
+     if os.geteuid()==0:raise SystemExit("R2C arayüzünü normal kullanıcı olarak çalıştırın.")
+@@ -144,7 +144,7 @@
+     mock=MockBackend() if render else None
+     dlg=R2C(mock,confirm=(lambda _:True) if render else None)
+     if len(sys.argv)>1 and sys.argv[1]=="--render":
+-        out=Path(sys.argv[2]);out.mkdir(exist_ok=True,parents=True);dlg.setAttribute(Qt.WA_DontShowOnScreen,True)
++        out=Path(sys.argv[2]);out.mkdir(exist_ok=True,parents=True);dlg.setAttribute(Qt.WidgetAttribute.WA_DontShowOnScreen,True)
+         for page in ("top","ums"):
+             dlg.show_page(page);dlg.show();app.processEvents();dlg.grab().save(str(out/("r2c-"+page+".png")))
+         # exercise navigation without dispatch or confirmation
+@@ -152,5 +152,5 @@
+         dlg.go_back();assert dlg.page=="top";dlg.list.setCurrentRow(1);dlg.next();assert dlg.page=="more";assert dlg.ok.isEnabled();dlg.next();assert mock.calls==[("more","self:1:1","a"*64)]
+         print("PASS: Qt menu, UMS navigation, dynamic boot list, confirmed dispatch to mock")
+         return 0
+-    return dlg.exec_()
++    return dlg.exec()
+ if __name__=="__main__":raise SystemExit(main())
