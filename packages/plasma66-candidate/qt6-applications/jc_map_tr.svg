@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+<title>Joy-Con Tuş Yardımı</title>
+<rect width="1280" height="720" fill="#212121"/>
+<g stroke="#131313" stroke-width="2" stroke-linejoin="round">
+  <path fill="#464a4d" d="M227 194Q251 135 318 135H345V143H318Q265 143 234 197Z"/>
+  <path fill="#44494d" d="M370 165H385V234L379 242V286H369V452H380V519H369Z"/>
+  <path fill="#00b9d8" d="M370 140H320C267 140 225 181 225 235V496C225 548 268 586 320 586H370Z"/>
+  <rect x="335" y="181" width="24" height="8" fill="#41484c"/>
+  <circle cx="301" cy="256" r="34" fill="#414649"/>
+  <circle cx="301" cy="256" r="24" fill="#494f53"/>
+  <path fill="none" d="M301 222V232M301 280V290M267 256H277M325 256H335"/>
+  <g fill="#43494d">
+    <circle cx="301" cy="348" r="16"/><circle cx="268" cy="381" r="16"/><circle cx="334" cy="381" r="16"/><circle cx="301" cy="414" r="16"/>
+    <rect x="313" y="453" width="26" height="27" rx="4"/>
+  </g>
+  <g fill="#171b1d" stroke="none"><path d="M301 337l-8 14h16zM257 381l14-8v16zM345 381l-14-8v16zM301 425l-8-14h16z"/><circle cx="326" cy="466" r="9"/></g>
+  <path fill="#34383c" d="M478 222H465Q452 226 454 259Q455 288 472 290H480Z"/>
+  <path fill="#00b9d8" d="M507 140H518Q543 140 543 168V180Q561 180 575 181L544 220V565Q542 587 519 587H505Q482 587 482 563V166Q482 140 507 140Z"/>
+  <path fill="#45494c" d="M536 147Q551 151 573 157L575 180Q551 178 542 168Z"/>
+  <rect x="491" y="165" width="41" height="378" rx="5" fill="#43484c"/>
+  <rect x="504" y="241" width="16" height="38" rx="5" fill="#aaa7a7"/>
+  <rect x="504" y="422" width="16" height="36" rx="5" fill="#aaa7a7"/>
+  <rect x="498" y="472" width="26" height="66" rx="4" fill="#24282a"/>
+  <circle cx="512" cy="390" r="6" fill="#252a2b"/>
+  <g fill="#a3e6f7"><rect x="508" y="307" width="8" height="8" rx="2"/><rect x="508" y="325" width="8" height="8" rx="2"/><rect x="508" y="343" width="8" height="8" rx="2"/><rect x="508" y="361" width="8" height="8" rx="2"/></g>
+  <path fill="#484d50" d="M501 478H521L511 494Z M501 497H521L511 513Z M501 516H521L511 532Z"/>
+  <path fill="#ff5b50" d="M781 140H793Q805 140 806 166V563Q806 587 783 587H771Q745 587 745 565V221L712 181H745V169Q745 140 772 140Z"/>
+  <path fill="#45494c" d="M745 147Q728 150 713 158L711 179Q732 177 745 168Z"/>
+  <path fill="#34383c" d="M807 344H821Q834 348 835 376Q833 406 821 410H808Z"/>
+  <rect x="755" y="165" width="40" height="378" rx="5" fill="#43484c"/>
+  <rect x="768" y="241" width="16" height="38" rx="5" fill="#aaa7a7"/>
+  <rect x="768" y="422" width="16" height="36" rx="5" fill="#aaa7a7"/>
+  <rect x="762" y="472" width="26" height="66" rx="4" fill="#24282a"/>
+  <circle cx="775" cy="390" r="6" fill="#252a2b"/>
+  <g fill="#a3e6f7"><rect x="771" y="307" width="8" height="8" rx="2"/><rect x="771" y="325" width="8" height="8" rx="2"/><rect x="771" y="343" width="8" height="8" rx="2"/><rect x="771" y="361" width="8" height="8" rx="2"/></g>
+  <path fill="#484d50" d="M765 478H785L775 494Z M765 497H785L775 513Z M765 516H785L775 532Z"/>
+  <path fill="#464a4d" d="M930 135H961Q1028 135 1052 194L1046 197Q1017 143 961 143H930Z"/>
+  <path fill="#44494d" d="M905 165H890V234L896 242V286H905V452H895V519H905Z"/>
+  <path fill="#ff5b50" d="M905 140H960C1013 140 1050 181 1050 235V496C1050 548 1007 586 960 586H905Z"/>
+  <path fill="#45494c" d="M924 173H932V181H940V189H932V197H924V189H916V181H924Z"/>
+  <g fill="#43494d"><circle cx="973" cy="221" r="16"/><circle cx="940" cy="254" r="16"/><circle cx="1006" cy="254" r="16"/><circle cx="973" cy="287" r="16"/><circle cx="973" cy="377" r="34"/><circle cx="973" cy="377" r="24" fill="#494f53"/><circle cx="948" cy="460" r="18"/><circle cx="948" cy="460" r="13" fill="#2e3336"/></g>
+  <path fill="none" d="M973 343V353M973 401V411M939 377H949M997 377H1007"/>
+  <path fill="#171b1d" stroke="none" d="M935 458l13-11 13 11h-4v10h-8v-7h-4v7h-6v-10z"/>
+</g>
+<g font-family="sans-serif" font-size="18" font-weight="bold" text-anchor="middle" fill="#191919">
+<text x="512" y="266" transform="rotate(90 512 260)">SL</text><text x="512" y="447" transform="rotate(90 512 440)">SR</text>
+<text x="776" y="266" transform="rotate(90 776 260)">SR</text><text x="776" y="447" transform="rotate(90 776 440)">SL</text>
+</g>
+<g text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="bold" fill="#fff">
+<text x="973" y="229">X</text><text x="940" y="262">Y</text><text x="1006" y="262">A</text><text x="973" y="295">B</text>
+</g>
+<g stroke="#e0e0e0" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M123 156H253"/><path d="M394 129L347 174"/><path d="M556 131V151"/><path d="M720 131V151"/>
+<path d="M883 117L919 167"/><path d="M1026 156H1166"/><path d="M119 254H300"/>
+<path d="M136 310H242L278 278"/><path d="M974 377L990 364H1178"/>
+<path d="M998 403L1010 420H1160"/><path d="M326 484V509L144 616"/>
+</g>
+<g font-family="sans-serif" font-size="23" fill="#f2f2f2">
+<text x="123" y="119">Önceki</text><text x="123" y="146">Sayfa yukarı</text>
+<text x="363" y="94">Ekranı</text><text x="363" y="121">döndür</text>
+<text x="496" y="122">Sağ tıklama</text><text x="673" y="122">Sol tıklama</text>
+<text x="884" y="45" text-anchor="middle">Ekran klavyesini</text><text x="884" y="73" text-anchor="middle">aç / göster / gizle</text>
+<text x="1050" y="119">Sonraki</text><text x="1050" y="146">Sayfa aşağı</text>
+<text x="117" y="226" text-anchor="end" font-size="22">Büyük harf</text><text x="117" y="248" text-anchor="end" font-size="22">kilidi</text>
+<text x="134" y="302">Fare</text>
+<text x="205" y="387">Sol</text><text x="376" y="387">Sağ</text>
+<text x="855" y="241" text-anchor="middle" font-size="22">Görev</text><text x="855" y="268" text-anchor="middle" font-size="22">değiştir</text>
+<text x="1055" y="259">Enter</text><text x="1054" y="356">Orta tıklama</text><text x="1073" y="412">Kaydırma</text>
+<text x="63" y="644">Tuş eşlemesini</text><text x="63" y="671">aç / kapat</text>
+<text x="290" y="625" font-size="18">Joy-Con'u oyun veya emülatörde kullanırken eşlemeyi kapatın.</text>
+<text x="290" y="650" font-size="18">Eşlenen tuşlar ile ham oyun kumandası tuşları arasında geçiş yapar.</text>
+</g>
+<g font-family="sans-serif" font-size="22" font-weight="bold" text-anchor="middle" fill="#102126">
+<text x="301" y="325">Yukarı</text><text x="301" y="449">Aşağı</text>
+</g>
+<g font-family="sans-serif" font-size="22" font-weight="bold" text-anchor="middle" fill="#241513">
+<text x="973" y="196">Esc</text><text x="973" y="323">Geri sil</text><text x="969" y="506">Meta tuşu</text>
+</g>
+</svg>
