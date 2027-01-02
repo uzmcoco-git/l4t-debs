@@ -47,10 +47,18 @@ cmake -S mpvqt-1.2.0 -B "$out/build-mpvqt" "${common[@]}" -DBUILD_EXAMPLES=OFF 2
 cmake --build "$out/build-mpvqt" --parallel 3 2>&1 |tee "$out/mpvqt-build.log"
 DESTDIR="$out/haruna-root" cmake --install "$out/build-mpvqt"
 sudo cp -a "$out/haruna-root/opt/." /opt/
-# The actual Switch media config defaults to vaapi; expose the same editable default.
+# Tegra L4T FFmpeg already provides dedicated NVV4L2 decoders. Prefer these
+# for supported codecs and keep the normal software fallback for others.
 python3 - <<'PY'
 from pathlib import Path
-p=Path('haruna-1.9.0/src/settings/playbacksettings.kcfg');s=p.read_text();a='<entry name="HWDecoding" type="String">\n      <default>auto</default>';assert s.count(a)==1;p.write_text(s.replace(a,a.replace('>auto<','>vaapi<')))
+root=Path('haruna-1.9.0/src');decoders='lavc:h264_nvv4l2,lavc:hevc_nvv4l2,lavc:mpeg2_nvv4l2,lavc:mpeg4_nvv4l2,lavc:vp8_nvv4l2,lavc:vp9_nvv4l2,'
+p=root/'settings/playbacksettings.kcfg';s=p.read_text();a='<entry name="HWDecoding" type="String">\n      <default>auto</default>';assert s.count(a)==1;p.write_text(s.replace(a,a.replace('>auto<','>nvv4l2<')))
+for f in ('mpv/mpvitem.cpp','mpv/mpvpreview.cpp'):
+ p=root/f;s=p.read_text();a='    setProperty(MpvProperties::self()->HardwareDecoding, PlaybackSettings::hWDecoding());';assert s.count(a)==1
+ s=s.replace(a,'    const bool tegraDecoding = PlaybackSettings::hWDecoding() == u"nvv4l2"_s;\n    setProperty(u"vd"_s, tegraDecoding ? u"'+decoders+'"_s : u""_s);\n    setProperty(MpvProperties::self()->HardwareDecoding, tegraDecoding ? u"no"_s : PlaybackSettings::hWDecoding());');p.write_text(s)
+p=root/'qml/Main.qml';s=p.read_text();a='            mpv.setProperty(MpvProperties.HardwareDecoding, PlaybackSettings.hWDecoding)';assert s.count(a)==1
+s=s.replace(a,'            const tegra = PlaybackSettings.hWDecoding === "nvv4l2";\n            mpv.setProperty("vd", tegra ? "'+decoders+'" : "");\n            mpv.setProperty(MpvProperties.HardwareDecoding, tegra ? "no" : PlaybackSettings.hWDecoding)');p.write_text(s)
+p=root/'qml/Settings/PlaybackSettings.qml';s=p.read_text();a='                    ListElement { key: "vaapi"; }';assert s.count(a)==1;s=s.replace(a,'                    ListElement { key: "nvv4l2"; }\n'+a);p.write_text(s)
 PY
 cmake -S haruna-1.9.0 -B "$out/build-haruna" "${common[@]}" 2>&1 |tee "$out/haruna-configure.log"
 cmake --build "$out/build-haruna" --parallel 3 2>&1 |tee "$out/haruna-build.log"
@@ -66,10 +74,10 @@ sudo cp -a "$out/haruna-root/opt/." /opt/
 sudo cp -a "$out/elisa-root/opt/." /opt/
 for app in haruna elisa; do
   pkgroot="$out/$app-root"; pkg=switch-plasma66-$app
-  ver=1.9.0-1+24.04; [[ $app == haruna ]] || ver=25.12.4-1+24.04
+  ver=1.9.0-2+24.04; [[ $app == haruna ]] || ver=25.12.4-1+24.04
   mkdir -p "$pkgroot/DEBIAN" "$out/deps-$app/debian"
   cp "$core/private-shlibs.local" "$out/deps-$app/debian/shlibs.local"
-  echo 'libMpvQt 3 switch-plasma66-haruna (= 1.9.0-1+24.04)' >>"$out/deps-$app/debian/shlibs.local"
+  echo 'libMpvQt 3 switch-plasma66-haruna (= 1.9.0-2+24.04)' >>"$out/deps-$app/debian/shlibs.local"
   echo 'libelisaLib 0 switch-plasma66-elisa (= 25.12.4-1+24.04)' >>"$out/deps-$app/debian/shlibs.local"
   printf 'Source: %s\nSection: kde\nPriority: optional\nMaintainer: Switch L4T Packaging <packages@localhost>\nStandards-Version: 4.6.2\n\nPackage: %s\nArchitecture: arm64\nDescription: Native Qt6 application\n' "$pkg" "$pkg" >"$out/deps-$app/debian/control"
   python3 - "$pkgroot" "$out" "$app" "$pkg" "$ver" "$gm" "$p" "$e" "$h" "$kf" "$qt" "$wl" <<'PY'
