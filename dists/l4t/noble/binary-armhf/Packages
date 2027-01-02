@@ -1,5 +1,5 @@
 Package: switch-joystick-mouse
-Version: 1.2-3
+Version: 1.2-4
 Architecture: all
 Priority: required
 Pre-Depends: xserver-xorg-input-joystick (>= 2:1.6.4)
@@ -11,11 +11,11 @@ Standards-Version: 4.1.2
 Description: Mouse/Keyboard mappings for Nintendo Switch
  Add supports for mapping Joycon/Procon/Xbox/PS/GC to Mouse/Keyboard.
  Automatically save changed calibration, restore at login and reset to driver defaults.
-Filename: pool/noble/main/s/switch-joystick-mouse/switch-joystick-mouse_1.2-3_all.deb
-Size: 7648
-MD5sum: ad2717fe277dc733a44705e501aac354
-SHA1: 5f16a2677f6e238a8a081ed1b23c0425e11b9c50
-SHA256: c5f2794eef2f6b513b3402c59a71d8f971d4be09118a3d357cc2058135ffa694
+Filename: pool/noble/main/s/switch-joystick-mouse/switch-joystick-mouse_1.2-4_all.deb
+Size: 8564
+MD5sum: a022139842e77c3201e0eb4b5a4c20c4
+SHA1: 97f616111e6bfe17af665ba0c260baf97fb2cd3b
+SHA256: ab8ae09ee778e680113681c5c4612a1d22fce87081c40687b4c62945fe309c2d
 
 Package: switch-bsp
 Version: 5.1.2-46+24.04
