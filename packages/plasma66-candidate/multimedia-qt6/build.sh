@@ -70,6 +70,7 @@ for app in haruna elisa; do
   mkdir -p "$pkgroot/DEBIAN" "$out/deps-$app/debian"
   cp "$core/private-shlibs.local" "$out/deps-$app/debian/shlibs.local"
   echo 'libMpvQt 3 switch-plasma66-haruna (= 1.9.0-1+24.04)' >>"$out/deps-$app/debian/shlibs.local"
+  echo 'libelisaLib 0 switch-plasma66-elisa (= 25.12.4-1+24.04)' >>"$out/deps-$app/debian/shlibs.local"
   printf 'Source: %s\nSection: kde\nPriority: optional\nMaintainer: Switch L4T Packaging <packages@localhost>\nStandards-Version: 4.6.2\n\nPackage: %s\nArchitecture: arm64\nDescription: Native Qt6 application\n' "$pkg" "$pkg" >"$out/deps-$app/debian/control"
   python3 - "$pkgroot" "$out" "$app" "$pkg" "$ver" "$gm" "$p" "$e" "$h" "$kf" "$qt" "$wl" <<'PY'
 import pathlib,subprocess,sys
