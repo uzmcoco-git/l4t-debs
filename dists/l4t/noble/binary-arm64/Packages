@@ -1,5 +1,5 @@
 Package: switch-joystick-mouse
-Version: 1.2-4
+Version: 1.2-5
 Architecture: all
 Priority: required
 Pre-Depends: xserver-xorg-input-joystick (>= 2:1.6.4)
@@ -11,11 +11,11 @@ Standards-Version: 4.1.2
 Description: Mouse/Keyboard mappings for Nintendo Switch
  Add supports for mapping Joycon/Procon/Xbox/PS/GC to Mouse/Keyboard.
  Automatically save changed calibration, restore at login and reset to driver defaults.
-Filename: pool/noble/main/s/switch-joystick-mouse/switch-joystick-mouse_1.2-4_all.deb
+Filename: pool/noble/main/s/switch-joystick-mouse/switch-joystick-mouse_1.2-5_all.deb
 Size: 8564
-MD5sum: a022139842e77c3201e0eb4b5a4c20c4
-SHA1: 97f616111e6bfe17af665ba0c260baf97fb2cd3b
-SHA256: ab8ae09ee778e680113681c5c4612a1d22fce87081c40687b4c62945fe309c2d
+MD5sum: 976e780757c155f7ed450504f8211c06
+SHA1: eada1048753a68c3e2d44864e1dc15392e408f4a
+SHA256: 95aa4512ff98e281905fd30346cb56946fb7adf8647adcc52741c7d907b85768
 
 Package: switch-bsp
 Version: 5.1.2-46+24.04
@@ -37,7 +37,7 @@ SHA1: 0cab3f6e1c5d85238516baf1aede24a6406150e9
 SHA256: 2196cb65462b0dedea07a94f2ed6819da445ab32e8e3a5a35f48a1c85a2223de
 
 Package: switch-kde
-Version: 1.0-17+24.04
+Version: 1.0-18+24.04
 Architecture: arm64
 Maintainer: theofficialgman <dofficialgman@gmail.com>
 Depends: plasma-desktop, sddm, switch-sddm-rule, onboard, plasma-discover-backend-flatpak, fuse3, libfuse2, wireplumber, pipewire, pipewire-audio
@@ -46,11 +46,11 @@ Section: embedded
 Priority: required
 Homepage: https://gitlab.com/switchroot
 Description: Metapackage for KDE only Nintendo Switch configuration packages
-Filename: pool/noble/s/switch-kde/switch-kde_1.0-17+24.04_arm64.deb
-Size: 2090660
-MD5sum: 6fd31583500293ab2e9d1a07c362d74c
-SHA1: 646e746350be5c3ae05553e99854e97ad2530da5
-SHA256: 2a76178b68ea9fcb92906ba402861644f13eb9561557b1ac4340885c2b8daa67
+Filename: pool/noble/s/switch-kde/switch-kde_1.0-18+24.04_arm64.deb
+Size: 2100358
+MD5sum: 5d52fd2e81bcae1911560eed7bd72190
+SHA1: f6e4dfdff4605969ce2257e1c91a1fd7d984d910
+SHA256: 0d8cfa16247a09850294ba05a86e65750f7aeaab2e0b25a1ceceea119b7b3655
 
 Package: switch-l4t-configs
 Version: 1.5-28+24.04
