@@ -68,6 +68,8 @@ def main():
     print("Plasma keyboard shortcut ready", flush=True)
     try:
         while running:
+            if child is not None and child.poll() is not None:
+                child = None
             if not d.pending_events():
                 select.select([d.fileno()], [], [], 0.25)
             while d.pending_events():
