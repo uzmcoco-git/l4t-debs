@@ -1,0 +1,27 @@
+name: Noble ARM64 Qt6 SDDM candidate
+on:
+  push:
+    branches: [candidate/plasma66-noble]
+    paths:
+      - '.github/workflows/plasma66-sddm-qt6.yml'
+      - 'packages/plasma66-candidate/sddm-qt6/**'
+permissions:
+  contents: read
+jobs:
+  build:
+    if: github.repository == 'uzmcoco-git/l4t-debs' && github.ref == 'refs/heads/candidate/plasma66-noble'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Build Ubuntu SDDM with Qt6 and verify isolated greeter
+        run: bash packages/plasma66-candidate/sddm-qt6/build.sh "$RUNNER_TEMP/sddm-out"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: plasma66-sddm-qt6-review
+          path: ${{ runner.temp }}/sddm-out/
+          retention-days: 14
+          if-no-files-found: error
