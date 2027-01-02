@@ -1,0 +1,41 @@
+name: Native Qt6 Switch multimedia candidate
+on:
+  push:
+    branches: [candidate/plasma66-noble]
+    paths:
+      - '.github/workflows/plasma66-multimedia-qt6.yml'
+      - 'packages/plasma66-candidate/multimedia-qt6/**'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  build:
+    if: github.repository == 'uzmcoco-git/l4t-debs' && github.ref == 'refs/heads/candidate/plasma66-noble'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install accepted private Qt6/KF6 SDK and multimedia development dependencies
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ $(uname -m) == aarch64 && $(dpkg --print-architecture) == arm64 ]]
+          . /etc/os-release; [[ "$ID:$VERSION_CODENAME" == ubuntu:noble ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18333929278/zip" > "$RUNNER_TEMP/core.zip"
+          echo "975ff21b0d368b388a746e6b8a5e5d0c90e612c718f414a9d46ea5db8349fbe3  $RUNNER_TEMP/core.zip" |sha256sum -c -
+          mkdir "$RUNNER_TEMP/core"; unzip -q "$RUNNER_TEMP/core.zip" -d "$RUNNER_TEMP/core"
+          (cd "$RUNNER_TEMP/core"; sha256sum -c SHA256SUMS)
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends "$RUNNER_TEMP/core/"*.deb gcc-14 g++-14 ninja-build pkg-config libdrm-dev libudev-dev libusb-1.0-0-dev libgl-dev libegl-dev libwayland-dev libxkbcommon-dev libx11-dev libxcb1-dev libxkbcommon-x11-dev gettext libxml2-utils libxml2-dev libssl-dev libcap-dev libmpv-dev libavcodec-dev libavformat-dev libavutil-dev libswscale-dev libgl1-mesa-dri ffmpeg yt-dlp xvfb xauth xdotool dbus-x11
+      - name: Authenticate source, build and test Haruna and Elisa
+        run: bash packages/plasma66-candidate/multimedia-qt6/build.sh "$RUNNER_TEMP/core" "$RUNNER_TEMP/media-out"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: plasma66-multimedia-qt6-review
+          path: ${{ runner.temp }}/media-out/
+          retention-days: 14
+          if-no-files-found: error
