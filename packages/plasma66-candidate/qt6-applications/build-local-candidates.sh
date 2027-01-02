@@ -16,12 +16,14 @@ for n in bsp configs joy; do dpkg-deb -R "${!n}" "$work/$n"; done
 (cd "$work/bsp"; patch --batch --forward -p1 <"$here/switch-bsp-indicator.patch")
 (cd "$work/configs"; patch --batch --forward -p1 <"$here/switch-r2c-qt.patch"; patch --batch --forward -p1 <"$here/switch-tegra-stats.patch")
 python3 "$here/prepare-calibration-integration.py" "$work/bsp/usr/libexec/switch-bsp-indicator"
+python3 "$here/prepare-joycon-guide-tr.py" "$work/bsp"
+python3 "$here/prepare-r2c-auth-localization.py" "$work/configs/usr/libexec/switch-r2c-qt"
 python3 "$here/../qt6-joystick/prepare.py" "$work/joy"
 python3 - "$work" <<'PY'
 from pathlib import Path
 import sys
 w=Path(sys.argv[1])
-for n,old,new in [('bsp','5.1.2-46+24.04','5.1.2-47+24.04'),('configs','1.5-28+24.04','1.5-29+24.04')]:
+for n,old,new in [('bsp','5.1.2-46+24.04','5.1.2-48+24.04'),('configs','1.5-28+24.04','1.5-30+24.04')]:
  p=w/n/'DEBIAN/control';s=p.read_text();assert f'Version: {old}' in s
  p.write_text(s.replace(f'Version: {old}',f'Version: {new}').replace('python3-pyqt5','python3-pyqt6'))
 p=w/'bsp/DEBIAN/postinst';s=p.read_text()
@@ -29,7 +31,7 @@ assert s.startswith('#!/bin/bash\n') and 'Extracting kernel modules and firmware
 # The boot/module payload is byte-identical to the exact tested 46 package.
 # Only that upgrade may skip boot copying and module replacement.
 p.write_text(s.replace('#!/bin/bash\n','''#!/bin/bash
-if [[ "${1:-}" = configure && "${2:-}" = 5.1.2-46+24.04 ]]; then
+if [[ "${1:-}" = configure && ( "${2:-}" = 5.1.2-46+24.04 || "${2:-}" = 5.1.2-47+24.04 ) ]]; then
     echo "switch-bsp: Qt6 frontend-only upgrade; existing bootstack and kernel preserved."
     exit 0
 fi
