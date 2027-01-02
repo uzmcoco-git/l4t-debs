@@ -1,0 +1,70 @@
+name: Verify native Qt tray candidate
+on:
+  push:
+    branches: [candidate/qt-tray-noble]
+    paths:
+      - 'packages/qt-tray-candidate/**'
+      - '.github/workflows/qt-tray-candidate.yml'
+permissions:
+  contents: write
+jobs:
+  verify-build:
+    if: github.repository == 'uzmcoco-git/l4t-debs' && github.ref == 'refs/heads/candidate/qt-tray-noble'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install native Noble arm64 Qt5 test and package tools
+        run: |
+          set -euo pipefail
+          test "$(dpkg --print-architecture)" = arm64
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends python3-pyqt5 python3-pyqt5.qtsvg xvfb xauth zstd binutils breeze-icon-theme
+          apt-cache policy python3-pyqt5 python3-pyqt5.qtsvg
+      - name: Verify exact baseline and vendor assets
+        run: |
+          set -euo pipefail
+          base=pool/noble/s/switch-bsp/switch-bsp_5.1.2-39+24.04_all.deb
+          echo "aa7f9b03ec7490fe33734b415444273bfc9faa31a4eb7f088f60c0e836993301  $base" | sha256sum -c
+          dir=packages/qt-tray-candidate
+          mkdir -p "$dir/verification"
+          dpkg-deb --fsys-tarfile "$base" | tar -xOf - ./usr/share/nvpmodel_indicator/jc_map.png > "$dir/verification/jc_map.png"
+      - name: Test both Qt entrypoint roles with no hardware writes
+        run: |
+          set -euo pipefail
+          dir=packages/qt-tray-candidate
+          mkdir -p "$RUNNER_TEMP/qt-logs"
+          for role in power settings; do
+            xvfb-run -a /usr/bin/python3 "$dir/test_qt.py" "$role" 2>&1 | tee "$RUNNER_TEMP/qt-logs/test-qt-$role.log"
+          done
+      - name: Rebuild version 40 preserving unrelated archive members
+        run: |
+          set -euo pipefail
+          base=pool/noble/s/switch-bsp/switch-bsp_5.1.2-39+24.04_all.deb
+          /usr/bin/python3 packages/qt-tray-candidate/rebuild_candidate.py "$base" "$RUNNER_TEMP/qt-out"
+          cp "$RUNNER_TEMP/qt-logs/"* "$RUNNER_TEMP/qt-out/"
+          cd "$RUNNER_TEMP/qt-out"
+          sha256sum *.deb switch-bsp-indicator BUILD-RECEIPT.json *.log > SHA256SUMS
+          sha256sum -c SHA256SUMS
+          dpkg-deb -f *.deb Package Version Depends
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: success()
+        with:
+          name: switch-bsp-40-qt-tray-candidate
+          path: ${{ runner.temp }}/qt-out/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Stage binary only on authorized candidate branch
+        if: success()
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/candidate/qt-tray-noble
+          path=pool/noble/s/switch-bsp/switch-bsp_5.1.2-40+24.04_all.deb
+          cp "$RUNNER_TEMP/qt-out/$(basename "$path")" "$path"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- "$path"
+          if git diff --cached --quiet; then exit 0; fi
+          test "$(git diff --cached --name-only)" = "$path"
+          git commit -m "Stage native Qt tray switch-bsp 5.1.2-40 candidate"
+          git push origin HEAD:refs/heads/candidate/qt-tray-noble

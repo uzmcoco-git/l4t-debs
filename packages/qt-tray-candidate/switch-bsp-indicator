@@ -1,0 +1,367 @@
+#!/usr/bin/python3
+import sys, pathlib, os, hashlib
+titles = {"nvpmodel_apps": "Switch Ayarları", "nvpmodel": "Güç ve Fan"}
+english_titles = {"nvpmodel_apps": "Switch Settings", "nvpmodel": "Power and Fan"}
+
+def session_language(env=None):
+    """Choose Turkish only when the session’s preferred message language is Turkish."""
+    env = os.environ if env is None else env
+    effective = next((env.get(key) for key in ("LC_ALL", "LC_MESSAGES", "LANG") if env.get(key)), "")
+    def language(value):
+        return value.split(".", 1)[0].split("@", 1)[0].replace("-", "_").split("_", 1)[0].lower()
+    if language(effective) in ("c", "posix"):
+        return "en"
+    preferred = next((value for value in env.get("LANGUAGE", "").split(":") if value), effective)
+    return "tr" if language(preferred) == "tr" else "en"
+
+labels = {
+    "Power mode:": "Güç profili:", "Fan mode:": "Fan profili:",
+    "Settings:": "Ayarlar:", "Automatic profiles": "Otomatik profiller",
+    "Charging Limit:": "Şarj sınırı:", "Color Mode:": "Renk modu:",
+    "Washed Out": "Soluk", "Basic": "Temel", "Natural": "Doğal",
+    "Vivid": "Canlı", "Saturated": "Doygun", "Night Mode": "Gece modu",
+    "Apps:": "Uygulamalar:", "Tegra Stats": "Tegra İstatistikleri",
+    "Reboot 2 Config": "Başlatma yapılandırmasına dön",
+    "Joy-Con Mapping Help": "Joy-Con tuş eşleme yardımı",
+    "Joy-Con Mapping": "Joy-Con tuş eşlemesi",
+    "WARNING": "UYARI", "System reboot is required to apply changes": "Değişikliklerin uygulanması için yeniden başlatma gerekiyor.",
+    "Do you want to reboot NOW?": "Şimdi yeniden başlatmak istiyor musunuz?",
+    "Battery charging limit protection": "Pil şarj sınırı koruması",
+}
+warning_translations = {
+    "4f70473bff02c5dafe16baec6a3bd053eaf01cbca8632550b4eb8171da398beb": "Bu özellik, pil ömrünü kısaltan uzun süreli yüksek voltaja karşı pili korur.\n\nUyku sırasında şarjı da devre dışı bırakır.\n\n(Bu koruma L4T dışında çalışmaz.)",
+}
+profiles = {
+    "Console": "Konsol", "Handheld": "El tipi", "OC CPU": "İşlemci hız aşırtma",
+    "OC GPU": "Grafik hız aşırtma", "OC All": "Tümü hız aşırtmalı",
+    "Perf All": "Yüksek performans", "Perf OC All": "En yüksek performans (hız aşırtma)",
+    "Cool": "Serin", "No Limit": "Sınır yok", "Always Docked": "Sürekli dock kullanımı",
+    "High Charge": "Yüksek şarj",
+}
+def _switch_tr_profile(name):
+    return profiles.get(name, name)
+VENDOR_INDICATOR_SHA256 = "17cf4b3552de73a86f39790477d3994bf7559a96b27883b27f5ad1effb925260"
+STOCK_CONFIG_SHA256 = {
+    "140cff26e5c4496a879cc805ec679a062f65653c81b2ac535038b9f2fee948a0", # T210B01
+    "020717a189619e7e0e1d0532c047c1deda34005a3b04282cf0488bec4b948c11", # T210
+}
+POWER_CHOICES = (("5", "Perf All", "Performance", "Performans"),
+                 ("0", "Console", "Balanced", "Dengeli"),
+                 ("1", "Handheld", "Efficiency", "Verimlilik"))
+FAN_CHOICES = (("0", "Console", "Normal", "Normal"),
+               ("2", "Cool", "Cool", "Serin"),
+               ("1", "Handheld", "Quiet", "Sessiz"))
+MENU_TEXT = {
+    "en": dict(power="Power profile:", fan="Fan profile:",
+               auto="Automatic profiles", custom="Custom", unknown="Unknown",
+               failed="The requested setting could not be applied.",
+               unsupported="Custom or unsupported configuration. No setting changed.",
+               warning="Warning"),
+    "tr": dict(power="Güç profili:", fan="Fan profili:",
+               auto="Otomatik profiller", custom="Özel", unknown="Bilinmiyor",
+               failed="İstenen ayar uygulanamadı.",
+               unsupported="Özel veya desteklenmeyen yapılandırma. Ayar değiştirilmedi.",
+               warning="Uyarı"),
+}
+
+def _switch_safe_cur(backend):
+    try:
+        current = backend.cur_mode()
+        return str(current) if current is not None else None
+    except (OSError, ValueError, TypeError):
+        return None
+
+def _config_digest(lines):
+    rows = [line.strip() for line in lines
+            if line.strip() and not line.strip().startswith("#")]
+    return hashlib.sha256("\n".join(rows).encode("utf-8")).hexdigest()
+
+def _verified_config(backend):
+    """Refuse to apply choices to altered or unrecognized clock/fan config."""
+    try:
+        raw = _config_digest(backend.raw_conf)
+        path = pathlib.Path(backend.conf_path)
+        on_disk = _config_digest(path.read_text(encoding="utf-8").splitlines())
+        return raw == on_disk and raw in STOCK_CONFIG_SHA256
+    except (AttributeError, OSError, TypeError, UnicodeError, ValueError):
+        return False
+
+def _known_modes(backend, modes_method):
+    try:
+        modes = getattr(backend, modes_method)()
+        return {str(mode.id): mode.name.replace("_", " ") for mode in modes}
+    except (AttributeError, ValueError, TypeError, OSError):
+        return {}
+
+SWITCH_SVG=b'<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22">\n  <style id="current-color-scheme" type="text/css">.ColorScheme-Text { color: #232629; }</style>\n  <path class="ColorScheme-Text" fill="currentColor" fill-rule="evenodd" d="M7 2h3v18H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 1.5A3.5 3.5 0 0 0 3.5 7v8A3.5 3.5 0 0 0 7 18.5h1.5v-15H7Z"/>\n  <circle class="ColorScheme-Text" fill="currentColor" cx="6" cy="8" r="1.5"/>\n  <path class="ColorScheme-Text" fill="currentColor" fill-rule="evenodd" d="M12 2h3a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5h-3V2Zm4 9a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Z"/>\n</svg>\n\n'
+import subprocess
+from PyQt5.QtCore import Qt, QTimer, QByteArray, QLockFile, QStandardPaths, QEvent
+from PyQt5.QtGui import QIcon, QPixmap, QPainter
+from PyQt5.QtSvg import QSvgRenderer
+from PyQt5.QtWidgets import (QApplication, QSystemTrayIcon, QMenu, QActionGroup,
+                             QMessageBox, QLabel, QDialog, QVBoxLayout)
+
+VENDOR = pathlib.Path("/usr/share/nvpmodel_indicator")
+HELPER = str(VENDOR / "nvpmodel_helper.sh")
+COLOR_CHOICES = ((1, "Washed Out"), (2, "Basic"), (3, "Natural"),
+                 (4, "Vivid"), (0, "Saturated"), (5, "Night Mode"))
+EXTRA = {
+    "tr": dict(charge="Pil şarj sınırı", color="Ekran renkleri", stats="Tegra İstatistikleri",
+               reboot="Başlatma yapılandırmasına dön", help="Joy-Con tuş eşleme yardımı",
+               map="Joy-Con tuş eşlemesi", charge_message="Bu özellik, pil ömrünü kısaltan uzun süreli yüksek voltaja karşı pili korur.\n\nUyku sırasında şarjı da devre dışı bırakır.\n\n(Bu koruma L4T dışında çalışmaz.)",
+               charge_title="Pil şarj sınırı koruması"),
+    "en": dict(charge="Battery charge limit", color="Display colors", stats="Tegra Stats",
+               reboot="Reboot 2 Config", help="Joy-Con Mapping Help", map="Joy-Con Mapping",
+               charge_message="This protects battery against prolonged high voltage which decreases capacity life!\n\nIt also disables charging at sleep!\n\n(The protection does not continue outside of L4T)",
+               charge_title="Battery charging limit protection")
+}
+
+class TrayController:
+    """Both native Qt trays, using unchanged vendor backends. Reads on startup."""
+    def __init__(self, app, pm, fm, cm, language, run=subprocess.call,
+                 launch=subprocess.Popen, config_check=_verified_config, warning=None):
+        self.app, self.pm, self.fm, self.cm = app, pm, fm, cm
+        self.language, self.words, self.extra = language, MENU_TEXT[language], EXTRA[language]
+        self.run, self.launch, self.config_check = run, launch, config_check
+        self.warn = warning or self._warning
+        self.busy = False
+        self.dialog = None
+        self.pmenu, self.smenu = QMenu(), QMenu()
+        self.groups = []
+        self.power = self._group(self.pmenu, self.words["power"], [(row[0], self._label(row)) for row in POWER_CHOICES], self.select_power)
+        self.pmenu.addSeparator()
+        self.fan = self._group(self.pmenu, self.words["fan"], [(row[0], self._label(row)) for row in FAN_CHOICES], self.select_fan)
+        self.pmenu.addSeparator()
+        self.auto = self.pmenu.addAction(self.words["auto"])
+        self.auto.setCheckable(True)
+        self.auto.triggered.connect(self.select_auto)
+        self.chgmenu = self.smenu.addMenu(self.extra["charge"])
+        self.chg = self._group(self.chgmenu, None, self._charge_labels(), self.select_charge)
+        self.colmenu = self.smenu.addMenu(self.extra["color"])
+        self.color = self._group(self.colmenu, None, [(k, labels.get(v,v) if language=="tr" else v) for k,v in COLOR_CHOICES], self.select_color)
+        self.smenu.addSeparator()
+        self.stats = self.smenu.addAction(self.extra["stats"], self.stats_action)
+        self.reboot = self.smenu.addAction(self.extra["reboot"], self.reboot_action)
+        self.help = self.smenu.addAction(self.extra["help"], self.help_action)
+        self.ptray = QSystemTrayIcon()
+        self.stray = QSystemTrayIcon()
+        self.ptray.setContextMenu(self.pmenu)
+        self.stray.setContextMenu(self.smenu)
+        self.ptray.activated.connect(lambda reason: self._activate(reason,self.pmenu))
+        self.stray.activated.connect(lambda reason: self._activate(reason,self.smenu))
+        self.update_icons()
+        self._theme_filter=ThemeFilter(self)
+        self.app.installEventFilter(self._theme_filter)
+        self.pmenu.aboutToShow.connect(self.refresh)
+        self.smenu.aboutToShow.connect(self.refresh)
+        self.refresh()
+        self.timer = QTimer()
+        self.timer.timeout.connect(self.refresh)
+        self.timer.start(2000)
+    def show(self,role):
+        (self.ptray if role=="power" else self.stray).show()
+    def _activate(self, reason, menu):
+        if reason in (QSystemTrayIcon.Trigger, QSystemTrayIcon.DoubleClick):
+            from PyQt5.QtGui import QCursor
+            menu.popup(QCursor.pos())
+    def update_icons(self):
+        self.stray.setIcon(symbolic_icon(SWITCH_SVG, self.app))
+        self.ptray.setIcon(QIcon.fromTheme("speedometer", symbolic_icon(SPEED_SVG,self.app)))
+    def _label(self,row):
+        return row[3 if self.language=="tr" else 2]
+    def _warning(self,title,message):
+        QMessageBox.warning(None,title,message)
+    def _helper(self, op, *args):
+        try:
+            return self.run([HELPER,str(op),*(str(a) for a in args)])
+        except (OSError, ValueError, TypeError):
+            return None
+    def _group(self, menu, heading, rows, callback):
+        if heading:
+            title=menu.addAction(heading)
+            title.setEnabled(False)
+        group=QActionGroup(menu)
+        group.setExclusive(True)
+        self.groups.append(group)
+        result={}
+        for key, label in rows:
+            action=menu.addAction(label)
+            action.setCheckable(True)
+            group.addAction(action)
+            action.triggered.connect(lambda _checked=False, key=key: callback(key))
+            result[key]=action
+        return result
+    def _charge_labels(self):
+        try:
+            options=[]
+            for mode in self.cm.chg_modes():
+                key=str(mode.id)
+                number=int(key)
+                if not (number==0 or 45<=number<=85): continue
+                name=mode.name.replace("_"," ")
+                if self.language=="tr": name=profiles.get(name,name)
+                options.append((key,f"{100 if not number else number+5}%: {name}"))
+            return options
+        except (OSError,TypeError,ValueError,AttributeError):
+            return []
+    def _status(self):
+        pmap=_known_modes(self.pm,"power_modes")
+        fmap=_known_modes(self.fm,"fan_modes")
+        supported=self.config_check(self.pm) and self.config_check(self.fm)
+        pok=supported and all(pmap.get(r[0])==r[1] for r in POWER_CHOICES)
+        fok=supported and all(fmap.get(r[0])==r[1] for r in FAN_CHOICES)
+        pc,fc=_switch_safe_cur(self.pm),_switch_safe_cur(self.fm)
+        return pok and pc in pmap,fok and fc in fmap,pc,fc
+    def _update_group(self,actions,enabled,active):
+        # Exclusive groups can retain a stale selection unless exclusivity is temporarily disabled.
+        group=next(iter(actions.values())).actionGroup() if actions else None
+        if group: group.setExclusive(False)
+        try:
+            for key,act in actions.items():
+                act.setEnabled(bool(enabled))
+                act.setChecked(bool(enabled and key==active))
+        finally:
+            if group: group.setExclusive(True)
+    def refresh(self):
+        if self.busy:return
+        pok,fok,pc,fc=self._status()
+        self._update_group(self.power,pok,pc)
+        self._update_group(self.fan,fok,fc)
+        a=self._helper(4)
+        self.auto.setEnabled(a in (0,1) and pok and fok)
+        self.auto.setChecked(a==1)
+        self.ptray.setToolTip((titles if self.language=="tr" else english_titles)["nvpmodel"])
+        self.stray.setToolTip((titles if self.language=="tr" else english_titles)["nvpmodel_apps"])
+        chg_supported=self._helper(8)==1
+        chg_saved=self._helper(9) if chg_supported else None
+        self.chgmenu.menuAction().setVisible(chg_supported)
+        self._update_group(self.chg,chg_supported and str(chg_saved) in self.chg,str(chg_saved))
+        color_supported=self._helper(3)==1
+        color_cur=self._helper(1) if color_supported else None
+        self.colmenu.menuAction().setVisible(color_supported)
+        valid=color_cur in range(9)
+        self._update_group(self.color,color_supported and valid,5 if valid and color_cur>=5 else color_cur)
+    def _notify(self,key):
+        self.warn(self.words["warning"],self.words[key])
+    def _action(self,fn):
+        if self.busy:return
+        self.busy=True
+        try:fn()
+        except (OSError,ValueError,TypeError,AttributeError):self._notify("failed")
+        finally:
+            self.busy=False
+            self.refresh()
+    def select_power(self,key):
+        self._profile("power",key)
+    def select_fan(self,key):
+        self._profile("fan",key)
+    def _profile(self,category,key):
+        def apply():
+            pok,fok,pc,fc=self._status()
+            backend,allowed,current,ok=(self.pm,self.power,pc,pok) if category=="power" else (self.fm,self.fan,fc,fok)
+            if not ok or key not in allowed:self._notify("unsupported")
+            elif current!=key and not backend.set_mode(key,["pkexec"]): self._notify("failed")
+        self._action(apply)
+    def select_auto(self,desired):
+        def apply():
+            current=self._helper(4)
+            pok,fok,_,_=self._status()
+            if current not in (0,1) or not(pok and fok):self._notify("unsupported")
+            elif bool(current)!=desired and self._helper(5,int(desired))!=0:self._notify("failed")
+        self._action(apply)
+    def select_charge(self,key):
+        def apply():
+            if self._helper(8)!=1 or key not in dict(self._charge_labels()):
+                self._notify("unsupported");return
+            current=_switch_safe_cur(self.cm)
+            if current not in dict(self._charge_labels()):
+                self._notify("unsupported");return
+            if current==key:return
+            if key!="0":self.warn(self.extra["charge_title"],self.extra["charge_message"])
+            # Same vendor API; it returns True even on helper failure, so verify saved value.
+            if not self.cm.set_mode(key,["pkexec"]) or str(self._helper(9))!=key:self._notify("failed")
+        self._action(apply)
+    def select_color(self,key):
+        def apply():
+            if self._helper(3)!=1 or key not in self.color:
+                self._notify("unsupported");return
+            current=self._helper(1)
+            if current not in range(9):self._notify("unsupported");return
+            if current==key or (key==5 and current>=5):return
+            # Preserve vendor night mode offset, bounded to supported states.
+            target=(current or 4)+4 if key==5 else key
+            if self._helper(2,target)!=0:self._notify("failed")
+        self._action(apply)
+    def stats_action(self):
+        self._action(lambda:self.launch(["x-terminal-emulator","-e","pkexec","tegrastats-l4t"]))
+    def reboot_action(self):
+        self._action(lambda:self._reboot())
+    def _reboot(self):
+        if self.run(["pkexec","r2c"])!=0:self._notify("failed")
+    def help_action(self):
+        if self.dialog:
+            self.dialog.raise_();self.dialog.activateWindow();return
+        pix=QPixmap(str(VENDOR/"jc_map.png"))
+        if pix.isNull():self._notify("failed");return
+        screen=self.app.primaryScreen().availableGeometry()
+        self.dialog=QDialog()
+        self.dialog.setAttribute(Qt.WA_DeleteOnClose)
+        self.dialog.setWindowTitle(self.extra["map"])
+        self.dialog.destroyed.connect(lambda *_:setattr(self,"dialog",None))
+        layout=QVBoxLayout(self.dialog)
+        picture=QLabel()
+        picture.setAlignment(Qt.AlignCenter)
+        picture.setPixmap(pix.scaled(min(1280,screen.width()-48),min(720,screen.height()-80),Qt.KeepAspectRatio,Qt.SmoothTransformation))
+        layout.addWidget(picture)
+        self.dialog.show()
+from PyQt5.QtCore import QObject
+class ThemeFilter(QObject):
+    def __init__(self, controller):
+        super().__init__();self.controller=controller
+    def eventFilter(self, watched, event):
+        if event.type()==QEvent.ApplicationPaletteChange:
+            self.controller.update_icons()
+        return False
+
+def symbolic_icon(source,app):
+    # Qt SVG does not apply KDE's ColorScheme-Text CSS reliably; use its runtime palette.
+    from PyQt5.QtGui import QPalette
+    color=app.palette().color(QPalette.WindowText).name()
+    source=source.replace(b'currentColor',color.encode())
+    r=QSvgRenderer(QByteArray(source))
+    icon=QIcon()
+    for size in (16,22,24,32,48,64):
+        pix=QPixmap(size,size);pix.fill(Qt.transparent)
+        painter=QPainter(pix);r.render(painter);painter.end();icon.addPixmap(pix)
+    return icon
+
+SPEED_SVG=b'<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22"><path d="M3 17a9 9 0 1 1 16 0M11 11l5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="11" cy="11" r="1.5" fill="currentColor"/></svg>'
+
+def main(backend_module=None, controller_factory=TrayController, role=None):
+    if os.geteuid()==0:raise SystemExit("Run this desktop helper as the session user, not root.")
+    role = role or ("settings" if "--settings-tray" in sys.argv else "power")
+    if role not in ("power","settings"):raise ValueError("Invalid tray role")
+    app=QApplication([sys.argv[0]])
+    language=session_language()
+    names=titles if language=="tr" else english_titles
+    title=names["nvpmodel" if role=="power" else "nvpmodel_apps"]
+    app.setApplicationName(title)
+    app.setApplicationDisplayName(title)
+    app.setQuitOnLastWindowClosed(False)
+    runtime=QStandardPaths.writableLocation(QStandardPaths.RuntimeLocation)
+    if not runtime:raise SystemExit("No session runtime directory.")
+    lock=QLockFile(str(pathlib.Path(runtime)/f"switch-bsp-indicator-qt-{role}.lock"))
+    lock.setStaleLockTime(0)
+    if not lock.tryLock(0):return 0
+    if backend_module is None:
+        if role=="power":
+            subprocess.Popen([sys.executable, str(pathlib.Path(__file__).resolve()), "--settings-tray"])
+        import importlib
+        sys.path.insert(0,str(VENDOR))
+        backend_module=importlib.import_module("nvpmodel")
+    ctl=controller_factory(app,backend_module.nvpmodel(),backend_module.nvfmodel(),backend_module.nvcmodel(),language)
+    ctl.show(role)
+    return app.exec_()
+
+if __name__=="__main__":
+    sys.exit(main())
