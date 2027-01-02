@@ -6,19 +6,19 @@ Version: 1.0
 Architectures: arm64 armhf
 Components: noble
 Description: Nintendo Switch L4T Ubuntu Noble custom package overlay
-Date: Wed, 30 Dec 2026 16:43:04 +0000
+Date: Sat, 02 Jan 2027 14:57:50 +0000
 MD5Sum:
- 10f650ccbde069280669113cad3fb457             2229 noble/binary-arm64/Packages
- 1c20fedfe8f72fc6f2403c84b595e2aa             1073 noble/binary-arm64/Packages.gz
- 3307db3c27aeee445938e6722c25aa6b             1498 noble/binary-armhf/Packages
- 464cf6e40f92aabc96ec3dd682eb1752              815 noble/binary-armhf/Packages.gz
+ b384aecaafd153f82c64d369155af86c             3071 noble/binary-arm64/Packages
+ 306f205deb8560b8fb269509eee2566a             1391 noble/binary-arm64/Packages.gz
+ 9042fd341563114e8915ff72c2e06332             2340 noble/binary-armhf/Packages
+ b13a292309c494e6eeff82bd8fb2064c             1131 noble/binary-armhf/Packages.gz
 SHA1:
- b2c03e387232da18b64b9f63ccecf3ada6bf3c8a             2229 noble/binary-arm64/Packages
- 688689b1ebb8ca7ee4e82bbab1b01b14d6bd06c4             1073 noble/binary-arm64/Packages.gz
- 753e842aaa470a1c545889304a4cf5bfb7ebb29f             1498 noble/binary-armhf/Packages
- 340128686f9e991b70bb89ffc0f3b095c9749674              815 noble/binary-armhf/Packages.gz
+ a08969cecc307c9cab2ccd35fe2749aa81e6a905             3071 noble/binary-arm64/Packages
+ baf1f8f97e446a4d2beeb84d53da48d487d380b3             1391 noble/binary-arm64/Packages.gz
+ e81f9deadc5c65531ce213f9effe0417b80501c6             2340 noble/binary-armhf/Packages
+ 92bb86dc05c82d675d57367111f3639cbe0cf094             1131 noble/binary-armhf/Packages.gz
 SHA256:
- ed2b0f7dd0c15be55dc50524302f4f3f0b5c87226517654a94520c2b352692eb             2229 noble/binary-arm64/Packages
- ed18fe9b2f87cb31f99aef6d4aaf0b9f6a9a2cb48c3fc34e89370f6eed11dd83             1073 noble/binary-arm64/Packages.gz
- 58e39f65566e7233a50903ec9509f751734e3274bd40e4f561c09ebfeef739a9             1498 noble/binary-armhf/Packages
- ea2ac54e377afdff05b9df8ba8b5273a45a09398fdcdcef4a48f30e777c19d32              815 noble/binary-armhf/Packages.gz
+ de5683a1f3c5190a38e6384b4350a38c94d4993f04871fd699a8d7a4b952abf5             3071 noble/binary-arm64/Packages
+ 98bee925a2a58a61649bb18b3f83ae0ac24fab17092d37e319ade5b8f66ce9ce             1391 noble/binary-arm64/Packages.gz
+ 4bcd594a17813ada874bc99db1431f7f50e34a3ee781e0c9cc8c03eeb528c87e             2340 noble/binary-armhf/Packages
+ 6e01b1e10ab92ae6595f6c434da59f4f016ea85110e2ae78c1f8f73aee0475df             1131 noble/binary-armhf/Packages.gz

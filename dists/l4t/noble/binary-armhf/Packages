@@ -1,37 +1,61 @@
-Package: switch-bsp
-Version: 5.1.2-37+24.04
-Architecture: all
-Maintainer: theofficialgman <dofficialgman@gmail.com>
-Pre-Depends: nvidia-bsp-32-3 | nvidia-bsp-32-7 | nvidia-bsp-36-5
-Breaks: switch-kernel-headers, switch-kde (<< 1.0-11), switch-unity (<< 1.0-9), switch-touch-rules (<< 2.0), switch-dock-handler (<< 3.0-1)
-Replaces: switch-kernel-headers
-Provides: switch-kernel-headers, linux-headers
-Filename: pool/noble/s/switch-bsp/switch-bsp_5.1.2-37+24.04_all.deb
-Size: 42668886
-MD5sum: 9bd8af6ddf8370f6d4aa3e55d92d02c5
-SHA1: e7c06acb15b188cb5330dd679cac71f6e531b186
-SHA256: 53a1c13aa5d05960936f730a7cf48d33cde190c60d93555e3d3e443a8f9fb583
-Section: embedded
-Priority: required
-Homepage: https://gitlab.com/switchroot
-Description: Switch L4T Bootstack and Kernel Support
-
 Package: switch-joystick-mouse
 Version: 1.2-2
 Architecture: all
-Maintainer: CTCaer <ctcaer@gmail.com>
+Priority: required
 Pre-Depends: xserver-xorg-input-joystick (>= 2:1.6.4)
 Depends: python3
+Build-Depends: debhelper (>= 10)
+Section: embedded
+Maintainer: CTCaer <ctcaer@gmail.com>
+Standards-Version: 4.1.2
+Description: Mouse/Keyboard mappings for Nintendo Switch
+ Add supports for mapping Joycon/Procon/Xbox/PS/GC to Mouse/Keyboard.
+ Save per-user joystick calibration and restore it at desktop login.
 Filename: pool/noble/main/s/switch-joystick-mouse/switch-joystick-mouse_1.2-2_all.deb
 Size: 6484
 MD5sum: 765a0eb143d53461a25d617cbd962c6a
 SHA1: cae4cd6a647d6d7f332f321b58c2765aa5d210a5
 SHA256: 1bffbdd291c4113e9e22e69a877d57baf40a7f33715fcc2c6238805a8fa294dd
+
+Package: switch-bsp
+Version: 5.1.2-45+24.04
+Architecture: all
+Maintainer: theofficialgman <dofficialgman@gmail.com>
+Depends: python3-pyqt5, python3-pyqt5.qtsvg
+Pre-Depends: nvidia-bsp-32-3 | nvidia-bsp-32-7 | nvidia-bsp-36-5
+Breaks: switch-kernel-headers, switch-kde (<< 1.0-11), switch-unity (<< 1.0-9), switch-touch-rules (<< 2.0), switch-dock-handler (<< 3.0-1)
+Replaces: switch-kernel-headers
+Provides: switch-kernel-headers, linux-headers
 Section: embedded
 Priority: required
-Description: Mouse/Keyboard mappings for Nintendo Switch
- Add supports for mapping Joycon/Procon/Xbox/PS/GC to Mouse/Keyboard.
- Save per-user joystick calibration and restore it at desktop login.
-Build-Depends: debhelper (>= 10)
-Standards-Version: 4.1.2
+Homepage: https://gitlab.com/switchroot
+Description: Switch L4T Bootstack and Kernel Support
+Filename: pool/noble/s/switch-bsp/switch-bsp_5.1.2-45+24.04_all.deb
+Size: 44776044
+MD5sum: 3ae575d8b831c2e2a3f26d081c463b73
+SHA1: 31bde7e9a03debfa469af3a0a65e59e2aa1a3c53
+SHA256: 4d9a495ae8269736429e6a764d324b69762bddcf5608b3066157062dabaf1888
 
+Package: switch-l4t-configs
+Version: 1.5-28+24.04
+Architecture: all
+Priority: required
+Section: embedded
+Depends: yad, libhidapi-hidraw0, imagemagick, python3, python3-pyqt5
+Maintainer: CTCaer <ctcaer@gmail.com>
+Changed-By: theofficialgman <dofficialgman@gmail.com>
+Standards-Version: 4.1.2
+Description: L4T Configs for Nintendo Switch
+ Special L4T support for Nintendo Switch.
+ Adds the following:
+ - nvidia-xconfig-l4t
+ - tegrastats-l4t
+ - Onboard Logout helper service
+ - BSP apt restrictions
+ - L4T Megascript App
+ - Switchroot wallpaper
+Filename: pool/noble/s/switch-l4t-configs/switch-l4t-configs_1.5-28+24.04_all.deb
+Size: 535002
+MD5sum: cf9f1514fedf4b0e531620df7ec09d8f
+SHA1: 7821a7f3e7242f14503a38b1909c164ca37b347a
+SHA256: 331274ce5b52a70393f21160c977c21d618220b8474f23e1c34fdd1b3b1aca58
