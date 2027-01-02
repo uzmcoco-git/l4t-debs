@@ -111,7 +111,8 @@ Rectangle {
             Text { text: root.statusText; color: "white"; font.pixelSize: 14; width: parent.width; horizontalAlignment: Text.AlignHCenter; wrapMode: Text.WordWrap }
         }
         Row {
-            anchors { left: parent.left; bottom: parent.bottom; margins: 14 }; spacing: 8
+            anchors { left: parent.left; bottom: parent.bottom; margins: 14 }
+            spacing: 8
             Rectangle {
                 width: 120; height: 36; radius: 5; color: "#ac262d30"
                 visible: keyboard.status === Loader.Ready
@@ -125,7 +126,8 @@ Rectangle {
             }
         }
         Row {
-            anchors { right: parent.right; bottom: parent.bottom; margins: 14 }; spacing: 8
+            anchors { right: parent.right; bottom: parent.bottom; margins: 14 }
+            spacing: 8
             ListView {
                 id: sessions
                 width: 210; height: 36; clip: true; interactive: false
