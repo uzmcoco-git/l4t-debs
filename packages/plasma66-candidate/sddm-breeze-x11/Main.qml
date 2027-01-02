@@ -9,6 +9,7 @@ Rectangle {
     color: "#142725"
     property int sessionIndex: Math.max(0, sessionModel.lastIndex)
     property string statusText: ""
+    function label(en, tr) { return Qt.locale().name.startsWith("tr") ? tr : en }
     property bool keyboardRequested: false
     function toggleKeyboard() {
         if (keyboardRequested) {
@@ -36,7 +37,7 @@ Rectangle {
     Rectangle { anchors.fill: parent; color: "#36000000" }
     Connections {
         target: sddm
-        function onLoginFailed() { root.statusText = qsTr("Login failed"); password.clear(); password.forceActiveFocus() }
+        function onLoginFailed() { root.statusText = root.label("Login failed", "Giriş başarısız"); password.clear(); password.forceActiveFocus() }
         function onLoginSucceeded() { password.clear(); root.statusText = "" }
         function onInformationMessage(message) { root.statusText = message }
     }
@@ -84,7 +85,7 @@ Rectangle {
                         Text { text: fullName; color: "white"; font.pixelSize: 23; anchors.horizontalCenter: parent.horizontalCenter }
                     }
                 }
-                onCurrentIndexChanged: password.clear()
+                onCurrentIndexChanged: if (password) password.clear()
             }
             Row {
                 anchors.horizontalCenter: parent.horizontalCenter; spacing: 7
@@ -99,7 +100,7 @@ Rectangle {
                         selectByMouse: true
                         onAccepted: root.authenticate()
                     }
-                    Text { anchors.verticalCenter: parent.verticalCenter; anchors.left: parent.left; anchors.leftMargin: 10; color: "#656b70"; text: qsTr("Password"); font.pixelSize: 16; visible: password.text.length === 0 && !password.activeFocus }
+                    Text { anchors.verticalCenter: parent.verticalCenter; anchors.left: parent.left; anchors.leftMargin: 10; color: "#656b70"; text: root.label("Password", "Parola"); font.pixelSize: 16; visible: password.text.length === 0 && !password.activeFocus }
                 }
                 Rectangle {
                     width: 42; height: 40; radius: 5; color: "#fcfcfc"
@@ -114,12 +115,12 @@ Rectangle {
             Rectangle {
                 width: 120; height: 36; radius: 5; color: "#ac262d30"
                 visible: keyboard.status === Loader.Ready
-                Text { anchors.centerIn: parent; text: qsTr("Keyboard"); color: "white"; font.pixelSize: 14 }
+                Text { anchors.centerIn: parent; text: root.label("Keyboard", "Klavye"); color: "white"; font.pixelSize: 14 }
                 MouseArea { anchors.fill: parent; onClicked: root.toggleKeyboard() }
             }
             Rectangle {
                 width: 125; height: 36; radius: 5; color: "#ac262d30"; visible: users.count > 1
-                Text { anchors.centerIn: parent; text: qsTr("Switch user"); color: "white"; font.pixelSize: 14 }
+                Text { anchors.centerIn: parent; text: root.label("Switch user", "Kullanıcı değiştir"); color: "white"; font.pixelSize: 14 }
                 MouseArea { anchors.fill: parent; onClicked: users.currentIndex = (users.currentIndex + 1) % users.count }
             }
         }
@@ -139,12 +140,12 @@ Rectangle {
             }
             Rectangle {
                 width: 86; height: 36; radius: 5; color: "#ac262d30"; visible: sddm.canReboot
-                Text { anchors.centerIn: parent; text: qsTr("Restart"); color: "white"; font.pixelSize: 14 }
+                Text { anchors.centerIn: parent; text: root.label("Restart", "Yeniden başlat"); color: "white"; font.pixelSize: 14 }
                 MouseArea { anchors.fill: parent; onClicked: sddm.reboot() }
             }
             Rectangle {
                 width: 86; height: 36; radius: 5; color: "#ac262d30"; visible: sddm.canPowerOff
-                Text { anchors.centerIn: parent; text: qsTr("Shut down"); color: "white"; font.pixelSize: 14 }
+                Text { anchors.centerIn: parent; text: root.label("Shut down", "Kapat"); color: "white"; font.pixelSize: 14 }
                 MouseArea { anchors.fill: parent; onClicked: sddm.powerOff() }
             }
         }
