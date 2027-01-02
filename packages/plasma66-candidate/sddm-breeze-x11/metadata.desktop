@@ -1,0 +1,11 @@
+[SddmGreeterTheme]
+Name=Switch Breeze
+Name[tr]=Switch Breeze
+Description=Plasma-inspired Qt6 X11 login theme
+Type=sddm-theme
+Version=1.0
+MainScript=Main.qml
+ConfigFile=theme.conf
+Theme-Id=switch-breeze
+Theme-API=2.0
+QtVersion=6
