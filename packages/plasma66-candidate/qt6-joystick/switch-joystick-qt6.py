@@ -21,7 +21,7 @@ def coefficients(info, center_samples, lows, highs, previous):
             raise ValueError("The sticks moved during center measurement")
         if abs(mid-(minimum+maximum)/2)>width*.25:
             raise ValueError("A stick is too far from its neutral position")
-        if not (minimum<=low<mid-flat<mid+flat<high<=maximum):
+        if not (minimum<=low<mid-flat<=mid+flat<high<=maximum):
             raise ValueError("Move both sticks through their full range")
         if (mid-low)<(mid-minimum)*.65 or (high-mid)<(maximum-mid)*.65:
             raise ValueError("Move both sticks through their full range")
