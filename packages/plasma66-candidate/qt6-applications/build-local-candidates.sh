@@ -7,6 +7,7 @@ here=$(cd "$(dirname "$0")" && pwd)
 [[ $(dpkg-deb -f "$bsp" Version) == 5.1.2-46+24.04 && $(dpkg-deb -f "$configs" Version) == 1.5-28+24.04 && $(dpkg-deb -f "$joy" Version) == 1.2-5 ]]
 echo "2196cb65462b0dedea07a94f2ed6819da445ab32e8e3a5a35f48a1c85a2223de  $bsp" |sha256sum -c -
 echo "331274ce5b52a70393f21160c977c21d618220b8474f23e1c34fdd1b3b1aca58  $configs" |sha256sum -c -
+echo "95aa4512ff98e281905fd30346cb56946fb7adf8647adcc52741c7d907b85768  $joy" |sha256sum -c -
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 for n in bsp configs joy; do dpkg-deb -R "${!n}" "$work/$n"; done
@@ -48,7 +49,7 @@ else:s=s.replace('\nVersion:',f'\nInstalled-Size: {sys.argv[2]}\nVersion:',1)
 p.write_text(s)
 PY
   (cd "$root"; find . -path './DEBIAN' -prune -o -type f -print0 |sort -z|xargs -0 md5sum |sed 's|  \./|  |') > "$root/DEBIAN/md5sums"
-  package=$(dpkg-deb -f "$root" Package 2>/dev/null || sed -n 's/^Package: //p' "$root/DEBIAN/control")
+  package=$(sed -n 's/^Package: //p' "$root/DEBIAN/control")
   version=$(sed -n 's/^Version: //p' "$root/DEBIAN/control")
   arch=$(sed -n 's/^Architecture: //p' "$root/DEBIAN/control")
   dpkg-deb --root-owner-group -b "$root" "$out/${package}_${version}_${arch}.deb"
