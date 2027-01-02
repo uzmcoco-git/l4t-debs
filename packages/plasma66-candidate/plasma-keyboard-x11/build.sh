@@ -22,7 +22,7 @@ gpg --homedir "$out/gpg" --batch --no-default-keyring --keyring "$out/gpg/keyrin
 grep -E '^\[GNUPG:\] VALIDSIG B3CB366552540BE06EE9AD9711968C44928CAEFC .* 0AAC775BB6437A8D9AF7A3ACFE0784117FBCE11D$' "$out/signature.log"
 # The X11 event backend is exercised only in isolated Xvfb, with a synthetic target.
 "$CXX" -std=c++20 -Wall -Wextra -I"$here" "$here/x11keysender.cpp" "$here/test-x11keysender.cpp" -lX11 -lXtst -o "$out/test-keys"
-xvfb-run -a bash -c 'set -e; setxkbmap us; "$1"; setxkbmap tr; "$1" tr' _ "$out/test-keys" |tee "$out/x11-test.log"
+xvfb-run -a -s '-screen 0 1280x720x24 -noreset' bash -c 'set -e; setxkbmap us; setxkbmap -query; "$1"; setxkbmap tr; setxkbmap -query; "$1" tr' _ "$out/test-keys" |tee "$out/x11-test.log"
 tar -xf plasma-keyboard.tar.xz
 python3 "$here/prepare.py" plasma-keyboard-6.6.7
 pkgroot="$out/root"
