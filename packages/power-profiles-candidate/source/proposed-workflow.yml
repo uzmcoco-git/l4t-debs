@@ -1,7 +1,7 @@
 name: Verify and build independent Switch power and fan menus
 on:
   push:
-    branches: [candidate/power-profiles-noble]
+    branches: [candidate/power-fan-legacy-settings-noble]
     paths:
       - 'packages/power-profiles-candidate/**'
       - '.github/workflows/power-profiles-candidate.yml'
@@ -9,8 +9,8 @@ permissions:
   contents: write
 jobs:
   verify-build:
-    if: github.repository == 'uzmcoco-git/l4t-debs' && github.ref == 'refs/heads/candidate/power-profiles-noble'
-    runs-on: ubuntu-24.04
+    if: github.repository == 'uzmcoco-git/l4t-debs' && github.ref == 'refs/heads/candidate/power-fan-legacy-settings-noble'
+    runs-on: ubuntu-24.04-arm
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -18,7 +18,7 @@ jobs:
         run: |
           set -euo pipefail
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends python3-gi gir1.2-gtk-3.0 xvfb xauth zstd binutils
+          sudo apt-get install -y --no-install-recommends python3-gi gir1.2-gtk-3.0 xvfb xauth zstd binutils breeze-icon-theme librsvg2-common
       - name: Verify signed exact base and stock configuration
         run: |
           set -euo pipefail
@@ -37,7 +37,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/profile-logs"
           /usr/bin/python3 "$root/source/test_profiles.py" 2>&1 | tee "$RUNNER_TEMP/profile-logs/test-mocks.log"
           xvfb-run -a /usr/bin/python3 "$root/source/test_gtk.py" 2>&1 | tee "$RUNNER_TEMP/profile-logs/test-gtk.log"
-      - name: Rebuild version 38 with all unrelated raw archive members preserved
+      - name: Rebuild version 39 with all unrelated raw archive members preserved
         run: |
           set -euo pipefail
           base=pool/noble/s/switch-bsp/switch-bsp_5.1.2-37+24.04_all.deb
@@ -49,7 +49,7 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: success()
         with:
-          name: switch-bsp-38-power-profiles-candidate
+          name: switch-bsp-39-power-profiles-candidate
           path: ${{ runner.temp }}/profile-out/
           if-no-files-found: error
           retention-days: 14
@@ -57,15 +57,15 @@ jobs:
         if: success()
         run: |
           set -euo pipefail
-          test "$GITHUB_REF" = refs/heads/candidate/power-profiles-noble
+          test "$GITHUB_REF" = refs/heads/candidate/power-fan-legacy-settings-noble
           # No signed index, key, release, or main-branch change.
-          path=pool/noble/s/switch-bsp/switch-bsp_5.1.2-38+24.04_all.deb
+          path=pool/noble/s/switch-bsp/switch-bsp_5.1.2-39+24.04_all.deb
           cp "$RUNNER_TEMP/profile-out/$(basename "$path")" "$path"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -- "$path"
           if git diff --cached --quiet; then exit 0; fi
           test "$(git diff --cached --name-only)" = "$path"
-          git commit -m "Stage switch-bsp 5.1.2-38 power and fan menu candidate"
+          git commit -m "Stage switch-bsp 5.1.2-39 power fan menu with legacy settings intact"
           # Ordinary fast-forward only; concurrent branch changes fail closed.
-          git push origin HEAD:refs/heads/candidate/power-profiles-noble
+          git push origin HEAD:refs/heads/candidate/power-fan-legacy-settings-noble

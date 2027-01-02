@@ -3,7 +3,7 @@
 import argparse, hashlib, json, pathlib, shutil, subprocess, tarfile, tempfile
 BASE_SHA="53a1c13aa5d05960936f730a7cf48d33cde190c60d93555e3d3e443a8f9fb583"
 BASE_VERSION=b"Version: 5.1.2-37+24.04\n"
-NEXT_VERSION=b"Version: 5.1.2-38+24.04\n"
+NEXT_VERSION=b"Version: 5.1.2-39+24.04\n"
 WRAPPER="usr/libexec/switch-bsp-indicator"
 BASE_WRAPPER_SHA="77644b78d7af3ea314e98fe787848c164e1dc072c90e496ccb78d0ef597ce4e1"
 HERE=pathlib.Path(__file__).resolve().parent
@@ -90,7 +90,7 @@ def main():
         data_result=rewrite(data,work/"data.tar",WRAPPER,update_wrapper)
         for n in ("control","data"):compress(work/(n+".tar"),work/(n+".tar.zst"))
         (work/"debian-binary").write_bytes(b"2.0\n")
-        candidate=out/"switch-bsp_5.1.2-38+24.04_all.deb"
+        candidate=out/"switch-bsp_5.1.2-39+24.04_all.deb"
         subprocess.run(["ar","qcD",str(candidate),"debian-binary","control.tar.zst","data.tar.zst"],cwd=work,check=True)
         assert subprocess.check_output(["ar","t",str(candidate)],text=True).splitlines()==["debian-binary","control.tar.zst","data.tar.zst"]
         for n,cmd in (("control","--ctrl-tarfile"),("data","--fsys-tarfile")):
@@ -103,7 +103,7 @@ def main():
         receipt=dict(status="CANDIDATE; not installed or published to main",
                      base_sha256=BASE_SHA,base_version="5.1.2-37+24.04",
                      candidate_sha256=sha(candidate),candidate_size=candidate.stat().st_size,
-                     candidate_version="5.1.2-38+24.04",control=ctrl_result,data=data_result,
+                     candidate_version="5.1.2-39+24.04",control=ctrl_result,data=data_result,
                      wrapper_sha256=memsha(wrapper),
                      zstd=subprocess.check_output(["zstd","--version"],text=True).strip(),
                      data_tar_sha256=sha(work/"data.tar"),

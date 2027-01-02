@@ -1,6 +1,6 @@
 # Nintendo Switch Ubuntu Noble power and fan indicator candidate
 
-Candidate only; the active APT repository and physical device are not modified. The existing Switch Settings indicator stays unchanged.
+Candidate only; the active APT repository and physical device are not modified. The existing Switch Settings indicator stays unchanged and is always registered, even if an experimental standalone settings app is present. The candidate does not install or reference the new settings app.
 
 ## Profile display
 Power and fan are independently selectable:
@@ -13,7 +13,7 @@ Power and fan are independently selectable:
 
 These are only names and menus; the original stock configuration, kernel, firmware, fan curves, voltage and clock limits are preserved. Startup, reading and refresh cannot apply a profile. The automatic mode preference remains intact; it is changed only when clicked. Unrecognized current/configuration values are handled without switching modes. The existing NVIDIA polkit/backend is used only for an explicit selection. No force or automatic reboot is attempted.
 
-The candidate modifies only `/usr/libexec/switch-bsp-indicator` (the existing custom wrapper) and the Debian version. The vendor indicator is loaded from the verified installed upstream file; its other settings behavior is preserved. The package includes no new vendor source files.
+The candidate modifies only `/usr/libexec/switch-bsp-indicator` (the existing custom wrapper) and the Debian version. The vendor indicator is loaded from the verified installed upstream file; its other settings behavior is preserved. The package includes no new vendor source files. Version 39 is a monotonic update of 38, built directly from the verified version 37 package.
 
 Build from the exact signed repository version 37 package:
 ```
